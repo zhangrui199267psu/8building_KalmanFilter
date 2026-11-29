@@ -1,0 +1,4 @@
+manuscript/build/
+manuscript/ref_tmp.docx
+analysis/**/__pycache__/
+analysis/.pytest_cache/

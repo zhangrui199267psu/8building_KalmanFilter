@@ -1,0 +1,122 @@
+"""Data access for the 8-story oil-damper building (Tohoku Institute of Technology, Sendai).
+
+All raw files are read directly from the zip archives committed at the repository root,
+so the analysis is reproducible from a clean checkout.
+
+Channel map of the building monitoring system (16 ch, 200 Hz, from the original MATLAB code
+B10_CdKd17.m and verified against the recorded amplitudes):
+  CH1/CH2   1F  acc NS/EW  [gal]  -> base input (DOF 0)
+  CH3/CH4   4F  acc NS/EW  [gal]  -> DOF 2
+  CH5/CH6   8F  acc NS/EW  [gal]  -> DOF 6
+  CH7/CH8   1F  acc NS/EW  [gal]  (redundant base sensor)
+  CH9/CH10  1F  damper force NS/EW [kN]      (damper spanning 1F->3F, DOF 1)
+  CH11/CH12 8F  damper force NS/EW [kN]      (damper spanning 8F->RF, DOF 7)
+  CH13/CH14 1F  damper displacement NS/EW [mm]  (sign opposite to story drift; flipped on load)
+  CH15/CH16 8F  damper displacement NS/EW [mm]
+DOF numbering of the 7-DOF model: DOF1 = 3F floor (1F and 2F form one 8-m atrium story),
+DOF2 = 4F, ..., DOF6 = 8F, DOF7 = RF.
+"""
+from __future__ import annotations
+import io, zipfile
+from dataclasses import dataclass, field
+from pathlib import Path
+import numpy as np
+from scipy import signal
+
+ROOT = Path(__file__).resolve().parents[2]
+ZIP_BLDG = ROOT / "Data_Building10.zip"
+ZIP_REC = ROOT / "records.zip"
+FS = 200.0
+DT = 1.0 / FS
+
+# floor masses [kg] from mass.xlsx (slab + vertical members + stairs), DOF1..DOF7
+MASS = np.array([233470.0, 173638.0, 168178.0, 166590.0, 166590.0, 164979.0, 158131.0])
+
+EVENTS = {  # file, date label, magnitude/notes
+    "2005-08-16": ("050816-01.csv", "pre"),
+    "2010-06-13": ("100613-E02.csv", "pre"),
+    "2011-03-09": ("110309.csv", "pre"),
+    "2011-03-24": ("110324.csv", "post"),
+    "2011-04-07": ("110407.csv", "post"),
+    "2015-05-13": ("2015-05-13.csv", "post"),
+}
+
+
+def _read_member(zpath: Path, suffix: str) -> str:
+    with zipfile.ZipFile(zpath) as z:
+        name = [n for n in z.namelist() if n.endswith(suffix) and "__MACOSX" not in n][0]
+        return z.read(name).decode("shift-jis", errors="ignore")
+
+
+def read_csv_event(fname: str) -> np.ndarray:
+    """Return raw (N,16) array in recorded units (gal, kN, mm)."""
+    raw = _read_member(ZIP_BLDG, fname).splitlines()
+    hdr = [k for k, l in enumerate(raw) if "CH1" in l or l.startswith("1,2,3")][0]
+    out = []
+    for l in raw[hdr + 1:]:
+        p = [v for v in l.split(",") if v.strip() != ""]
+        if len(p) >= 16 and p[0].lstrip()[:1] in "-0123456789":
+            out.append([float(v) for v in p[-16:]])
+    return np.asarray(out)
+
+
+def read_mainshock(component: str = "EW") -> tuple[np.ndarray, float]:
+    """1F acceleration of the building during the 2011-03-11 mainshock [m/s^2], dt=0.01 s."""
+    txt = _read_member(ZIP_REC, f"110311-1F{component}.txt")
+    a = np.array([float(v) for v in txt.split()]) / 100.0
+    a -= a[:500].mean()
+    return a, 0.01
+
+
+def bandpass(x, lo=0.1, hi=20.0, fs=FS, order=4):
+    sos = signal.butter(order, [lo, hi], btype="band", fs=fs, output="sos")
+    return signal.sosfiltfilt(sos, x, axis=-1)
+
+
+@dataclass
+class Event:
+    name: str
+    status: str
+    t: np.ndarray
+    a0: np.ndarray       # base (1F EW) absolute acceleration [m/s2]
+    a4: np.ndarray       # 4F EW absolute acceleration [m/s2]
+    a8: np.ndarray       # 8F EW absolute acceleration [m/s2]
+    u1: np.ndarray       # 1F damper deformation [m]
+    f1: np.ndarray       # 1F damper force [N]
+    u7: np.ndarray       # 8F damper deformation [m]
+    f7: np.ndarray       # 8F damper force [N]
+    offsets: dict = field(default_factory=dict)  # static (pre-event) channel offsets
+    peaks: dict = field(default_factory=dict)
+
+
+DECIMATED = {"2015-05-13"}  # file header: decimation ON, 30001 samples over 300 s -> dt = 0.01 s
+
+
+def load_event(name: str, t0: float = 10.0, t1: float = 80.0, lo=0.1, hi=20.0) -> Event:
+    fname, status = EVENTS[name]
+    raw = read_csv_event(fname)
+    if name in DECIMATED:  # resample to 200 Hz so that all events share one time base
+        raw = signal.resample_poly(raw, 2, 1, axis=0)
+    pre = raw[: int(5 * FS)].mean(0)
+    i0, i1 = int(t0 * FS), min(int(t1 * FS), len(raw))
+    seg = raw[i0:i1] - pre
+    bp = lambda x: bandpass(x, lo, hi)
+    ev = Event(
+        name=name, status=status, t=np.arange(i1 - i0) * DT,
+        a0=bp(seg[:, 1] / 100), a4=bp(seg[:, 3] / 100), a8=bp(seg[:, 5] / 100),
+        u1=bp(-seg[:, 13] / 1000), f1=bp(seg[:, 9] * 1000),  # CH14 positive = negative drift (verified, corr=-0.99)
+        u7=bp(seg[:, 15] / 1000), f7=bp(seg[:, 11] * 1000),
+        offsets={"F1_kN": pre[9], "u1_mm": pre[13], "F7_kN": pre[11], "u7_mm": pre[15]},
+    )
+    ev.peaks = {"a0_gal": 100 * np.abs(ev.a0).max(), "a4_gal": 100 * np.abs(ev.a4).max(),
+                "a8_gal": 100 * np.abs(ev.a8).max(), "u1_mm": 1000 * np.abs(ev.u1).max(),
+                "F1_kN": np.abs(ev.f1).max() / 1000, "u7_mm": 1000 * np.abs(ev.u7).max(),
+                "F7_kN": np.abs(ev.f7).max() / 1000}
+    return ev
+
+
+def velocity(u, fs=FS, hi=10.0):
+    """Velocity from displacement by central differences followed by a zero-phase low-pass."""
+    v = np.gradient(u, 1.0 / fs)
+    sos = signal.butter(4, hi, btype="low", fs=fs, output="sos")
+    return signal.sosfiltfilt(sos, v)
