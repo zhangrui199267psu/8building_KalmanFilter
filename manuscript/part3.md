@@ -125,7 +125,7 @@ This work was supported by the Shandong Provincial Natural Science Foundation [g
 
 # Acknowledgements
 
-The authors gratefully acknowledge Tongji University for providing the research environment, monitoring data and academic support during the first author's master's study, in which the data acquisition and the initial methodological development of this work were carried out.
+The authors gratefully acknowledge Tongji University for providing the research environment, monitoring data and academic support during the first author's master's study, in which the data acquisition and the initial methodological development of this work were carried out. The re-analysis and revision of the study were carried out at UCLouvain.
 
 # References
 
