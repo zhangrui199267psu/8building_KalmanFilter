@@ -58,12 +58,41 @@ def cite(m):
         i = j + 1
     return "[" + ",".join(parts) + "]"
 body = re.sub(r"\[(@[^\]]+)\]", cite, src)
+
+
+def eq_row(m):
+    """Display equation -> borderless 3-column row: equation centred, number flush right."""
+    x = " ".join(m.group(1).split()).replace("\\|", "\\Vert ").replace("|", "\\vert ")
+    return ("\n\n| | | |\n|:---|:----------------------------------:|---:|\n| | $$" + x + "$$ | (" + m.group(2) + ") |\n\n")
+
+
+body = re.sub(r"\$\$(.+?)\\qquad \(([A-H]?\.?\d+)\)\s*\$\$", eq_row, body, flags=re.S)
 refs = "\n\n".join(f"[{i + 1}] {DB[k]}" for i, k in enumerate(order))
 body = body.replace("<!--REFERENCES-->", refs)
 (H / "build").mkdir(exist_ok=True)
 open(H / "build" / "manuscript_numbered.md", "w", encoding="utf8").write(body)
 out = H / "Main_Document_v4.docx"
-subprocess.run(["pandoc", str(H / "build" / "manuscript_numbered.md"), "-o", str(out),
+subprocess.run(["pandoc", str(H / "build" / "manuscript_numbered.md"), "-o", str(out), "--columns=10",
                 "--resource-path", str(H) + ":" + str(H.parent / "analysis"),
                 "--reference-doc", str(H / "reference.docx")], check=True)
+# equation rows: remove all table borders (direct formatting overrides the table style)
+import zipfile as _zf, shutil as _sh
+zin = _zf.ZipFile(out); tmpf = str(out) + ".tmp"; zout = _zf.ZipFile(tmpf, "w", _zf.ZIP_DEFLATED)
+NOB = ('<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/>'
+       '<w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>')
+for it in zin.infolist():
+    data = zin.read(it.filename)
+    if it.filename == "word/document.xml":
+        d = data.decode("utf8")
+        def fix(mt):
+            t = mt.group(0)
+            if "<m:oMath" in t and re.search(r"<w:t[^>]*>\([A-H]?\.?\d+\)</w:t>", t):
+                t = re.sub(r"<w:tblStyle [^>]*/>", "", t, count=1)
+                t = t.replace("<w:tblPr>", "<w:tblPr>" + NOB, 1)
+                t = re.sub(r"<w:tcBorders>.*?</w:tcBorders>", "", t, flags=re.S)
+            return t
+        d = re.sub(r"<w:tbl>.*?</w:tbl>", fix, d, flags=re.S)
+        data = d.encode("utf8")
+    zout.writestr(it, data)
+zout.close(); zin.close(); _sh.move(tmpf, out)
 print("wrote", out, "with", len(order), "references")

@@ -73,11 +73,7 @@ $$\hat{\mathbf y}_t=\mathbf C\mathbf A_d^{\,t}\mathbf x_{0}+\mathbf y^{f}_t,\qqu
 
 where $\mathbf y^f$ is the forced response from rest and $\mathbf x_0$ the unknown state at the window start. Because Eq. (F.1) is linear in $\mathbf x_0$, $\mathbf x_0$ is eliminated by weighted linear least squares (variable projection), and no burn-in period is needed. The likelihood of each grid point follows Eq. (4), with $N_{\mathrm{eff},j}=L/\tau_j$ from the residual autocorrelation at the best grid point. The damping ratio is marginalised, and the mean $y_w$ and standard deviation $s_w$ of $\ln s_k$ are computed under a uniform prior on $\ln s_k$. The first-story dampers are included with their measured Kelvin law before the mainshock and removed after it.
 
-**Hierarchical model.** Eq. (6) is sampled by Metropolis-within-Gibbs (40 000 iterations, first quarter discarded, every tenth retained):
-
-- $(a,b,g)$ are drawn from their Gaussian full conditional (flat prior, weights $1/(s_w^2+\sigma^2)$);
-- each event effect $u_e$ is drawn from its Gaussian full conditional;
-- $\tau$ and $\sigma$ are updated by random-walk Metropolis steps on the log scale, with half-normal priors of scale 0.1.
+**Hierarchical model.** Eq. (6) is sampled by Metropolis-within-Gibbs with 40 000 iterations, of which the first quarter is discarded and every tenth is retained. In each iteration, the regression coefficients $(a,b,g)$ are drawn from their Gaussian full conditional (flat prior, weights $1/(s_w^2+\sigma^2)$), each event effect $u_e$ is drawn from its Gaussian full conditional, and $\tau$ and $\sigma$ are updated by random-walk Metropolis steps on the log scale with half-normal priors of scale 0.1.
 
 # Appendix G. Joint state–parameter EKF and RTS smoother
 
@@ -121,7 +117,7 @@ The authors declare that they have no known competing financial interests or per
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
-During the preparation of this work the authors used Claude (Anthropic) to assist in re-implementing and verifying the analysis code, producing data visualizations directly from that code, and drafting and editing the manuscript text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article. [Authors to confirm the wording.]
+During the preparation of this work the authors used Claude (Anthropic) to assist in re-implementing and verifying the analysis code, producing data visualizations directly from that code, and drafting and editing the manuscript text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 # Funding
 
