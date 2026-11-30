@@ -37,3 +37,15 @@ The test suite takes about 10 s. The full run takes about 5 min on 4 cores and w
 7. **Sign of the 1F damper displacement channel.** CH14 is opposite to the story drift (correlation −0.99 with the double-integrated 4F displacement). This is now handled explicitly.
 8. **2015 record.** It is decimated (dt = 0.01 s), but it was treated as 200 Hz.
 9. **Modal check.** It used `eig(diag(k), diag(m))` instead of the assembled stiffness matrix.
+
+## Bayesian extensions (v3)
+
+| Script | Output |
+|---|---|
+| `item3.py` | damper-law evidence → `results/item3_damperlaw.json` |
+| `items15.py` | TMCMC model-class selection and upper substructure → `results/item15_modelsel.json` |
+| `item2.py` | windowed stiffness and hierarchical model → `results/item2_hier.json` |
+| `item4.py` | Bayesian baseline, posterior-predictive mainshock with contact and rupture, fragility → `results/item4_mainshock.json` |
+| `figures_v3.py` | `figures/fig_v3_*.png` |
+
+New modules: `bldg/bayes.py` (TMCMC, autocorrelation), `bldg/batch.py` (vectorised linear and nonlinear simulators), `bldg/damperlaw.py`, `bldg/modelsel.py`, `bldg/hier.py`, `bldg/mainshock_bayes.py`. Tests: `tests/test_bayes.py`.

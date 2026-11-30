@@ -14,12 +14,27 @@ DB.update({
     "ljung": "Ljung L. *System Identification: Theory for the User*. 2nd ed. Upper Saddle River, NJ: Prentice Hall; 1999.",
     "clinton": "Clinton JF, Bradford SC, Heaton TH, Favela J. The observed wander of the natural frequencies in a structure. *Bulletin of the Seismological Society of America.* 2006, 96(1): 237-257.",
     "dan": "Dan M, Ishizawa Y, Tanaka S, Nakahara S, Wakayama S, Kohiyama M. Vibration characteristics change of a base-isolated building with semi-active dampers before, during, and after the 2011 Great East Japan earthquake. *Earthquakes and Structures.* 2015, 8(4): 889-913.",
+    "qiu": "Qiu Y. Comparative study on the seismic performance of an energy-dissipating steel structure before and after the 2011 Great East Japan Earthquake. Master's thesis, Tongji University, Shanghai, 2013 (in Chinese).",
+    "ji2011": "Ji X, Fenves GL, Kajiwara K, Nakashima M. Seismic damage detection of a full-scale shaking table test structure. *Journal of Structural Engineering.* 2011, 137(1): 14-21.",
+    "ching2007": "Ching J, Chen YC. Transitional Markov chain Monte Carlo method for Bayesian model updating, model class selection, and model averaging. *Journal of Engineering Mechanics.* 2007, 133(7): 816-832.",
+    "muto2008": "Muto M, Beck JL. Bayesian updating and model class selection for hysteretic structural models using stochastic simulation. *Journal of Vibration and Control.* 2008, 14(1-2): 7-34.",
+    "behmanesh2015": "Behmanesh I, Moaveni B, Lombaert G, Papadimitriou C. Hierarchical Bayesian model updating for structural identification. *Mechanical Systems and Signal Processing.* 2015, 64-65: 360-376.",
+    "song2019": "Song M, Moaveni B, Papadimitriou C, Stavridis A. Accounting for amplitude of excitation in model updating through a hierarchical Bayesian approach: Application to a two-story reinforced concrete building. *Mechanical Systems and Signal Processing.* 2019, 123: 68-83.",
+    "simoen2013": "Simoen E, Papadimitriou C, Lombaert G. On prediction error correlation in Bayesian model updating. *Journal of Sound and Vibration.* 2013, 332(18): 4136-4152.",
+    "koh1991": "Koh CG, See LM, Balendra T. Estimation of structural parameters in time domain: a substructure approach. *Earthquake Engineering & Structural Dynamics.* 1991, 20(8): 787-801.",
+    "akcelyan2018": "Akcelyan S, Lignos DG, Hikino T. Adaptive numerical method algorithms for nonlinear viscous and bilinear oil damper models subjected to dynamic loading. *Soil Dynamics and Earthquake Engineering.* 2018, 113: 488-502.",
+    "miyamoto2010": "Miyamoto HK, Gilani ASJ, Wada A, Ariyaratana C. Limit states and failure mechanisms of viscous dampers and the implications for large earthquakes. *Earthquake Engineering & Structural Dynamics.* 2010, 39(11): 1279-1297.",
+    "scozzese2021": "Scozzese F, Gioiella L, Dall'Asta A, Ragni L, Tubaldi E. Influence of viscous dampers ultimate capacity on the seismic reliability of building structures. *Structural Safety.* 2021, 91: 102096.",
     "beck": "Beck JL, Katafygiotis LS. Updating models and their uncertainties. I: Bayesian statistical framework. *Journal of Engineering Mechanics.* 1998, 124(4): 455-461.",
 })
 src = "\n".join(open(H / f, encoding="utf8").read() for f in ["part1.md", "part2.md", "part3.md"])
 subprocess.run([sys.executable, str(H / "gen_tables.py")], check=True, capture_output=True)
-for k, v in json.load(open(H / "build_tables.json", encoding="utf8")).items():
-    src = src.replace(k, v)
+TOK = json.load(open(H / "build_tables.json", encoding="utf8"))
+for k in sorted(TOK, key=len, reverse=True):
+    src = src.replace(k, TOK[k])
+left = sorted(set(re.findall(r"\b(?:I4|HIER)_[A-Z0-9_]+|TABLE_[A-Z]+", src)))
+if left:
+    print("WARNING unresolved placeholders:", left)
 order = []
 def cite(m):
     keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
@@ -45,7 +60,7 @@ refs = "\n\n".join(f"[{i + 1}] {DB[k]}" for i, k in enumerate(order))
 body = body.replace("<!--REFERENCES-->", refs)
 (H / "build").mkdir(exist_ok=True)
 open(H / "build" / "manuscript_numbered.md", "w", encoding="utf8").write(body)
-out = H / "Main_Document_v2.docx"
+out = H / "Main_Document_v3.docx"
 subprocess.run(["pandoc", str(H / "build" / "manuscript_numbered.md"), "-o", str(out),
                 "--resource-path", str(H) + ":" + str(H.parent / "analysis"),
                 "--reference-doc", str(H / "reference.docx")], check=True)
