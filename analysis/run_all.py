@@ -24,6 +24,16 @@ OUT = Path(__file__).parent / "results"; OUT.mkdir(exist_ok=True)
 FIG = Path(__file__).parent / "figures"; FIG.mkdir(exist_ok=True)
 plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman", "mathtext.it": "Times New Roman:italic", "mathtext.bf": "Times New Roman:bold", "font.size": 9, "axes.grid": True, "grid.linestyle": ":",
                      "figure.dpi": 150, "savefig.dpi": 300, "savefig.bbox": "tight"})
+
+# also write a vector PDF (TrueType fonts embedded) next to every PNG, as required for journal artwork
+import matplotlib.figure as _mf
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
+_orig_savefig = _mf.Figure.savefig
+def _savefig_png_pdf(self, fname, *a, **k):
+    _orig_savefig(self, fname, *a, **k)
+    if str(fname).endswith(".png"):
+        _orig_savefig(self, str(fname)[:-4] + ".pdf", *a, **k)
+_mf.Figure.savefig = _savefig_png_pdf
 FLOORS = ["3F", "4F", "5F", "6F", "7F", "8F", "RF"]
 STORY = ["1-2F", "3F", "4F", "5F", "6F", "7F", "8F"]
 R = {}
@@ -286,7 +296,7 @@ for i, pair in enumerate([("2010-06-13", "2011-03-24"), ("2011-03-09", "2011-04-
     for n, c in zip(pair, ["k", "tab:red"]):
         d = modal[n]
         ax[i].plot(d["_f"], np.abs(d["_H"]), color=c, lw=0.8,
-                   label=f"{n} ({events[n].peaks['a0_gal']:.0f} gal): {d['f1']:.3f} Hz")
+                   label=f"{n} ({events[n].peaks['a0_gal']:.0f} cm/s²): {d['f1']:.3f} Hz")
     ax[i].set_xlim(0.3, 3); ax[i].set_xlabel("frequency (Hz)"); ax[i].set_ylabel("|H| 8F/1F")
     ax[i].legend(fontsize=6); ax[i].set_title(["(a) equal input amplitude", "(b) foreshock vs aftershock"][i])
 fig.tight_layout(); fig.savefig(FIG / "fig_transfer_functions.png"); plt.close(fig)
@@ -329,7 +339,7 @@ fig.tight_layout(); fig.savefig(FIG / "fig_mainshock_demand.png"); plt.close(fig
 # Fig F: progressive failure time history
 tt = np.arange(len(ag)) * dtm
 fig, ax = plt.subplots(3, 1, figsize=(7.2, 4.2), sharex=True)
-ax[0].plot(tt, 100 * ag, color="0.4", lw=0.4); ax[0].set_ylabel("1F acc (gal)")
+ax[0].plot(tt, 100 * ag, color="0.4", lw=0.4); ax[0].set_ylabel("1F acc (cm/s²)")
 ax[1].plot(tt, 1e3 * drifts(u)[0], color="tab:blue", lw=0.5, label="intact dampers")
 ax[1].plot(tt, 1e3 * drifts(up)[0], color="tab:red", lw=0.5, label="1F dampers rupture")
 for sgn in (1, -1):
@@ -386,7 +396,7 @@ for n, d in modal.items():
     ax.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=6, xytext=(3, 2), textcoords="offset points")
 ax.axhline(fcheck["2010-06-13"]["no_1F_dampers"], color="tab:blue", ls=":", lw=0.8)
 ax.text(5, fcheck["2010-06-13"]["no_1F_dampers"] + 0.004, "2010 model without 1F dampers", fontsize=6, color="tab:blue")
-ax.set_xscale("log"); ax.set_xlabel("8F peak acceleration (gal)"); ax.set_ylabel("fundamental frequency (Hz)")
+ax.set_xscale("log"); ax.set_xlabel("8F peak acceleration (cm/s²)"); ax.set_ylabel("fundamental frequency (Hz)")
 fig.tight_layout(); fig.savefig(FIG / "fig_frequency_amplitude.png"); plt.close(fig)
 
 

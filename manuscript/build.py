@@ -27,6 +27,8 @@ DB.update({
     "scozzese2021": "Scozzese F, Gioiella L, Dall'Asta A, Ragni L, Tubaldi E. Influence of viscous dampers ultimate capacity on the seismic reliability of building structures. *Structural Safety.* 2021, 91: 102096.",
     "beck": "Beck JL, Katafygiotis LS. Updating models and their uncertainties. I: Bayesian statistical framework. *Journal of Engineering Mechanics.* 1998, 124(4): 455-461.",
 })
+ELS = json.load(open(H / "refs_elsevier.json", encoding="utf8"))
+DB.update(ELS)
 src = "\n".join(open(H / f, encoding="utf8").read() for f in ["part1.md", "part2.md", "part3.md"])
 subprocess.run([sys.executable, str(H / "gen_tables.py")], check=True, capture_output=True)
 TOK = json.load(open(H / "build_tables.json", encoding="utf8"))

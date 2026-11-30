@@ -9,6 +9,16 @@ import matplotlib.pyplot as plt
 FIG = Path("figures"); RES = Path("results")
 plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman", "mathtext.it": "Times New Roman:italic", "mathtext.bf": "Times New Roman:bold", "font.size": 9, "axes.grid": True, "grid.linestyle": ":",
                      "savefig.dpi": 300, "savefig.bbox": "tight"})
+
+# also write a vector PDF (TrueType fonts embedded) next to every PNG, as required for journal artwork
+import matplotlib.figure as _mf
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
+_orig_savefig = _mf.Figure.savefig
+def _savefig_png_pdf(self, fname, *a, **k):
+    _orig_savefig(self, fname, *a, **k)
+    if str(fname).endswith(".png"):
+        _orig_savefig(self, str(fname)[:-4] + ".pdf", *a, **k)
+_mf.Figure.savefig = _savefig_png_pdf
 EV = ["2010-06-13", "2011-03-09", "2011-03-24", "2011-04-07"]
 COL = {"2010-06-13": "k", "2011-03-09": "0.45", "2011-03-24": "tab:red", "2011-04-07": "tab:orange"}
 
@@ -77,7 +87,7 @@ for post, c, lab in [(0, "k", "pre-earthquake"), (1, "tab:red", "post-earthquake
 ax[0].set_xscale("log"); ax[0].set_xlabel("8F RMS acceleration in window (m/s²)"); ax[0].set_ylabel("frame-stiffness factor $s_k$")
 ax[0].legend(fontsize=5.5, ncol=2); ax[0].set_title("(a) window estimates and hierarchical fit", fontsize=8)
 ax[1].hist(np.exp(S[:, 2]), bins=50, color="tab:red", alpha=0.7, density=True)
-ax[1].set_xlabel("post / pre stiffness ratio $e^{g}$"); ax[1].set_ylabel("posterior density")
+ax[1].set_xlabel("post / pre stiffness ratio $\\exp(g)$"); ax[1].set_ylabel("posterior density")
 ax[1].set_title("(b) shift at equal amplitude", fontsize=8)
 fig.tight_layout(); fig.savefig(FIG / "fig_v3_hierarchical.png"); plt.close(fig)
 
@@ -250,3 +260,66 @@ if (RES / "item15_modelsel_NS.json").exists():
     ax[2].set_xlabel("post/pre stiffness ratio at equal amplitude"); ax[2].legend(fontsize=6); ax[2].set_title("(c) hierarchical model", fontsize=8)
     fig.tight_layout(); fig.savefig(FIG / "fig_v4_ns_vs_ew.png"); plt.close(fig)
 print("v4 figures done")
+
+# ------------------------------------------------ model schematic (Figure 5): 7-DOF model and substructure split
+from matplotlib.patches import Rectangle, Polygon, FancyArrowPatch
+def spring(ax, x, y0, y1, w=0.12, n=6):
+    ys = np.linspace(y0 + 0.12 * (y1 - y0), y1 - 0.12 * (y1 - y0), 2 * n + 1)
+    xs = [x] + [x + (w if i % 2 else -w) for i in range(1, len(ys) - 1)] + [x]
+    ax.plot([x, x], [y0, ys[0]], "k", lw=0.8); ax.plot(xs, ys, "k", lw=0.8); ax.plot([x, x], [ys[-1], y1], "k", lw=0.8)
+def dashpot(ax, x, y0, y1, w=0.13, color="k"):
+    ym = 0.5 * (y0 + y1)
+    ax.plot([x, x], [y0, ym - 0.12], color=color, lw=0.8)
+    ax.plot([x - w, x - w, x + w, x + w], [ym + 0.12, ym - 0.12, ym - 0.12, ym + 0.12], color=color, lw=0.8)
+    ax.plot([x - 0.8 * w, x + 0.8 * w], [ym, ym], color=color, lw=1.6); ax.plot([x, x], [ym, y1], color=color, lw=0.8)
+def story(ax, xc, y0, y1, label, damper_label):
+    spring(ax, xc - 0.35, y0, y1); dashpot(ax, xc + 0.05, y0, y1); dashpot(ax, xc + 0.55, y0, y1, color="tab:blue")
+    for yy in (y0, y1):
+        ax.plot([xc - 0.35, xc + 0.55], [yy, yy], "k", lw=0.8)
+    ax.text(xc - 0.62, 0.5 * (y0 + y1), label, ha="right", va="center", fontsize=7)
+    ax.text(xc + 0.75, 0.5 * (y0 + y1), damper_label, ha="left", va="center", fontsize=6.5, color="tab:blue")
+def mass(ax, xc, y, label):
+    ax.add_patch(Rectangle((xc - 0.55, y), 1.3, 0.28, fc="0.85", ec="k", lw=0.8))
+    ax.text(xc + 0.1, y + 0.14, label, ha="center", va="center", fontsize=7)
+def ground(ax, xc, y):
+    ax.plot([xc - 0.7, xc + 0.9], [y, y], "k", lw=1.2)
+    for xx in np.linspace(xc - 0.65, xc + 0.85, 9):
+        ax.plot([xx, xx - 0.1], [y, y - 0.12], "k", lw=0.6)
+def sensor_acc(ax, x, y, txt):
+    ax.add_patch(Polygon([[x, y], [x + 0.18, y + 0.12], [x + 0.18, y - 0.12]], closed=True, fc="tab:red", ec="tab:red"))
+    ax.text(x + 0.24, y, txt, va="center", fontsize=6.5, color="tab:red")
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 5.0), gridspec_kw={"width_ratios": [1.15, 1]})
+floors = ["3F", "4F", "5F", "6F", "7F", "8F", "RF"]
+dl = ["$n\\,f_{d,1}$"] + [f"$n\\,f_{{d,{i}}}$" for i in range(2, 8)]
+for k_, a in enumerate(ax):
+    a.set_xlim(-1.8, 3.4); a.set_ylim(-0.6, 8.6 if k_ == 0 else 8.6); a.axis("off")
+xc = 0.4
+ground(ax[0], xc, 0.0)
+y = 0.0
+for i in range(7):
+    story(ax[0], xc, y, y + 0.9, f"$k_{i + 1},\\,c_{{f,{i + 1}}}$", dl[i]); y += 0.9
+    mass(ax[0], xc, y, f"$m_{i + 1}$ ({floors[i]})"); y += 0.28
+sensor_acc(ax[0], xc + 0.85, -0.2, "$\\ddot x_g$ (1F, measured)")
+sensor_acc(ax[0], xc + 0.85, 2 * 1.18 - 0.14, "4F acc.")
+sensor_acc(ax[0], xc + 0.85, 6 * 1.18 - 0.14, "8F acc.")
+ax[0].text(xc + 1.6, -0.55, "1F damper force & def.", fontsize=6, color="tab:blue")
+ax[0].text(xc + 1.6, 6 * 1.18 + 0.35, "8F damper\nforce & def.", fontsize=6, color="tab:blue")
+ycut = 2 * 1.18 + 0.05
+ax[0].plot([-1.7, 3.3], [ycut, ycut], "--", color="tab:green", lw=1.0)
+ax[0].text(-1.7, ycut + 0.1, "interface: 4F (instrumented)", fontsize=6.5, color="tab:green")
+ax[0].text(-1.7, 0.9, "lower part: stories 1-2\n(base to 4F, $s_L$)", fontsize=6.5, color="tab:green")
+ax[0].text(-1.7, 5.0, "upper part: stories 3-7\n(4F to roof, $s_U$)", fontsize=6.5, color="tab:green")
+ax[0].set_title("(a) seven-DOF model with explicit dampers", fontsize=8)
+# (b) upper substructure
+ground(ax[1], xc, 2 * 1.18 + 0.28)
+y = 2 * 1.18 + 0.28
+for i in range(2, 7):
+    story(ax[1], xc, y, y + 0.9, f"$s_U k_{i + 1}$", f"$n\\,f_{{d,{i + 1}}}$"); y += 0.9
+    mass(ax[1], xc, y, f"$m_{i + 1}$ ({floors[i]})"); y += 0.28
+ax[1].add_patch(FancyArrowPatch((xc - 0.9, 2 * 1.18 + 0.05), (xc + 1.1, 2 * 1.18 + 0.05), arrowstyle="<->", mutation_scale=8, color="tab:red"))
+ax[1].text(xc + 0.1, 2 * 1.18 - 0.35, "input: measured 4F acceleration $\\ddot x_4$", ha="center", fontsize=6.5, color="tab:red")
+sensor_acc(ax[1], xc + 0.85, 6 * 1.18 - 0.14, "8F acc. (output)")
+ax[1].text(xc + 1.6, 6 * 1.18 + 0.35, "8F damper def.\n(output)", fontsize=6, color="tab:blue")
+ax[1].set_title("(b) upper substructure (independent of 1F and soil)", fontsize=8)
+fig.tight_layout(); fig.savefig(FIG / "fig_v4_model.png"); plt.close(fig)
+print("model schematic done")

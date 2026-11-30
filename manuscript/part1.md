@@ -2,44 +2,88 @@
 title: "Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake"
 ---
 
-Rui Zhang^1,2^, Songtao Xue^1,3^, Kangqian Xu^4,\*^, Zhuoran Yi^1,5^, Liyu Xie^1^
+::: {custom-style="Compact"}
+Rui Zhang^a,1^, Songtao Xue^a,b^, Kangqian Xu^c,\*^, Zhuoran Yi^a,d^, Liyu Xie^a^
 
-1\. Department of Disaster Mitigation for Structures, Tongji University, Shanghai, China\
-2\. Université catholique de Louvain (UCLouvain), Louvain-la-Neuve, Belgium\
-3\. Department of Architecture, Tohoku Institute of Technology, Sendai, Japan\
-4\. School of Civil Engineering, Qingdao University of Technology, Qingdao, China\
-5\. Department of Architecture and Building Science, Tohoku University, Sendai, Japan
+^a^ Department of Disaster Mitigation for Structures, Tongji University, 1239 Siping Road, Shanghai 200092, China
+
+^b^ Department of Architecture, Tohoku Institute of Technology, 35-1 Yagiyama Kasumi-cho, Taihaku-ku, Sendai 982-8577, Japan
+
+^c^ School of Civil Engineering, Qingdao University of Technology, Qingdao 266520, China
+
+^d^ Department of Architecture and Building Science, Tohoku University, 6-6 Aramaki Aza Aoba, Aoba-ku, Sendai 980-8579, Japan
+
+^1^ Present address: Université catholique de Louvain (UCLouvain), Place de l'Université 1, 1348 Louvain-la-Neuve, Belgium.
 
 \* Corresponding author: Kangqian Xu, School of Civil Engineering, Qingdao University of Technology, Qingdao 266520, China. E-mail: xukangqian\@qut.edu.cn
 
+ORCID iDs: Rui Zhang [to be added]; Songtao Xue [to be added]; Kangqian Xu [to be added]; Zhuoran Yi [to be added]; Liyu Xie [to be added].
+
+:::
+
 # Abstract
 
-Strong earthquakes often disable the monitoring systems that should document them. This study re-examines an instrumented eight-story steel building in Sendai whose first-story oil dampers ruptured during the 2011 Great East Japan Earthquake, while a power outage prevented recording of the mainshock response. Six records (2005–2015), including direct damper measurements, are analysed with sensor-level checks, Bayesian damper-law selection, TMCMC identification of a model with explicit dampers, a posterior-predictive reconstruction of the unrecorded mainshock with stroke-end contact and rupture, Bayesian model-class selection, substructure identification, a hierarchical amplitude-dependent stiffness model and within-record Kalman tracking. The first-story dampers entered their cushion zone during the foreshock and were disconnected after the mainshock. The reconstructed first-story piston travel had a median of I4_XP1_MED mm against an allowable 24 mm, and rupture occurred I4_TR_MED s into the record, in agreement with earlier estimates. For both post-earthquake records, "damper loss only" and "frame softening only" are decisively rejected: the data require the lost dampers together with a distributed reduction of about 20% in effective stiffness (post-to-pre ratio HIER_RATIO in EW and NS_RATIO in NS), which also appears in an upper substructure unaffected by the first story and the soil. Blind cross-event predictions, leave-one-sensor-out tests, interval calibration and alternative error models confirm these conclusions. The frequency drop after the earthquake is therefore caused mainly by distributed stiffness loss, not by the damper failure.
+Strong earthquakes often disable the monitoring systems that should document them. This study re-examines an instrumented eight-story steel building in Sendai whose first-story oil dampers ruptured during the 2011 Great East Japan Earthquake, while a power outage prevented recording of the mainshock response. Six records (2005–2015), including direct damper measurements, are analysed with sensor-level checks, Bayesian damper-law selection, transitional Markov chain Monte Carlo (TMCMC) identification of a model with explicit dampers, a posterior-predictive reconstruction of the unrecorded mainshock with stroke-end contact and rupture, Bayesian model-class selection, substructure identification, a hierarchical amplitude-dependent stiffness model and within-record Kalman tracking. The first-story dampers entered their cushion zone during the foreshock and were disconnected after the mainshock. The reconstructed first-story piston travel had a median of I4_XP1_MED mm against an allowable 24 mm, and rupture occurred I4_TR_MED s into the record, in agreement with earlier estimates. For both post-earthquake records, "damper loss only" and "frame softening only" are decisively rejected: the data require the lost dampers together with a distributed reduction of about 20% in effective stiffness (post-to-pre ratio HIER_RATIO in the east–west and NS_RATIO in the north–south direction), which also appears in an upper substructure unaffected by the first story and the soil. Blind cross-event predictions, leave-one-sensor-out tests, interval calibration and alternative error models confirm these conclusions. The frequency drop after the earthquake is therefore caused mainly by distributed stiffness loss, not by the damper failure.
 
 **Keywords:** Oil dampers; Bayesian model updating; Model class selection; Kalman filter; Hierarchical Bayesian modelling; Substructure identification; 2011 Great East Japan Earthquake
 
 # 1. Introduction
 
-Vibration control systems are widely used to improve the seismic performance of buildings [@r1;@r2], and their effectiveness has been demonstrated extensively in shaking-table tests and numerical simulations [@r3;@r4;@r5]. Evidence on how these devices behave in real buildings during strong earthquakes is, however, scarce, because strong-motion events are rare and monitoring systems frequently fail at the most critical loading stage. As a result, the in-service failure mechanisms and residual performance of damping devices remain insufficiently documented [@r6].
+## 1.1 Background and problem statement
 
-The 2011 Great East Japan Earthquake (GEJE) provided a rare opportunity in this respect. Reconnaissance of response-controlled buildings found generally good performance [@r6], which makes the eight-story steel building of Tohoku Institute of Technology in Sendai a rare negative case: all oil dampers in its first story ruptured, which its investigators describe as the first in-service oil-damper failure in an earthquake, while the frame showed no significant visible damage [@r7;@r8]. All studies of the building to date come from one research group. The design report documents the damping system and its forced-vibration tests [@r44]. Cao et al. [@r7] reported the damage, Qiu [@qiu] analysed the records before and after the mainshock and simulated the mainshock with a finite-element model, Xie et al. [@r8] attributed the failure to insufficient stroke and collision of the piston with the abutment, and Cao et al. [@r9] proposed a retrofit. Tong et al. examined the dynamic properties before and after the earthquake [@r10], long-term monitoring [@r11], particle-filter identification of a nonlinear oil-damper model [@r12] and floor-wise damping under strong earthquakes [@r13]. Comparable before–during–after analyses of other controlled buildings [@dan], the amplitude- and time-dependent wander of natural frequencies in instrumented buildings [@clinton] and the small frequency changes produced by real damage in full-scale tests [@ji2011] show that frequency changes alone are an ambiguous damage indicator.
+Vibration control systems are widely used to improve the seismic performance of buildings [@r1;@r2], and their effectiveness has been demonstrated in shaking-table tests and simulations [@r3;@r4;@r5]. Evidence on how the devices behave in real buildings during strong earthquakes is scarce, because strong-motion events are rare and monitoring systems often fail at the critical moment [@r6]. Reconnaissance after the 2011 Great East Japan Earthquake (GEJE) found generally good performance of response-controlled buildings [@r6]. This makes an eight-story steel building in Sendai a rare negative case: all its first-story oil dampers ruptured, the first documented in-service oil-damper failure in an earthquake, while the frame showed no significant visible damage [@r7;@r8]. A power outage prevented the recording of the mainshock response.
 
-Three questions nevertheless remain open. First, the mainshock demand on the dampers has only been estimated by single deterministic simulations, which gave 60–77 mm for the first story [@r7;@r8;@qiu]; its uncertainty, the time of rupture and the consequences of stroke-end contact have not been quantified. Second, the reduction of the fundamental frequency after the earthquake has been attributed to the loss of damper stiffness [@r7;@r8;@r10], although the finite-element model of Qiu [@qiu] indicates that removing the dampers changes the first frequency by less than 1%; no study has separated damper loss from a change in the frame by a formal test. Third, the damper constitutive law has been chosen by assumption rather than by evidence, and its amplitude dependence has not been examined across records.
+The problem addressed here is stated as follows.
 
-System identification provides the tools for these questions. When the damper model is known, restoring-force identification reduces to parameter estimation, for which Kalman filter (KF)-based methods are widely used [@r14;@r15;@r16;@r17;@r18]. When the model is unknown, damper forces can be treated as unknown inputs [@r19;@r20;@r21;@r22;@r23;@r24;@r25;@r26;@r27;@r28;@r29]. Adaptive filters mitigate the sensitivity of KF estimators to the noise covariances [@r30;@r31;@r32;@r33;@r34;@r35;@r36;@r37;@r38;@r39;@r40;@r41;@r42]. Bayesian model updating [@beck] quantifies parameter uncertainty and, through the evidence, ranks competing model classes [@ching2007;@muto2008]; hierarchical formulations pool several data sets and represent amplitude-dependent parameters [@behmanesh2015;@song2019]; and substructure identification isolates parts of a structure using measured interface motion [@koh1991]. Prediction errors in field applications are correlated and dominated by model-form error, which must be accounted for to avoid overconfident posteriors [@simoen2013]. On the device side, Maxwell-type models with series brace stiffness are the accepted baseline for oil and viscous dampers [@akcelyan2018], and end-stroke impact makes their failure brittle [@miyamoto2010;@scozzese2021]. These tools have not been combined for a damped building with incomplete records.
+- **Given:** (i) the base acceleration of the mainshock, without any structural response; (ii) complete records of floor accelerations and of the force and deformation of one first-story and one eighth-story damper for five smaller events before and after the mainshock (2005–2015), in two horizontal directions; (iii) the floor masses, the damper capacities and the observed damage pattern.
+- **Required:** (a) the force and deformation demands on the dampers during the unrecorded mainshock, with their uncertainty and the time of failure; (b) the state of the damping system and of the structure after the earthquake; (c) the cause of the observed drop in the natural frequency.
+- **Assumptions:** planar shear-type behavior in each horizontal direction, linear frame behavior at the amplitudes of the records, and damper behavior represented by constitutive laws selected from the measured device data.
 
-This paper develops a forensic, capacity-based evaluation framework for passively controlled buildings with incomplete monitoring data and applies it to this building. Its contributions are:
+## 1.2 State of the art
 
-1. Sensor-level forensics of six records (2005–2015), which show that the first-story damper reached its cushion zone in the foreshock two days before the mainshock and was mechanically disconnected after it, while the eighth-story damper remained functional.
-2. Bayesian selection of the damper constitutive law from measured force–deformation records, which favors a standard linear solid (Maxwell element with a parallel spring) and shows that its properties are amplitude dependent.
-3. A seven-degree-of-freedom model with explicit dampers identified by output error, an adaptive extended Kalman filter (AEKF) and TMCMC, with the prediction-error correlation accounted for through effective sample sizes.
-4. A posterior-predictive reconstruction of the unrecorded mainshock with nonlinear dampers, stroke-end contact and rupture, conditioned on the observed damage pattern, which yields the rupture time, the posterior of the rupture capacity and damper fragility curves.
-5. Bayesian model-class selection, substructure identification and a hierarchical amplitude-dependent model, which together separate the loss of the first-story dampers from a distributed reduction of the effective stiffness.
-6. Within-record tracking of the frame stiffness and the damper efficiency by a joint state–parameter Kalman filter with smoothing, validated on synthetic step changes, which separates reversible amplitude-dependent softening from the permanent change.
-7. A validation programme: blind cross-event and amplitude-extrapolation predictions, leave-one-sensor-out tests, calibration of predictive intervals, sensitivity to the prediction-error model and the priors, an identifiability check of damper versus frame damping, and an independent analysis of the north–south direction.
-8. An open, verified re-implementation of the analysis, which corrects several inconsistencies of the earlier implementation (Section 3.8).
+Methods applicable to this problem fall into five families.
 
-Section 2 describes the building, its damage and the monitoring data. Section 3 presents the framework and methods, and Section 4 the results. Section 5 discusses the implications and limitations, and Section 6 concludes.
+- **Modal change detection.** Changes in natural frequencies or transfer functions are easy to obtain from routine records. However, frequencies wander with amplitude, temperature and time even without damage [@clinton], and real damage can change them only by a few percent [@ji2011]. Frequency changes alone therefore cannot separate damage mechanisms [@dan].
+- **Kalman-filter-based joint state–parameter estimation.** Extended, unscented and adaptive Kalman filters identify parameters of linear and nonlinear structures recursively and can follow time variation [@r14;@r15;@r16;@r17;@r18;@r30;@r31;@r32;@r33;@r34;@r35;@r36;@r37;@r38;@r39;@r40;@r41;@r42]. They are efficient, but their results depend on the noise covariances. They provide no formal comparison of competing explanations, and their uncertainty statements are approximate.
+- **Unknown-input (force) estimation.** Damper forces can be treated as unknown inputs and estimated together with the states [@r19;@r20;@r21;@r22;@r23;@r24;@r25;@r26;@r27;@r28;@r29]. This avoids a damper model but requires that the input be observable from the sensors. Without collocated or displacement-type measurements the low-frequency content drifts [@r21].
+- **Bayesian model updating and model-class selection.** Stochastic simulation methods such as transitional Markov chain Monte Carlo (TMCMC) provide parameter posteriors and the evidence for competing model classes [@beck;@ching2007;@muto2008]. Hierarchical formulations pool several data sets and represent amplitude-dependent parameters [@behmanesh2015;@song2019]. Their cost is higher, and the evidence is sensitive to the prediction-error model, whose correlation must be accounted for [@simoen2013].
+- **Substructure identification.** Using measured interface motion as input reduces the number of unknowns and isolates parts of a structure [@koh1991]. It requires instrumented interfaces.
+
+For the devices themselves, Maxwell-type models with series brace stiffness are the accepted baseline for oil and viscous dampers [@akcelyan2018], and end-stroke impact makes their failure brittle and code stroke margins potentially insufficient [@miyamoto2010;@scozzese2021].
+
+For this building, earlier studies by one research group documented the damping system [@r44] and the damage [@r7]. They estimated the mainshock demand by deterministic simulation [@r8;@qiu] and attributed the failure to insufficient stroke [@r8]. They also proposed a retrofit [@r9] and identified modal properties, damping and a nonlinear damper model from the monitoring records [@r10;@r11;@r12;@r13].
+
+## 1.3 Motivation
+
+Three questions remain open:
+
+1. The mainshock demand has only been estimated by single deterministic simulations (60–77 mm for the first story [@r7;@r8;@qiu]). Its uncertainty, the time of rupture and the effect of stroke-end contact are unknown.
+2. The post-earthquake frequency drop has been attributed to the loss of damper stiffness [@r7;@r8;@r10], although a finite-element model indicates that removing the dampers changes the first frequency by less than 1% [@qiu]. No formal test has separated damper loss from a change in the structure.
+3. The damper constitutive law has been assumed rather than selected by evidence, and its amplitude dependence has not been examined across records.
+
+None of the method families above answers these questions alone. Kalman filters do not compare hypotheses, unknown-input estimation is unobservable with the available sensors, and modal changes are ambiguous.
+
+## 1.4 Principle of the approach and contributions
+
+The approach combines the families according to their strengths. Bayesian model-class selection, with a calibrated prediction-error model, compares explicit physical hypotheses. Substructuring at an instrumented floor localizes changes. A hierarchical model separates amplitude effects from permanent change. A joint state–parameter Kalman filter tests whether parameters are constant within a record. A posterior-predictive simulation with nonlinear dampers, conditioned on the observed damage, reconstructs the unrecorded mainshock. Every component is verified on synthetic data and validated on held-out records. The contributions are:
+
+1. Sensor-level forensics showing that the first-story damper reached its cushion zone in the foreshock and was disconnected after the mainshock, while the eighth-story damper remained functional.
+2. Bayesian selection of the damper law from measured force–deformation records, which favors a standard linear solid and establishes its amplitude dependence.
+3. A posterior-predictive reconstruction of the unrecorded mainshock with stroke-end contact and rupture, conditioned on the observed damage. It yields the rupture time, capacity posteriors and fragility curves.
+4. Bayesian model-class selection, upper-substructure identification and a hierarchical amplitude-dependent model, which together separate the loss of the first-story dampers from a distributed stiffness reduction.
+5. Joint Kalman tracking within records, which separates reversible amplitude-dependent softening from the permanent change.
+6. A validation programme comprising:
+   - blind cross-event predictions;
+   - leave-one-sensor-out tests;
+   - interval calibration;
+   - error-model sensitivity;
+   - an identifiability check of damper versus frame damping;
+   - an independent analysis of the north–south direction.
+7. An open, verified implementation, which also corrects inconsistencies of an earlier implementation (Section 3.8).
+
+**Expected impact.** The results show how damage to the damping system and to the building can be distinguished from incomplete monitoring data, with quantified confidence. The approach is transferable to other instrumented controlled buildings. The findings also bear directly on stroke design and post-earthquake inspection of oil-damped buildings.
+
+Section 2 describes the building, its damage and the data. Section 3 presents the methods, Section 4 the results, Section 5 the discussion and limitations, and Section 6 the conclusions. Appendices A–H give the formulation of each method.
 
 # 2. Building, observed damage and monitoring data
 
@@ -106,9 +150,9 @@ where $\mathbf{x}$ is the displacement relative to the base, $\mathbf{M}=\mathrm
 
 $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
-Unlike the earlier implementation, the dampers are part of the identification model, so that the frame parameters and the damper contribution are not confounded. Equation (1) is integrated exactly for piecewise-constant input (zero-order hold), and absolute accelerations are obtained from the state equation.
+Unlike the earlier implementation, the dampers are part of the identification model, so that the frame parameters and the damper contribution are not confounded. Story $i$ connects DOF $i-1$ and DOF $i$ (DOF 0 is the base), so story 1 is the atrium story and story 7 lies between the eighth floor and the roof; in the tables, stories are labelled by the floor at their bottom. Equation (1) is integrated exactly for piecewise-constant input (zero-order hold), and absolute accelerations are obtained from the state equation.
 
-![Figure 5. Seven-DOF shear model of the building with frame and damper elements.](media/fig6_model.png){width=3.2in}
+![Figure 5. (a) Seven-degree-of-freedom shear model with frame (spring, dashpot) and damper elements in each story, the sensor locations and the interface used for substructuring at the instrumented fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
 
 ## 3.3 Stage 0: sensor health and damper-law selection
 
@@ -151,7 +195,7 @@ The first-story piston starts from the offset of −2.2 mm recorded before the f
 
 ## 3.6 Stage 3: post-earthquake model-class selection, substructure and hierarchical analyses
 
-For each record, seven model classes are compared by their evidence (Table 8). All classes share the frame shape identified on 2011-03-09 and the frame damping ratio as a free nuisance parameter. The upper-story dampers use the law measured by the eighth-story damper in the same record. The first-story damper contribution is scaled by an efficiency factor $\eta$ (uniform prior on [0, 1.5]) relative to the Kelvin law of the amplitude-matched pre-earthquake record (2010-06-13 for 2011-03-24, 2011-03-09 for 2011-04-07). The frame stiffness is scaled globally ($s_k$) or separately for stories 1–2 ($s_L$) and 3–8 ($s_U$), with log-uniform priors. The classes are:
+For each record, seven model classes are compared by their evidence (Table 8). All classes share the frame shape identified on 2011-03-09 and the frame damping ratio as a free nuisance parameter. The upper-story dampers use the law measured by the eighth-story damper in the same record. The first-story damper contribution is scaled by an efficiency factor $\eta$ (uniform prior on [0, 1.5]) relative to the Kelvin law of the amplitude-matched pre-earthquake record (2010-06-13 for 2011-03-24, 2011-03-09 for 2011-04-07). The frame stiffness is scaled globally ($s_k$) or separately for stories 1–2, from the base to the fourth floor ($s_L$), and stories 3–7, from the fourth floor to the roof ($s_U$), with log-uniform priors. The classes are:
 
 - C0: no change;
 - C1: damper efficiency only;
@@ -163,13 +207,13 @@ For each record, seven model classes are compared by their evidence (Table 8). A
 
 The fourth- and eighth-floor accelerations and the seventh-story deformation are used; the first-story damper channel is excluded because its health is in question. The two pre-earthquake records serve as controls.
 
-**Upper substructure.** Stories 3–8 (DOFs 3–7) are identified separately, driven by the measured fourth-floor absolute acceleration and observed through the eighth-floor acceleration and the seventh-story deformation [@koh1991]. This substructure contains no first-story damper and is insensitive to the base and soil, so a stiffness change identified in it cannot be caused by the loss of the first-story dampers or by soil–structure interaction (Appendix E).
+**Upper substructure.** Stories 3–7 (DOFs 3–7, from the fourth floor to the roof) are identified separately, driven by the measured fourth-floor absolute acceleration and observed through the eighth-floor acceleration and the seventh-story deformation [@koh1991]. This substructure contains no first-story damper and is insensitive to the base and soil, so a stiffness change identified in it cannot be caused by the loss of the first-story dampers or by soil–structure interaction (Appendix E).
 
 **Hierarchical amplitude model.** Each record is divided into 20-s windows (10-s step) with significant response. In each window the frame-stiffness factor $s_k$ is estimated on a grid, with the first-story dampers present before and removed after the mainshock. The unknown initial state of the window is eliminated by linear least squares (variable projection), and the frame damping is marginalised. The window estimates $y_w=\ln s_{k,w}$, with posterior standard deviations $s_w$, are modelled as
 
 $$y_w=a+b\ln A_w+g\,\mathbb{1}_{\mathrm{post}}+u_e+\epsilon_w,\qquad u_e\sim\mathcal N(0,\tau^2),\quad \epsilon_w\sim\mathcal N(0,s_w^2+\sigma^2) \qquad (6)$$
 
-where $A_w$ is the RMS eighth-floor acceleration of the window and $u_e$ is an event random effect [@behmanesh2015;@song2019]. The term $b$ represents the amplitude dependence of the effective stiffness, and $e^{g}$ is the post-to-pre stiffness ratio at equal amplitude. Flat priors are used for $a$, $b$ and $g$, and half-normal priors for $\tau$ and $\sigma$. The posterior is sampled by Metropolis-within-Gibbs (Appendix F).
+where $A_w$ is the RMS eighth-floor acceleration of the window and $u_e$ is an event random effect [@behmanesh2015;@song2019]. The term $b$ represents the amplitude dependence of the effective stiffness, and $\exp(g)$ is the post-to-pre stiffness ratio at equal amplitude. Flat priors are used for $a$, $b$ and $g$, and half-normal priors for $\tau$ and $\sigma$. The posterior is sampled by Metropolis-within-Gibbs (Appendix F).
 
 **Within-record tracking.** The model classes assume parameters that are constant within a record. To test this assumption, the frame-stiffness factor and the damper efficiency are tracked through each record by a joint state–parameter extended Kalman filter (EKF) [@r32] followed by a Rauch–Tung–Striebel smoother. The state $\mathbf z_k=[\mathbf x_k^{\mathsf T},\dot{\mathbf x}_k^{\mathsf T},\ln s_{k,k},\eta_k]^{\mathsf T}$ is propagated exactly for the current parameters, with random-walk parameters
 
