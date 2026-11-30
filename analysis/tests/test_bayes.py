@@ -62,3 +62,24 @@ def test_rupture_removes_damper_force():
     out = m.run(ag, 0.01, sub=2, record_every=1)
     assert np.isfinite(out["t_rup"][0, 0]) and not out["alive"][0, 0]
     assert np.all(out["rec"]["F"][-10:, 0, 0] == 0)
+
+
+def test_tracker_recovers_stiffness_step():
+    from bldg.tracking import Tracker
+    from bldg.batch import state_matrices
+    rng = np.random.default_rng(2)
+    dt = 0.02; N = 2000; t = np.arange(N) * dt
+    ag = np.convolve(rng.standard_normal(N), np.ones(4) / 4, "same") * 0.5
+    kd = np.r_[3.4e6, [1.2e6] * 6] * 4; cd = np.r_[3.7e5, [1.5e5] * 6] * 4
+    sk = np.where(t < 20, 1.0, 0.8)
+    x = np.zeros(14); Y = np.zeros((3, N)); last = None
+    for k in range(N):
+        if sk[k] != last:
+            kk = (K * sk[k])[None]; cf = frame_damping(MASS, kk, np.array([0.01]))
+            A = state_matrices(MASS, kk + kd, cf + cd)[0]; Ad = linalg.expm(A * dt)
+            Bd = np.linalg.solve(A, (Ad - np.eye(14)) @ np.r_[np.zeros(7), -np.ones(7)]); last = sk[k]
+        Y[:, k] = [A[8] @ x, A[12] @ x, x[6] - x[5]]; x = Ad @ x + Bd * ag[k]
+    Y += 0.03 * Y.std(1)[:, None] * rng.standard_normal(Y.shape)
+    o = Tracker(K, kd, cd, Y, ag, dt, 0.01).run(np.array([0.0, 1.0]), np.array([0.1, 0.25]), 1e-3, [0.03] * 3)
+    s = np.exp(o["smooth"][:, 0])
+    assert abs(s[int(12 / dt)] - 1.0) < 0.03 and abs(s[int(32 / dt)] - 0.8) < 0.03

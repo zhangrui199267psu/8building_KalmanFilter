@@ -92,7 +92,12 @@ class Event:
 DECIMATED = {"2015-05-13"}  # file header: decimation ON, 30001 samples over 300 s -> dt = 0.01 s
 
 
-def load_event(name: str, t0: float = 10.0, t1: float = 80.0, lo=0.1, hi=20.0) -> Event:
+# channel indices (0-based) and signs per direction: (a0, a4, a8, F1, F7, u1, u7) and signs of (u1, F1, u7, F7)
+CH = {"EW": ((1, 3, 5, 9, 11, 13, 15), (-1, 1, 1, 1)),
+      "NS": ((0, 2, 4, 8, 10, 12, 14), (1, 1, -1, 1))}   # verified against double-integrated floor motion
+
+
+def load_event(name: str, t0: float = 10.0, t1: float = 80.0, lo=0.1, hi=20.0, direction="EW") -> Event:
     fname, status = EVENTS[name]
     raw = read_csv_event(fname)
     if name in DECIMATED:  # resample to 200 Hz so that all events share one time base
@@ -101,12 +106,13 @@ def load_event(name: str, t0: float = 10.0, t1: float = 80.0, lo=0.1, hi=20.0) -
     i0, i1 = int(t0 * FS), min(int(t1 * FS), len(raw))
     seg = raw[i0:i1] - pre
     bp = lambda x: bandpass(x, lo, hi)
+    (ia0, ia4, ia8, if1, if7, iu1, iu7), (su1, sf1, su7, sf7) = CH[direction]
     ev = Event(
         name=name, status=status, t=np.arange(i1 - i0) * DT,
-        a0=bp(seg[:, 1] / 100), a4=bp(seg[:, 3] / 100), a8=bp(seg[:, 5] / 100),
-        u1=bp(-seg[:, 13] / 1000), f1=bp(seg[:, 9] * 1000),  # CH14 positive = negative drift (verified, corr=-0.99)
-        u7=bp(seg[:, 15] / 1000), f7=bp(seg[:, 11] * 1000),
-        offsets={"F1_kN": pre[9], "u1_mm": pre[13], "F7_kN": pre[11], "u7_mm": pre[15]},
+        a0=bp(seg[:, ia0] / 100), a4=bp(seg[:, ia4] / 100), a8=bp(seg[:, ia8] / 100),
+        u1=bp(su1 * seg[:, iu1] / 1000), f1=bp(sf1 * seg[:, if1] * 1000),  # EW CH14 positive = negative drift (corr=-0.99)
+        u7=bp(su7 * seg[:, iu7] / 1000), f7=bp(sf7 * seg[:, if7] * 1000),
+        offsets={"F1_kN": pre[if1], "u1_mm": pre[iu1], "F7_kN": pre[if7], "u7_mm": pre[iu7]},
     )
     ev.peaks = {"a0_gal": 100 * np.abs(ev.a0).max(), "a4_gal": 100 * np.abs(ev.a4).max(),
                 "a8_gal": 100 * np.abs(ev.a8).max(), "u1_mm": 1000 * np.abs(ev.u1).max(),

@@ -159,3 +159,73 @@ if (A / "item4_mainshock.json").exists():
                 lines[j] = lines[j][:-2] + f" {B_['nrmse'][i_]:.2f} |"
     T["TABLE_IDENT"] = "\n".join(lines)
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+
+# ======================================================== v4: tracking, validation, robustness, NS
+T6 = json.load(open(A / "item6_tracking_EW.json"))
+cors, strong, quiet = [], {}, {}
+for e, r in T6["events"].items():
+    lsk = np.array(r["lsk"]); env = np.array(r["env8"]); m = env > 0
+    if e != "2010-06-13":
+        cors.append(np.corrcoef(lsk[m], np.log(env[m]))[0, 1])
+    st = env > 0.5 * env.max()
+    strong[e] = np.exp(np.median(lsk[st])); quiet[e] = np.exp(np.median(lsk[(~st) & (np.arange(len(env)) > len(env) // 2)]))
+T["TRK_CORR"] = f"{min(cors):.2f} to {max(cors):.2f}"
+T["TRK_POST_STRONG"] = f"{min(strong['2011-03-24'], strong['2011-04-07']):.2f}–{max(strong['2011-03-24'], strong['2011-04-07']):.2f}"
+T["TRK_PRE_STRONG"] = f"{strong['2011-03-09']:.2f}"
+etas = {e: np.median(np.array(T6["events"][e]["eta"])[np.array(T6["events"][e]["env8"]) > 0.5 * max(T6["events"][e]["env8"])]) for e in T6["events"]}
+T["TRK_ETA_POST"] = f"{min(etas['2011-03-24'], etas['2011-04-07']):.2f} to {max(etas['2011-03-24'], etas['2011-04-07']):.2f}"
+T["TRK_ETA_0309"] = f"{etas['2011-03-09']:.2f}"
+V = json.load(open(A / "item7_validation.json"))
+def vrow(s, t):
+    r = [x for x in V["cross"] if x["source"] == s and x["target"] == t][0]
+    return np.mean([r["pred"][c]["nrmse"] for c in ("a4", "a8", "u7")]), np.mean(list(r["self_nrmse_target"].values())), r["inflation_for_90"]
+b, s_, i = vrow("2011-03-24", "2011-04-07"); T["VAL_POST_UP"] = f"{b:.2f}"; T["VAL_POST_UP_SELF"] = f"{s_:.2f}"; T["VAL_POST_UP_INFL"] = f"{i:.1f}"
+b, s_, i = vrow("2011-04-07", "2011-03-24"); T["VAL_POST_DN"] = f"{b:.2f}"; T["VAL_POST_DN_SELF"] = f"{s_:.2f}"; T["VAL_POST_DN_INFL"] = f"{i:.1f}"
+b, s_, i = vrow("2010-06-13", "2011-03-09"); T["VAL_PRE_UP"] = f"{b:.2f}"; T["VAL_PRE_UP_SELF"] = f"{s_:.2f}"; T["VAL_PRE_UP_INFL"] = f"{i:.1f}"
+b, s_, i = vrow("2011-03-09", "2010-06-13"); T["VAL_PRE_DN"] = f"{b:.2f}"; T["VAL_PRE_DN_INFL"] = f"{i:.1f}"
+w = [vrow("2011-03-09", "2011-04-07"), vrow("2010-06-13", "2011-03-24")]
+T["VAL_WRONG"] = f"{min(x[0] for x in w):.2f}–{max(x[0] for x in w):.2f}"; T["VAL_WRONG_INFL"] = f"{min(x[2] for x in w):.1f}–{max(x[2] for x in w):.1f}"
+L = V["loso"]
+T["VAL_LOSO"] = ", ".join(f"{c}: {L[c]['nrmse_heldout']:.2f} vs {L[c]['self']:.2f}" for c in L)
+SX = json.load(open(A / "item8_sensitivity.json"))
+c1, c2 = [], []
+for e in SX:
+    for v in SX[e]:
+        lz = {c: SX[e][v][c]["logZ"] for c in SX[e][v]}; bb = max(lz.values())
+        c1.append(bb - lz["C1 eta"]); c2.append(bb - lz["C2 sk"])
+T["SENS_C1"] = f"{min(c1):.0f}–{max(c1):.0f}"; T["SENS_C2"] = f"{min(c2):.0f}–{max(c2):.0f}"
+DF = json.load(open(A / "item10_dampfloor.json"))
+MN = json.load(open(A / "item15_modelsel_NS.json")); NSR = json.load(open(A / "item9_ns.json"))
+HNS = json.load(open(A / "item2_hier_NS.json"))["posterior"]["stiffness_ratio_post_vs_pre"]
+T["NS_RATIO"] = f"{HNS['mean']:.2f}"; T["NS_Q025"] = f"{HNS['q025']:.2f}"; T["NS_Q975"] = f"{HNS['q975']:.2f}"
+T["NS_F2010"] = f"{NSR['events']['2010-06-13']['f1']:.3f}"; T["NS_F0324"] = f"{NSR['events']['2011-03-24']['f1']:.3f}"
+T["NS_F0309"] = f"{NSR['events']['2011-03-09']['f1']:.3f}"; T["NS_F0407"] = f"{NSR['events']['2011-04-07']['f1']:.3f}"
+T["NS_SU_POST"] = f"{MN['2011-03-24']['upper']['sU_mean']:.2f} and {MN['2011-04-07']['upper']['sU_mean']:.2f}"
+T["NS_SU_PRE"] = f"{MN['2010-06-13']['upper']['sU_mean']:.2f} and {MN['2011-03-09']['upper']['sU_mean']:.2f}"
+lzn = lambda e, c: MN[e]["classes"][c]["logZ"] - max(v["logZ"] for v in MN[e]["classes"].values())
+T["NS_C1"] = f"{-max(lzn(e, 'C1 eta') for e in ('2011-03-24', '2011-04-07')):.0f}"
+T["NS_C2"] = f"{-max(lzn(e, 'C2 sk') for e in ('2011-03-24', '2011-04-07')):.0f}–{-min(lzn(e, 'C2 sk') for e in ('2011-03-24', '2011-04-07')):.0f}"
+T["NS_ETA_FREE"] = f"{min(MN[e]['classes']['C5 eta, sL, sU']['post']['eta']['mean'] for e in ('2011-03-24', '2011-04-07')):.2f}–{max(MN[e]['classes']['C5 eta, sL, sU']['post']['eta']['mean'] for e in ('2011-03-24', '2011-04-07')):.2f}"
+T["NS_ETA_FLOOR"] = f"{max(DF['NS'][e]['C5 eta, sL, sU']['post']['eta']['q95'] for e in DF['NS']):.2f}"
+T["EW_ETA_FLOOR"] = f"{min(DF['EW'][e]['C5 eta, sL, sU']['post']['eta']['mean'] for e in DF['EW']):.2f}–{max(DF['EW'][e]['C5 eta, sL, sU']['post']['eta']['mean'] for e in DF['EW']):.2f}"
+T["NS_ZFLOOR"] = f"{100 * DF['NS']['2011-03-24']['z_floor']:.1f}"
+T6n = json.load(open(A / "item6_tracking_NS.json"))
+en = {e: np.median(np.array(T6n["events"][e]["eta"])[np.array(T6n["events"][e]["env8"]) > 0.5 * max(T6n["events"][e]["env8"])]) for e in ("2011-03-24", "2011-04-07")}
+T["NS_TRK_ETA"] = f"{min(en.values()):.2f} to {max(en.values()):.2f}"
+# robustness table
+VN = {"baseline": "baseline ($N/\\tau$)", "neff_half": "$N_{\\mathrm{eff}}/2$", "neff_double": "$2N_{\\mathrm{eff}}$", "bandwidth": "$N_{\\mathrm{eff}}=2BT$",
+      "ar1": "AR(1) errors", "wide_prior": "doubled prior ranges"}
+rows = ["| Record | Variant | ln B (best vs C1) | ln B (best vs C2) | Best class | η (C5) | $s_L$ (C5) | $s_U$ (C5) |", "|---|---|---|---|---|---|---|---|"]
+for e in ("2011-03-24", "2011-04-07"):
+    for v, lab in VN.items():
+        o = SX[e][v]; lz = {c: o[c]["logZ"] for c in o}; bb = max(lz, key=lz.get); p = o["C5 eta, sL, sU"]["post"]
+        rows.append(f"| {e} | {lab} | {lz[bb] - lz['C1 eta']:.0f} | {lz[bb] - lz['C2 sk']:.0f} | {bb.split()[0]} | {p['eta']['mean']:.2f} | {p['sL']['mean']:.2f} | {p['sU']['mean']:.2f} |")
+    o = DF["EW"][e]; lz = {c: o[c]["logZ"] for c in o if c.startswith("C")}; bb = max(lz, key=lz.get); p = o["C5 eta, sL, sU"]["post"]
+    rows.append(f"| {e} | damping floor | – | – | {bb.split()[0]} | {p['eta']['mean']:.2f} | {p['sL']['mean']:.2f} | {p['sU']['mean']:.2f} |")
+for e in ("2011-03-24", "2011-04-07"):
+    o = DF["NS"][e]; lz = {c: o[c]["logZ"] for c in o if c.startswith("C")}; bb = max(lz, key=lz.get); p = o["C5 eta, sL, sU"]["post"]
+    rows.append(f"| {e} (NS) | damping floor | {-lzn(e, 'C1 eta'):.0f}* | {-lzn(e, 'C2 sk'):.0f}* | {bb.split()[0]} | {p['eta']['mean']:.2f} | {p['sL']['mean']:.2f} | {p['sU']['mean']:.2f} |")
+T["TABLE_ROBUST"] = "\n".join(rows)
+if (A / "item4_mainshock.json").exists():
+    T["I4_NTOT"] = str(len(np.load(A / "item4_mainshock_samples.npz")["ok"]))
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

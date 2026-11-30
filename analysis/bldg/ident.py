@@ -17,7 +17,7 @@ def fit_kelvin(u, f, fs=FS):
     r = f - A @ th
     r2 = 1 - r.var() / f.var()
     s2 = r.var()
-    cov = s2 * np.linalg.inv(A.T @ A)
+    cov = s2 * np.linalg.pinv(A.T @ A)
     return {"cd": th[0], "kd": th[1], "r2": r2, "se_cd": np.sqrt(cov[0, 0]), "se_kd": np.sqrt(cov[1, 1]),
             "v": v, "fit": A @ th}
 

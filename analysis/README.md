@@ -49,3 +49,16 @@ The test suite takes about 10 s. The full run takes about 5 min on 4 cores and w
 | `figures_v3.py` | `figures/fig_v3_*.png` |
 
 New modules: `bldg/bayes.py` (TMCMC, autocorrelation), `bldg/batch.py` (vectorised linear and nonlinear simulators), `bldg/damperlaw.py`, `bldg/modelsel.py`, `bldg/hier.py`, `bldg/mainshock_bayes.py`. Tests: `tests/test_bayes.py`.
+
+## Validation and depth extensions (v4)
+
+| Script | Output |
+|---|---|
+| `item6_tracking.py [EW\|NS]` | joint EKF + RTS smoother tracking of stiffness and damper efficiency, synthetic validation → `results/item6_tracking_*.json` |
+| `item7_validation.py` | blind cross-event and amplitude-extrapolation prediction, interval calibration, leave-one-sensor-out → `results/item7_validation.json` |
+| `item8_sensitivity.py` | model-class selection under 6 error-model and prior variants → `results/item8_sensitivity.json` |
+| `item9_ns.py`, then `items15.py NS`, `item2.py NS`, `item6_tracking.py NS` | full NS-direction analysis → `results/*_NS.json`, `results/item9_ns.json` |
+| `item10_dampfloor.py` | damper-efficiency vs frame-damping identifiability check → `results/item10_dampfloor.json` |
+| `item4.py 4000` | mainshock reconstruction with 4000 samples, reusing the baseline posterior → `results/item4_*` |
+
+New module: `bldg/tracking.py`. `figures_v3.py` also draws `figures/fig_v4_*.png`.

@@ -7,17 +7,21 @@ from bldg.io import load_event
 from bldg.ident import fit_kelvin
 from bldg.modelsel import Problem, UpperProblem, run_class, run_upper, CLASSES
 
+DIR = sys.argv[1] if len(sys.argv) > 1 else "EW"
+SUF = "" if DIR == "EW" else "_NS"
 R = json.load(open("results/results.json"))
-K_REF = np.array(R["ident"]["2011-03-09"]["k_story"])
-Z_REF = R["ident"]["2011-03-09"]["est"][-1]
+if DIR == "EW":
+    K_REF = np.array(R["ident"]["2011-03-09"]["k_story"]); Z_REF = R["ident"]["2011-03-09"]["est"][-1]
+else:
+    NSR = json.load(open("results/item9_ns.json")); K_REF = np.array(NSR["k_ref"]); Z_REF = NSR["zeta_ref"]
 # amplitude-matched source of the 1F Kelvin law (1F damper not measurable after 3/11)
 REF1F = {"2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
 
 
 def one_event(name):
     t0 = time.time()
-    e = load_event(name)
-    er = load_event(REF1F[name])
+    e = load_event(name, direction=DIR)
+    er = load_event(REF1F[name], direction=DIR)
     d1 = fit_kelvin(er.u1, er.f1)
     d7 = fit_kelvin(e.u7, e.f7)
     P = Problem(e, K_REF, d1["kd"], d1["cd"], d7["kd"], d7["cd"])
@@ -38,7 +42,7 @@ def one_event(name):
     ru = run_upper(U, n=500, seed=2)
     samples["upper"] = ru.pop("samples")
     out["upper"] = ru
-    np.savez(f"results/item15_samples_{name}.npz", **{k.replace(" ", "_").replace(",", "").replace("=", ""): v for k, v in samples.items()})
+    np.savez(f"results/item15_samples{SUF}_{name}.npz", **{k.replace(" ", "_").replace(",", "").replace("=", ""): v for k, v in samples.items()})
     out["time_s"] = time.time() - t0
     return out
 
@@ -47,7 +51,7 @@ if __name__ == "__main__":
     events = ["2010-06-13", "2011-03-09", "2011-03-24", "2011-04-07"]
     with Pool(4) as pool:
         res = pool.map(one_event, events)
-    json.dump({r["event"]: r for r in res}, open("results/item15_modelsel.json", "w"), indent=1)
+    json.dump({r["event"]: r for r in res}, open(f"results/item15_modelsel{SUF}.json", "w"), indent=1)
     for r in res:
         print(r["event"], "tau", np.round(r["tau"], 1), "time %.0f s" % r["time_s"])
         lz = {c: v["logZ"] for c, v in r["classes"].items()}

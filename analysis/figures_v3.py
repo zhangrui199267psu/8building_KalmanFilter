@@ -139,3 +139,114 @@ if (RES / "item4_mainshock.json").exists():
         ax[1].set_xlim(0, 200)
         fig.tight_layout(); fig.savefig(FIG / "fig_v3_mainshock_history.png"); plt.close(fig)
 print("figures written")
+
+# ------------------------------------------------ item 6: Kalman tracking
+for DIR in ("EW", "NS"):
+    pth = RES / f"item6_tracking_{DIR}.json"
+    if not pth.exists():
+        continue
+    T6 = json.load(open(pth))
+    fig, ax = plt.subplots(3, 4, figsize=(7.2, 4.6), sharex="col", gridspec_kw={"height_ratios": [1, 1, 0.6]})
+    for j, e in enumerate(EV):
+        r = T6["events"][e]; t = np.array(r["t"]); lsk = np.array(r["lsk"]); sd = np.array(r["lsk_sd"])
+        eta = np.array(r["eta"]); esd = np.array(r["eta_sd"]); env = np.array(r["env8"])
+        ax[0, j].fill_between(t, np.exp(lsk - 2 * sd), np.exp(lsk + 2 * sd), color=COL[e], alpha=0.25)
+        ax[0, j].plot(t, np.exp(lsk), color=COL[e], lw=0.8)
+        ax[0, j].set_ylim(0.65, 1.25); ax[0, j].axhline(1, color="k", lw=0.5, ls="--")
+        ax[1, j].fill_between(t, eta - 2 * esd, eta + 2 * esd, color=COL[e], alpha=0.25)
+        ax[1, j].plot(t, eta, color=COL[e], lw=0.8); ax[1, j].set_ylim(-0.3, 1.8)
+        ax[1, j].axhline(1, color="k", lw=0.5, ls="--"); ax[1, j].axhline(0, color="k", lw=0.5)
+        ax[2, j].plot(t, env, color="0.4", lw=0.7); ax[2, j].set_xlabel("time (s)")
+        ax[0, j].set_title(e, fontsize=8)
+    ax[0, 0].set_ylabel("$s_k(t)$"); ax[1, 0].set_ylabel("$\\eta(t)$"); ax[2, 0].set_ylabel("8F RMS (m/s²)")
+    fig.tight_layout(); fig.savefig(FIG / f"fig_v4_tracking_{DIR}.png"); plt.close(fig)
+    if "synthetic" in T6:
+        S6 = T6["synthetic"]
+        fig, ax = plt.subplots(2, 4, figsize=(7.2, 3.2), sharex=True)
+        t = np.arange(len(S6["constant"]["true_sk"])) / 50.0
+        for j, (nm, d) in enumerate(S6.items()):
+            ax[0, j].plot(t, d["true_sk"], "k--", lw=0.8, label="true")
+            ax[0, j].plot(t, np.exp(d["lsk+eta"]["lsk"]), color="tab:blue", lw=0.8, label="joint EKF+RTS")
+            ax[0, j].plot(t, np.exp(d["lsk"]["lsk"]), color="tab:orange", lw=0.8, label="$s_k$ only")
+            ax[1, j].plot(t, d["true_eta"], "k--", lw=0.8); ax[1, j].plot(t, d["lsk+eta"]["eta"], color="tab:blue", lw=0.8)
+            ax[0, j].set_title(nm, fontsize=8); ax[0, j].set_ylim(0.7, 1.1); ax[1, j].set_ylim(-0.3, 1.4); ax[1, j].set_xlabel("time (s)")
+        ax[0, 0].set_ylabel("$s_k$"); ax[1, 0].set_ylabel("η"); ax[0, 0].legend(fontsize=5.5)
+        fig.tight_layout(); fig.savefig(FIG / "fig_v4_tracking_synthetic.png"); plt.close(fig)
+print("tracking figures done")
+
+# ------------------------------------------------ item 7: validation
+if (RES / "item7_validation.json").exists():
+    V = json.load(open(RES / "item7_validation.json"))
+    fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.6), gridspec_kw={"width_ratios": [1.7, 1, 1]})
+    labs, blind, selfv, infl, wrong = [], [], [], [], []
+    for r in V["cross"]:
+        SH = {"2010-06-13": "2010", "2011-03-09": "3/9", "2011-03-24": "3/24", "2011-04-07": "4/7"}
+        labs.append(f"{SH[r['source']]}→{SH[r['target']]}\n×{r['amp_ratio']:.1f}")
+        blind.append(np.mean([r["pred"][c]["nrmse"] for c in ("a4", "a8", "u7")]))
+        selfv.append(np.mean(list(r["self_nrmse_target"].values())))
+        infl.append(r["inflation_for_90"]); wrong.append(r["wrong_hypothesis"])
+    x = np.arange(len(labs))
+    ax[0].bar(x - 0.2, selfv, 0.4, color="0.7", label="fit to target (not blind)")
+    ax[0].bar(x + 0.2, blind, 0.4, color=["tab:red" if w else "tab:blue" for w in wrong], label="blind prediction")
+    ax[0].set_xticks(x); ax[0].set_xticklabels(labs, fontsize=6.5); ax[0].set_ylabel("mean NRMSE (a4, a8, u7)")
+    ax[0].legend(fontsize=6); ax[0].set_title("(a) cross-event prediction (red: pre→post)", fontsize=8)
+    ax[1].bar(x, infl, color=["tab:red" if w else "tab:blue" for w in wrong])
+    ax[1].set_xticks(x); ax[1].set_xticklabels([l.split("\n")[0] for l in labs], rotation=45, fontsize=6.5)
+    ax[1].set_ylabel("error inflation for 90% coverage"); ax[1].set_title("(b) interval calibration", fontsize=8)
+    L = V["loso"]; ch = list(L.keys())
+    ax[2].plot([L[c]["self"] for c in ch], [L[c]["nrmse_heldout"] for c in ch], "o", color="tab:blue")
+    for c in ch:
+        ax[2].annotate(c, (L[c]["self"], L[c]["nrmse_heldout"]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+    lim = [0.1, 0.4]; ax[2].plot(lim, lim, "k--", lw=0.6); ax[2].set_xlim(lim); ax[2].set_ylim(lim)
+    ax[2].set_xlabel("NRMSE, channel used"); ax[2].set_ylabel("NRMSE, channel held out"); ax[2].set_title("(c) leave-one-sensor-out, 4/7", fontsize=8)
+    fig.tight_layout(); fig.savefig(FIG / "fig_v4_validation.png"); plt.close(fig)
+
+# ------------------------------------------------ item 8: sensitivity
+if (RES / "item8_sensitivity.json").exists():
+    Sx = json.load(open(RES / "item8_sensitivity.json"))
+    var = ["baseline", "neff_half", "neff_double", "bandwidth", "ar1", "wide_prior"]
+    vl = ["baseline", "$N_{eff}$/2", "$N_{eff}$×2", "2BT", "AR(1)", "wide prior"]
+    fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.6))
+    for k, e in enumerate(["2011-03-24", "2011-04-07"]):
+        d1, d2 = [], []
+        for v in var:
+            lz = {c: Sx[e][v][c]["logZ"] for c in Sx[e][v]}; b = max(lz.values())
+            d1.append(b - lz["C1 eta"]); d2.append(b - lz["C2 sk"])
+        xx = np.arange(len(var)) + (k - 0.5) * 0.35
+        ax[0].bar(xx, d1, 0.17, color="tab:red", alpha=0.5 + 0.4 * k, label=f"C1 damper loss only, {e[5:]}")
+        ax[0].bar(xx + 0.17, d2, 0.17, color="tab:blue", alpha=0.5 + 0.4 * k, label=f"C2 frame only, {e[5:]}")
+        for v_i, v in enumerate(var):
+            p = Sx[e][v]["C5 eta, sL, sU"]["post"]
+            ax[1].errorbar(v_i + (k - 0.5) * 0.3, p["eta"]["mean"], yerr=[[p["eta"]["mean"] - p["eta"]["q05"]], [p["eta"]["q95"] - p["eta"]["mean"]]],
+                           fmt="o", color=COL[e], ms=3, label=e if v_i == 0 else None)
+            ax[1].plot(v_i + (k - 0.5) * 0.3, p["sU"]["mean"], "s", color=COL[e], mfc="none", ms=4, label=f"$s_U$ {e[5:]}" if v_i == 0 else None)
+    ax[0].set_yscale("log"); ax[0].set_xticks(range(len(var))); ax[0].set_xticklabels(vl, fontsize=6, rotation=30)
+    ax[0].set_ylabel("log Bayes factor vs best class"); ax[0].legend(fontsize=5); ax[0].set_title("(a) rejection of single-cause classes", fontsize=8)
+    ax[1].set_xticks(range(len(var))); ax[1].set_xticklabels(vl, fontsize=6, rotation=30); ax[1].axhline(1, color="k", lw=0.5, ls="--")
+    ax[1].set_ylabel("η (C5, 90% CI) and $s_U$"); ax[1].legend(fontsize=5, loc="center right"); ax[1].set_title("(b) parameters across error models", fontsize=8)
+    fig.tight_layout(); fig.savefig(FIG / "fig_v4_sensitivity.png"); plt.close(fig)
+
+# ------------------------------------------------ item 9: NS vs EW
+if (RES / "item15_modelsel_NS.json").exists():
+    MN = json.load(open(RES / "item15_modelsel_NS.json")); NSR = json.load(open(RES / "item9_ns.json"))
+    HN = json.load(open(RES / "item2_hier_NS.json")); SN = np.load(RES / "item2_hier_samples_NS.npy")
+    MR = json.load(open(RES / "results.json"))
+    DF = json.load(open(RES / "item10_dampfloor.json")) if (RES / "item10_dampfloor.json").exists() else None
+    fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.5))
+    ax[0].plot(range(4), [MR["modal"][e]["f1"] for e in EV], "o-", color="k", label="EW")
+    ax[0].plot(range(4), [NSR["events"][e]["f1"] for e in EV], "s--", color="tab:purple", label="NS")
+    ax[0].set_xticks(range(4)); ax[0].set_xticklabels([e[2:] for e in EV], rotation=40, fontsize=7); ax[0].set_ylabel("$f_1$ from 8F/1F TF (Hz)")
+    ax[0].legend(fontsize=6); ax[0].set_title("(a) fundamental frequency", fontsize=8)
+    for j, e in enumerate(EV):
+        for d, Mx, mk, c in (("EW", M, "o", "k"), ("NS", MN, "s", "tab:purple")):
+            u = Mx[e]["upper"]
+            ax[1].errorbar(j + (0.12 if d == "NS" else -0.12), u["sU_mean"], yerr=[[u["sU_mean"] - u["sU_q05"]], [u["sU_q95"] - u["sU_mean"]]],
+                           fmt=mk, color=c, ms=4, label=d if j == 0 else None)
+    ax[1].axhline(1, color="k", lw=0.5, ls="--"); ax[1].set_xticks(range(4)); ax[1].set_xticklabels([e[2:] for e in EV], rotation=40, fontsize=7)
+    ax[1].set_ylabel("upper-substructure $s_U$"); ax[1].legend(fontsize=6); ax[1].set_title("(b) stories 3–8, independent of 1F", fontsize=8)
+    SE = np.load(RES / "item2_hier_samples.npy")
+    ax[2].hist(np.exp(SE[:, 2]), bins=50, density=True, alpha=0.6, color="k", label="EW")
+    ax[2].hist(np.exp(SN[:, 2]), bins=50, density=True, alpha=0.6, color="tab:purple", label="NS")
+    ax[2].set_xlabel("post/pre stiffness ratio at equal amplitude"); ax[2].legend(fontsize=6); ax[2].set_title("(c) hierarchical model", fontsize=8)
+    fig.tight_layout(); fig.savefig(FIG / "fig_v4_ns_vs_ew.png"); plt.close(fig)
+print("v4 figures done")

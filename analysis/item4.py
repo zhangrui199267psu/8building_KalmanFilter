@@ -1,6 +1,6 @@
 """Item 4: posterior-predictive mainshock reconstruction with stroke-end contact and rupture.
     python item4.py  -> results/item4_mainshock.json, results/item4_*.npz"""
-import json, time
+import json, os, sys, time
 import numpy as np
 from scipy import signal
 from bldg.io import load_event, read_mainshock
@@ -21,11 +21,17 @@ log("SLS laws", {n: {k: {kk: float(f"{vv:.4g}") for kk, vv in v.items()} for k, 
 # ---------------- baseline posterior (2011-03-09) with the SLS dampers
 B = Baseline(E["2011-03-09"], law["2011-03-09"]["1F"], law["2011-03-09"]["8F"])
 pr = prior_baseline()
-pilot = tmcmc(pr, B.loglik, n=300, seed=1)
-th_mean = pilot["samples"].mean(0)
-taus = B.calibrate(th_mean)
-res = tmcmc(pr, B.loglik, n=500, seed=2)
-S = res["samples"]
+NSAMP = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+if os.path.exists("results/item4_baseline.npz"):                       # reuse the baseline posterior
+    bz = np.load("results/item4_baseline.npz"); S = bz["S"]; taus = bz["taus"]
+    B.calibrate(S.mean(0)); res = {"logZ": float(bz["logZ"])}
+else:
+    pilot = tmcmc(pr, B.loglik, n=300, seed=1)
+    th_mean = pilot["samples"].mean(0)
+    taus = B.calibrate(th_mean)
+    res = tmcmc(pr, B.loglik, n=500, seed=2)
+    S = res["samples"]
+    np.savez("results/item4_baseline.npz", S=S, taus=taus, logZ=res["logZ"])
 Yhat = B.predict(S.mean(0)[None])[0]
 fit = [float(np.sqrt(np.sum((B.y[j] - Yhat[j]) ** 2) / np.sum(B.y[j] ** 2))) for j in range(4)]
 log("baseline done; tau", taus.round(1), "nrmse", np.round(fit, 3))
@@ -33,7 +39,7 @@ log("baseline done; tau", taus.round(1), "nrmse", np.round(fit, 3))
 # ---------------- mainshock posterior predictive
 ag, dt = read_mainshock("EW")
 ag = signal.sosfiltfilt(signal.butter(4, [0.1, 20], "band", fs=100, output="sos"), ag)
-N = len(S)
+N = NSAMP
 
 
 def draw(n):
@@ -59,9 +65,21 @@ def simulate(theta, s1, sU, f_rup, kct_fac, xp0, acc, contact=True, record=False
 draws = draw(N)
 th, s1, sU, f_rup, kctf, xp0, lam = draws
 log("mainshock: running", N, "samples (no contact)")
-free = simulate(th, s1, sU, f_rup, kctf, xp0, ag, contact=False)
+def batched(contact, bs=500):
+    outs = []
+    for i in range(0, N, bs):
+        sl_ = slice(i, i + bs)
+        outs.append(simulate(th[sl_], {k: v[sl_] for k, v in s1.items()}, {k: v[sl_] for k, v in sU.items()},
+                             f_rup[sl_], kctf[sl_], xp0[sl_], ag, contact=contact))
+        log("  batch", i)
+    return {"peak": {k: np.concatenate([o["peak"][k] for o in outs]) for k in outs[0]["peak"]},
+            "t_rup": np.concatenate([o["t_rup"] for o in outs]), "t_contact": np.concatenate([o["t_contact"] for o in outs]),
+            "alive": np.concatenate([o["alive"] for o in outs])}
+
+
+free = batched(False)
 log("mainshock: contact + rupture")
-cr = simulate(th, s1, sU, f_rup, kctf, xp0, ag, contact=True)
+cr = batched(True)
 rup = ~cr["alive"]
 acc_ok = rup[:, 0] & ~rup[:, 1:].any(1)        # consistent with the observed damage
 log("P(1F rupture)", rup[:, 0].mean(), "P(any upper rupture)", rup[:, 1:].any(1).mean(), "P(consistent)", acc_ok.mean())
