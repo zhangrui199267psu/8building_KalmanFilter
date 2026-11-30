@@ -1,5 +1,5 @@
 ---
-title: "Forensic Seismic Performance Evaluation of an Eight-Story Steel Building with Oil Dampers through the 2011 Great East Japan Earthquake Using Incomplete Monitoring Data"
+title: "Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake"
 ---
 
 Rui Zhang^1,2^, Songtao Xue^1,3^, Kangqian Xu^4,\*^, Zhuoran Yi^1,5^, Liyu Xie^1^

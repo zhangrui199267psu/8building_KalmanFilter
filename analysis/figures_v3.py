@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 FIG = Path("figures"); RES = Path("results")
-plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.grid": True, "grid.linestyle": ":",
+plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman", "mathtext.it": "Times New Roman:italic", "mathtext.bf": "Times New Roman:bold", "font.size": 9, "axes.grid": True, "grid.linestyle": ":",
                      "savefig.dpi": 300, "savefig.bbox": "tight"})
 EV = ["2010-06-13", "2011-03-09", "2011-03-24", "2011-04-07"]
 COL = {"2010-06-13": "k", "2011-03-09": "0.45", "2011-03-24": "tab:red", "2011-04-07": "tab:orange"}
@@ -188,7 +188,7 @@ if (RES / "item7_validation.json").exists():
     x = np.arange(len(labs))
     ax[0].bar(x - 0.2, selfv, 0.4, color="0.7", label="fit to target (not blind)")
     ax[0].bar(x + 0.2, blind, 0.4, color=["tab:red" if w else "tab:blue" for w in wrong], label="blind prediction")
-    ax[0].set_xticks(x); ax[0].set_xticklabels(labs, fontsize=6.5); ax[0].set_ylabel("mean NRMSE (a4, a8, u7)")
+    ax[0].set_xticks(x); ax[0].set_xticklabels([l.replace("\n", " ") for l in labs], fontsize=6.5, rotation=35, ha="right"); ax[0].set_ylabel("mean NRMSE (a4, a8, u7)")
     ax[0].legend(fontsize=6); ax[0].set_title("(a) cross-event prediction (red: pre→post)", fontsize=8)
     ax[1].bar(x, infl, color=["tab:red" if w else "tab:blue" for w in wrong])
     ax[1].set_xticks(x); ax[1].set_xticklabels([l.split("\n")[0] for l in labs], rotation=45, fontsize=6.5)

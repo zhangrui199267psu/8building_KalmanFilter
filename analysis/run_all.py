@@ -22,7 +22,7 @@ from bldg.forward import STROKE, F_CAP, peaks, first_exceed, monte_carlo
 
 OUT = Path(__file__).parent / "results"; OUT.mkdir(exist_ok=True)
 FIG = Path(__file__).parent / "figures"; FIG.mkdir(exist_ok=True)
-plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.grid": True, "grid.linestyle": ":",
+plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman", "mathtext.it": "Times New Roman:italic", "mathtext.bf": "Times New Roman:bold", "font.size": 9, "axes.grid": True, "grid.linestyle": ":",
                      "figure.dpi": 150, "savefig.dpi": 300, "savefig.bbox": "tight"})
 FLOORS = ["3F", "4F", "5F", "6F", "7F", "8F", "RF"]
 STORY = ["1-2F", "3F", "4F", "5F", "6F", "7F", "8F"]
