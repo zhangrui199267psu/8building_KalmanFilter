@@ -3,7 +3,7 @@ title: "Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011
 ---
 
 ::: {custom-style="Author"}
-Rui Zhang^a,1^, Songtao Xue^a,b^, Kangqian Xu^c,\*^, Zhuoran Yi^a,d^, Liyu Xie^a^
+Rui Zhang^a,e^, Songtao Xue^a,b^, Kangqian Xu^c,\*^, Zhuoran Yi^a,d^, Liyu Xie^a^
 
 ^a^ Department of Disaster Mitigation for Structures, Tongji University, 1239 Siping Road, Shanghai 200092, China
 
@@ -13,7 +13,7 @@ Rui Zhang^a,1^, Songtao Xue^a,b^, Kangqian Xu^c,\*^, Zhuoran Yi^a,d^, Liyu Xie^a
 
 ^d^ Department of Architecture and Building Science, Tohoku University, 6-6 Aramaki Aza Aoba, Aoba-ku, Sendai 980-8579, Japan
 
-^1^ Present address: Université catholique de Louvain (UCLouvain), Place de l'Université 1, 1348 Louvain-la-Neuve, Belgium.
+^e^ Present address: Université catholique de Louvain (UCLouvain), Place de l'Université 1, 1348 Louvain-la-Neuve, Belgium.
 
 \* Corresponding author: Kangqian Xu, School of Civil Engineering, Qingdao University of Technology, Qingdao 266520, China. E-mail: xukangqian\@qut.edu.cn
 
