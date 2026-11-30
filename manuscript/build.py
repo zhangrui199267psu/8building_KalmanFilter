@@ -86,7 +86,7 @@ for it in zin.infolist():
         d = data.decode("utf8")
         def fix(mt):
             t = mt.group(0)
-            if "<m:oMath" in t and re.search(r"<w:t[^>]*>\([A-H]?\.?\d+\)</w:t>", t):
+            if "<m:oMath" in t and len(re.findall(r"<w:gridCol ", t)) == 3 and re.search(r"<w:t[^>]*>\([A-H]?\.?\d+\)</w:t>", t):
                 t = re.sub(r"<w:tblStyle [^>]*/>", "", t, count=1)
                 t = t.replace("<w:tblPr>", "<w:tblPr>" + NOB, 1)
                 t = re.sub(r"<w:tcBorders>.*?</w:tcBorders>", "", t, flags=re.S)
