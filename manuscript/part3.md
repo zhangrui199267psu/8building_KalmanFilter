@@ -137,7 +137,7 @@ The authors declare that they have no known competing financial interests or per
 
 # Data availability
 
-[Authors to choose one, as required by the journal (Option C).] (a) The monitoring records and the analysis code have been deposited at [repository name] and are available at [DOI/URL]. (b) The monitoring records cannot be shared publicly because [reason, e.g. agreement with the building owner]; the analysis code is available at [DOI/URL].
+[Authors to choose one, as required by the journal's research data policy.] (a) The monitoring records and the analysis code have been deposited at [repository name] and are available at [DOI/URL]. (b) The monitoring records cannot be shared publicly because [reason, e.g. agreement with the building owner]; the analysis code is available at [DOI/URL].
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

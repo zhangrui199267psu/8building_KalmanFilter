@@ -72,7 +72,7 @@ refs = "\n\n".join(f"[{i + 1}] {DB[k]}" for i, k in enumerate(order))
 body = body.replace("<!--REFERENCES-->", refs)
 (H / "build").mkdir(exist_ok=True)
 open(H / "build" / ("supp_numbered.md" if SUPP else "manuscript_numbered.md"), "w", encoding="utf8").write(body)
-out = H / ("Supplementary_Material.docx" if SUPP else "Main_Document_v5.docx")
+out = H / ("Supplementary_Material.docx" if SUPP else "Main_Document_v6.docx")
 subprocess.run(["pandoc", str(H / "build" / ("supp_numbered.md" if SUPP else "manuscript_numbered.md")), "-o", str(out), "--columns=10",
                 "--resource-path", str(H) + ":" + str(H.parent / "analysis"),
                 "--reference-doc", str(H / "reference.docx")], check=True)
