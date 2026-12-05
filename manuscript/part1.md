@@ -84,11 +84,9 @@ The models in this study use seven degrees of freedom (DOFs): DOF 1 is the third
 
 ## 3.1 Overview
 
-The framework (Figure 5, Table 3) is designed for the situation that is typical after a strong earthquake in an instrumented building with supplemental dampers: a few records before and after the event, possibly direct device measurements, the base motion of the main event from another recorder and an observed damage pattern, but no record of the structural response during the event. Its core is a chain of five Bayesian stages, each of which passes a posterior distribution to the next. Stage 0 establishes the state of the devices from the kinematic consistency of their sensors and selects the device law by Bayesian evidence. Stage 1 identifies the structure, with the devices modelled explicitly, from the pre-event records by TMCMC. Stage 2 propagates this posterior through the unrecorded event with a nonlinear device model that includes stroke-end contact and rupture, and conditions the result on the observed damage. Stage 3 diagnoses the change between the pre- and post-event records by comparing competing explanations through their evidence, and separates the amplitude dependence of the effective stiffness from the permanent change by a hierarchical model. Stage 4 tests the conclusions by blind predictions from one record to another, with intervals that embed the stiffness variability identified in Stage 3. Stages 0–2 answer the first question of Section 1, Stage 3 the second and Stage 4 the third.
+The framework (Table 3) is designed for the situation that is typical after a strong earthquake in an instrumented building with supplemental dampers: a few records before and after the event, possibly direct device measurements, the base motion of the main event from another recorder and an observed damage pattern, but no record of the structural response during the event. Its core is a chain of five Bayesian stages, each of which passes a posterior distribution to the next. Stage 0 establishes the state of the devices from the kinematic consistency of their sensors and selects the device law by Bayesian evidence. Stage 1 identifies the structure, with the devices modelled explicitly, from the pre-event records by TMCMC. Stage 2 propagates this posterior through the unrecorded event with a nonlinear device model that includes stroke-end contact and rupture, and conditions the result on the observed damage. Stage 3 diagnoses the change between the pre- and post-event records by comparing competing explanations through their evidence, and separates the amplitude dependence of the effective stiffness from the permanent change by a hierarchical model. Stage 4 tests the conclusions by blind predictions from one record to another, with intervals that embed the stiffness variability identified in Stage 3. Stages 0–2 answer the first question of Section 1, Stage 3 the second and Stage 4 the third.
 
 The remaining methods are supporting checks. Each verifies one result or assumption of a core stage with an independent estimator or independent data, and none is needed to obtain the result it checks. The output-error and AEKF estimates cross-check the TMCMC baseline. An equivalent-linear Monte Carlo reconstruction serves as a reference for Stage 2. The identification of an upper substructure driven by the measured interface motion checks the localization of the change, and a joint state–parameter Kalman tracker checks the assumption that the parameters are constant within a record. Leave-one-sensor-out tests, sensitivity analyses of the error model and the priors, and the second horizontal direction check the robustness of Stages 3 and 4. Every conclusion is drawn from the core chain, and the checks show how far it can be relied on. Apart from the structural model and the data, nothing in the chain is specific to this building.
-
-![Figure 5. The Bayesian forensic framework: core chain of five stages (bold arrows: posterior passed from stage to stage), data, outputs and supporting checks, and the questions answered.](figures/fig_v5_framework.png){width=6.5in}
 
 Table 3. Stages of the framework: core methods and supporting checks.
 
@@ -102,7 +100,7 @@ Table 3. Stages of the framework: core methods and supporting checks.
 
 ## 3.2 Structural model with explicit dampers
 
-The building is represented by a seven-DOF shear model (Figure 6) subjected to the base acceleration $\ddot{x}_g$:
+The building is represented by a seven-DOF shear model (Figure 5) subjected to the base acceleration $\ddot{x}_g$:
 
 $$\mathbf{M}\ddot{\mathbf{x}}+\left(\mathbf{C}_f+\mathbf{C}_d\right)\dot{\mathbf{x}}+\left(\mathbf{K}_f+\mathbf{K}_d\right)\mathbf{x}=-\mathbf{M}\mathbf{1}\ddot{x}_g \qquad (1)$$
 
@@ -112,7 +110,7 @@ $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
 Unlike the earlier implementation, the dampers are part of the identification model, so that the frame parameters and the damper contribution are not confounded. Story $i$ connects DOF $i-1$ and DOF $i$ (DOF 0 is the base), so story 1 is the atrium story and story 7 lies between the eighth floor and the roof; in the tables, stories are labelled by the floor at their bottom. Equation (1) is integrated exactly for piecewise-constant input (zero-order hold), and absolute accelerations are obtained from the state equation.
 
-![Figure 6. (a) Seven-degree-of-freedom shear model with frame (spring, dashpot) and damper elements in each story, the sensor locations and the interface used for substructuring at the instrumented fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
+![Figure 5. (a) Seven-degree-of-freedom shear model with frame (spring, dashpot) and damper elements in each story, the sensor locations and the interface used for substructuring at the instrumented fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
 
 ## 3.3 Stage 0: sensor health and damper-law selection
 

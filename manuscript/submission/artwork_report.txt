@@ -2,21 +2,20 @@ Figure 1: .jpeg (868x580 px)  [below 2244 px full-page width for photographs; su
 Figure 2: .png (2272x980 px)  <- fig2_combined.png
 Figure 3: .png (987x662 px)  [below 2244 px full-page width for photographs; supply original]  <- fig5_damper_dims.png
 Figure 4: .png (1976x680 px)  [below 2244 px full-page width for photographs; supply original]  <- fig4_combined.png
-Figure 5: vector PDF + PNG (2600x1600 px)  <- fig_v5_framework.png
-Figure 6: vector PDF + PNG (2139x1479 px)  <- fig_v4_model.png
-Figure 7: vector PDF + PNG (2137x669 px)  <- fig_sensor_forensics.png
-Figure 8: vector PDF + PNG (2139x579 px)  <- fig_damper_hysteresis.png
-Figure 9: vector PDF + PNG (2139x729 px)  <- fig_v3_damper_laws.png
-Figure 10: vector PDF + PNG (2139x1539 px)  <- fig_ident_fit_0309.png
-Figure 11: vector PDF + PNG (2139x878 px)  <- fig_mainshock_demand.png
-Figure 12: vector PDF + PNG (2136x1479 px)  <- fig_v3_mainshock.png
-Figure 13: vector PDF + PNG (2139x1058 px)  <- fig_v3_mainshock_history.png
-Figure 14: vector PDF + PNG (2137x789 px)  <- fig_v3_model_classes.png
-Figure 15: vector PDF + PNG (2139x789 px)  <- fig_v3_hierarchical.png
-Figure 16: vector PDF + PNG (2139x939 px)  <- fig_v4_tracking_synthetic.png
-Figure 17: vector PDF + PNG (2139x1358 px)  <- fig_v4_tracking_EW.png
-Figure 18: vector PDF + PNG (2139x698 px)  <- fig_transfer_functions.png
-Figure 19: vector PDF + PNG (1050x759 px)  <- fig_frequency_amplitude.png
-Figure 20: vector PDF + PNG (2157x819 px)  <- fig_v4_validation.png
-Figure 21: vector PDF + PNG (2138x758 px)  <- fig_v4_sensitivity.png
-Figure 22: vector PDF + PNG (2173x729 px)  <- fig_v4_ns_vs_ew.png
+Figure 5: vector PDF + PNG (2139x1479 px)  <- fig_v4_model.png
+Figure 6: vector PDF + PNG (2137x669 px)  <- fig_sensor_forensics.png
+Figure 7: vector PDF + PNG (2139x579 px)  <- fig_damper_hysteresis.png
+Figure 8: vector PDF + PNG (2139x729 px)  <- fig_v3_damper_laws.png
+Figure 9: vector PDF + PNG (2139x1539 px)  <- fig_ident_fit_0309.png
+Figure 10: vector PDF + PNG (2139x878 px)  <- fig_mainshock_demand.png
+Figure 11: vector PDF + PNG (2136x1479 px)  <- fig_v3_mainshock.png
+Figure 12: vector PDF + PNG (2139x1058 px)  <- fig_v3_mainshock_history.png
+Figure 13: vector PDF + PNG (2137x789 px)  <- fig_v3_model_classes.png
+Figure 14: vector PDF + PNG (2139x789 px)  <- fig_v3_hierarchical.png
+Figure 15: vector PDF + PNG (2139x939 px)  <- fig_v4_tracking_synthetic.png
+Figure 16: vector PDF + PNG (2139x1358 px)  <- fig_v4_tracking_EW.png
+Figure 17: vector PDF + PNG (2139x698 px)  <- fig_transfer_functions.png
+Figure 18: vector PDF + PNG (1050x759 px)  <- fig_frequency_amplitude.png
+Figure 19: vector PDF + PNG (2157x819 px)  <- fig_v4_validation.png
+Figure 20: vector PDF + PNG (2138x758 px)  <- fig_v4_sensitivity.png
+Figure 21: vector PDF + PNG (2173x729 px)  <- fig_v4_ns_vs_ew.png

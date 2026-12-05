@@ -21,7 +21,7 @@ The supporting checks each verify one result or assumption independently:
 The three questions (dampers in the mainshock, cause of the frequency drop, trust) map onto Stages 0–2, Stage 3 and Stage 4.
 
 Changes in the text:
-- New Figure 5 is a framework diagram (`analysis/fig_framework.py`). The figures after it are renumbered, so the old Figure 5 becomes 6, and so on, up to Figure 22.
+- The framework diagram tried as a new Figure 5 was removed again; there are 21 figures as in v4. The two tracking figures are now Figures 15–16 (before the transfer functions, 17–18).
 - Table 3 now has "Core method" and "Supporting checks" columns and a Stage 4 row.
 - The Abstract, the Introduction contribution paragraphs, Section 3.1 and the Conclusions describe the framework as general, applicable to other instrumented buildings with supplemental dampers. The Introduction states the three new elements of the framework.
 - Section titles now carry their stage:

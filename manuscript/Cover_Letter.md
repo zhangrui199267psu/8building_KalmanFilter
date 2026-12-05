@@ -23,7 +23,7 @@ We submit the manuscript **"Bayesian Forensic Assessment of an Oil-Damped Steel 
 2. MSSP requires clear verification and demonstration. The validation programme (Sections 4.8–4.9) and the independent north–south analysis (Section 4.10) are essential to show that the conclusions do not depend on the error model, the priors or the direction analysed.
 3. For reproducibility, every method is formulated in Appendices A–I, and the code is released.
 
-The core framework is summarized in one figure and one table (Figure 5, Table 3), which separate the core methods from the supporting checks; detailed formulations are given in the appendices.
+The core framework is summarized in one table (Table 3), which separate the core methods from the supporting checks; detailed formulations are given in the appendices.
 
 **Relation to previous work.** The building was studied earlier by members of our group [7–13 in the manuscript]. The present manuscript is not under consideration elsewhere. It differs from those studies in [authors to confirm after checking the full texts of the 2023 papers]: probabilistic reconstruction of the mainshock conditioned on the observed damage, Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, within-record tracking, the validation programme with calibrated blind predictions that embed the identified stiffness variability, and the north–south analysis. It also corrects inconsistencies of an earlier implementation (Section 3.8).
 
