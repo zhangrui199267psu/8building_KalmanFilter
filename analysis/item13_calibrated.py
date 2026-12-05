@@ -13,20 +13,24 @@ import numpy as np
 from bldg.io import load_event
 from bldg.ident import fit_kelvin
 from bldg.modelsel import Problem, prep
-from bldg.hier import hierarchical
+from bldg.hier import hierarchical, hierarchical_status
 from bldg import discrepancy as DQ
 
 B = 200
+VARIANT = sys.argv[1] if len(sys.argv) > 1 else "v2"      # v1: pooled slope, no clipping; v2: status slopes + clipping
+import os
+DIR = os.environ.get("DIR", "EW"); SUF = "" if DIR == "EW" else "_NS"
 R = json.load(open("results/results.json"))
-K_REF = np.array(R["ident"]["2011-03-09"]["k_story"])
-MS = json.load(open("results/item15_modelsel.json"))
-HW = json.load(open("results/item2_hier.json"))["windows"]
+K_REF = np.array(R["ident"]["2011-03-09"]["k_story"]) if DIR == "EW" else np.array(json.load(open("results/item9_ns.json"))["k_ref"])
+MS = json.load(open(f"results/item15_modelsel{SUF}.json"))
+HW = json.load(open(f"results/item2_hier{SUF}.json"))["windows"]
 REF1F = {"2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
-EV = {n: load_event(n) for n in REF1F}
+EV = {n: load_event(n, direction=DIR) for n in REF1F}
 K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2010-06-13", "2011-03-09"]}
 K7 = {n: fit_kelvin(EV[n].u7, EV[n].f7) for n in EV}
 CH = ("a4", "a8", "u7")
-BEST = {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
+BEST = {e: max(v["classes"], key=lambda c: v["classes"][c]["logZ"]) for e, v in MS.items()} if DIR == "NS" else \
+    {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
 PAIRS = [("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
          ("2011-03-09", "2011-04-07"), ("2010-06-13", "2011-03-24")]
 POST = lambda e: e > "2011-03-11"
@@ -38,7 +42,7 @@ def key(c):
 
 def source_samples(src, rng):
     cls = BEST[src]
-    S = np.load(f"results/item15_samples_{src}.npz")[key(cls)]
+    S = np.load(f"results/item15_samples{SUF}_{src}.npz")[key(cls)]
     names = MS[src]["classes"][cls]["names"]
     S = S[rng.integers(len(S), size=B)]
     p = dict(zip(names, S.T))
@@ -54,18 +58,23 @@ def hier_without(tgt, seed):
     y = np.array([r["log_sk"] for r in rows]); s = np.array([r["log_sk_sd"] for r in rows])
     x = np.log([r["A8_rms"] for r in rows]); post = np.array([r["status"] == "post" for r in rows], float)
     ev = np.array([r["event"] for r in rows])
-    h = hierarchical(y, s, x, post, ev, n_iter=20000, seed=seed)
-    return h["samples"], h["names"]
+    if VARIANT == "v1":
+        h = hierarchical(y, s, x, post, ev, n_iter=20000, seed=seed)
+        return h["samples"], h["names"], (-np.inf, np.inf)
+    h = hierarchical_status(y, s, x, post, ev, n_iter=20000, seed=seed)
+    return h["samples"], h["names"], h["x_range"]
 
 
-def embedded_offsets(H, names, src, rec_a8_med, nseg, new_event, rng):
-    """(B, nseg) log-stiffness offsets relative to the source posterior."""
+def embedded_offsets(H, names, src, rec_a8_med, nseg, new_event, rng, xr=(-np.inf, np.inf)):
+    """(B, nseg) log-stiffness offsets relative to the source posterior. The amplitude law is evaluated for the
+    status of the source (the hypothesis being tested) and not extrapolated beyond the calibrated range xr."""
     H = H[rng.integers(len(H), size=B)]
     col = {n: i for i, n in enumerate(names)}
-    b = H[:, col["b"]]; tau = H[:, col["tau"]]; sig = H[:, col["sig"]]
+    b = H[:, col["b"]] if "b" in col else H[:, col["b_post" if POST(src) else "b_pre"]]
+    tau = H[:, col["tau"]]; sig = H[:, col["sig"]]
     u_src = H[:, col[f"u_{src}"]]
-    xs = DQ.source_amplitude(prep(EV[src].a8))
-    xw = DQ.seg_amplitude(rec_a8_med, nseg)
+    xs = np.clip(DQ.source_amplitude(prep(EV[src].a8)), *xr)
+    xw = np.clip(DQ.seg_amplitude(rec_a8_med, nseg), *xr)
     d = b[:, None] * (xw[None] - xs) + sig[:, None] * rng.standard_normal((B, nseg))
     if new_event:
         d += (tau * rng.standard_normal(B) - u_src)[:, None]
@@ -79,12 +88,12 @@ def predict_all(src, tgt, seed=0):
     eta, sL, sU, z = source_samples(src, rng)
     nseg = DQ.nseg_of(P)
     Y0 = DQ.simulate_tv(P, eta, sL, sU, z, np.zeros((B, nseg)))
-    H, names = hier_without(tgt if tgt != src else "__none__", seed)
+    H, names, xr = hier_without(tgt if tgt != src else "__none__", seed)
     # embedded variability; amplitude of the predicted median, iterated once
     a8 = np.median(Y0[:, 1], 0)
-    D = embedded_offsets(H, names, src, a8, nseg, new_event=(tgt != src), rng=rng)
+    D = embedded_offsets(H, names, src, a8, nseg, new_event=(tgt != src), rng=rng, xr=xr)
     Y1 = DQ.simulate_tv(P, eta, sL, sU, z, D)
-    D = embedded_offsets(H, names, src, np.median(Y1[:, 1], 0), nseg, new_event=(tgt != src), rng=rng)
+    D = embedded_offsets(H, names, src, np.median(Y1[:, 1], 0), nseg, new_event=(tgt != src), rng=rng, xr=xr)
     Y1 = DQ.simulate_tv(P, eta, sL, sU, z, D)
     i0 = P.i0
     return P, Y0[:, :, i0:], Y1[:, :, i0:]
@@ -140,5 +149,5 @@ if __name__ == "__main__":
         print(f"{src} -> {tgt} x{row['amp_ratio']:.1f}{' WRONG' if row['wrong_hypothesis'] else ''}", flush=True)
         for m, sc in row["scores"].items():
             print("   %s cov %s  width %s  iscore %s  nrmse %s" % (m, *[" ".join("%.2f" % sc[c][k] for c in CH) for k in ("cov", "width", "iscore", "nrmse")]), flush=True)
-    json.dump(out, open("results/item13_calibrated.json", "w"), indent=1)
+    json.dump(out, open(f"results/item13_calibrated_{VARIANT}{SUF}.json", "w"), indent=1)
     print("time %.0f s" % (time.time() - t0))

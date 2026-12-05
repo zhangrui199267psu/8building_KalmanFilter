@@ -124,3 +124,48 @@ def hierarchical(y, s, x, post, event, n_iter=40000, seed=0, tau_scale=0.1, sig_
             keep.append(np.r_[beta, tau, sig, u])
     K = np.array(keep)
     return {"samples": K, "names": ["a", "b", "g", "tau", "sig"] + [f"u_{e}" for e in ev_ids]}
+
+
+def hierarchical_status(y, s, x, post, event, n_iter=20000, seed=0, tau_scale=0.1, sig_scale=0.1, b_prior_sd=0.05):
+    """As `hierarchical`, with status-specific amplitude slopes:
+        y_i ~ N(a + b_pre x_i (1 - post_i) + g post_i + b_post x_i post_i + u_e(i), s_i^2 + sig^2)
+    Gaussian priors N(0, b_prior_sd^2) on b_pre and b_post (weakly informative, keeps a slope estimated from a
+    single record honestly uncertain); flat priors on a, g; half-normal priors on tau, sig."""
+    rng = np.random.default_rng(seed)
+    ev_ids, e_idx = np.unique(event, return_inverse=True)
+    E = len(ev_ids)
+    X = np.c_[np.ones_like(x), x * (1 - post), post, x * post]
+    prior_prec = np.diag([0.0, 1 / b_prior_sd ** 2, 0.0, 1 / b_prior_sd ** 2])
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+    u = np.zeros(E); tau, sig = 0.05, 0.02
+    keep = []
+    for it in range(n_iter):
+        v = s ** 2 + sig ** 2
+        W = 1 / v
+        r = y - u[e_idx]
+        S = np.linalg.inv((X.T * W) @ X + prior_prec)
+        beta = rng.multivariate_normal(S @ ((X.T * W) @ r), S)
+        r = y - X @ beta
+        for e in range(E):
+            sel = e_idx == e
+            prec = np.sum(1 / v[sel]) + 1 / tau ** 2
+            u[e] = np.sum(r[sel] / v[sel]) / prec + rng.standard_normal() / np.sqrt(prec)
+
+        def lp_tau(t):
+            return -E * np.log(t) - np.sum(u ** 2) / (2 * t ** 2) - t ** 2 / (2 * tau_scale ** 2) + np.log(t)
+
+        def lp_sig(sg):
+            vv = s ** 2 + sg ** 2
+            rr = y - X @ beta - u[e_idx]
+            return -0.5 * np.sum(np.log(vv) + rr ** 2 / vv) - sg ** 2 / (2 * sig_scale ** 2) + np.log(sg)
+        tp = tau * np.exp(0.3 * rng.standard_normal())
+        if np.log(rng.random()) < lp_tau(tp) - lp_tau(tau):
+            tau = tp
+        sp = sig * np.exp(0.3 * rng.standard_normal())
+        if np.log(rng.random()) < lp_sig(sp) - lp_sig(sig):
+            sig = sp
+        if it >= n_iter // 4 and it % 10 == 0:
+            keep.append(np.r_[beta, tau, sig, u])
+    K = np.array(keep)
+    return {"samples": K, "names": ["a", "b_pre", "g", "b_post", "tau", "sig"] + [f"u_{e}" for e in ev_ids],
+            "x_range": (float(x.min()), float(x.max()))}
