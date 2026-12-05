@@ -145,7 +145,7 @@ During the preparation of this work the authors used Claude (Anthropic) to assis
 
 # Funding
 
-This work was supported by the Shandong Provincial Natural Science Foundation [grant number ZR2025QC505].
+This work was supported by the Shandong Provincial Natural Science Foundation [grant number ZR2025QC505] and the National Natural Science Foundation of China [grant number 52608507], both awarded to Kangqian Xu.
 
 # Acknowledgements
 
