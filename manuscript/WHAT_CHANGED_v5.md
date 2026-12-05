@@ -1,17 +1,37 @@
-# What changed in v5 (focus restructuring)
+# What changed in v5 (one manuscript, explicit framework)
 
-v4 is kept unchanged in `v4_backup/`.
+v4 is kept unchanged in `v4_backup/`. There is no Supplementary Material: all content of v4 is in the main manuscript.
 
-The paper is now organized around three questions. Q1: what happened to the first-story dampers in the unrecorded mainshock (Stages 0–2). Q2: why the frequency dropped (Stage 3: model-class selection, substructure, hierarchical model). Q3: can the answers be trusted (validation, with the hierarchical model used to calibrate blind predictions).
+The paper now presents one general Bayesian forensic framework with two clearly separated roles.
 
-- Abstract, Introduction (gap paragraph and contribution paragraphs) and Section 3.1 are rewritten around Q1–Q3. Keyword "Kalman filter" is replaced by "Predictive calibration". Table 3 no longer lists the AEKF or the EKF–RTS tracking.
-- Section 3.4: the AEKF paragraph is reduced to one sentence (consistency check). The AEKF column stays in Table 6.
-- Section 3.6: the tracking paragraph and Eq. (7) are reduced to one sentence. The unknown-input AKF paragraph is deleted.
-- The old Section 4.7 (within-record tracking) is reduced to one paragraph at the end of Section 4.5 that supports the hierarchical result. The NS tracker sentence moved there from Section 4.9.
-- Old Section 4.8 is split into 4.7 "Blind prediction and calibration" (cross-event, leave-one-sensor-out, calibration, state-specific slopes) and 4.8 "Robustness" (sensitivity, damping bound).
-- Renumbering: Figures 19, 20, 21 become 17, 18, 19. The calibration table is now Table 9 and the robustness table Table 10. Appendices C (AEKF) and G (EKF–RTS) are removed; D, E, F, H, I become C, D, E, F, G.
-- Discussion and Conclusions no longer refer to Kalman tracking.
-- New `Supplementary_Material.md/.docx` holds S1 (AEKF formulation), S2 (EKF–RTS formulation, synthetic validation with Figure S1, record tracking with Figure S2, and the AEKF/GLR/discrepancy and unknown-input filter tests).
-- Build: `python build.py` writes Main_Document_v5.docx and `python build.py supp` writes Supplementary_Material.docx. The cover letter is updated (three questions, Appendices A–G, Supplementary Material).
+The core chain has five stages, and each one passes a posterior to the next:
+- Stage 0: device state and damper law;
+- Stage 1: TMCMC baseline;
+- Stage 2: reconstruction of the unrecorded event, conditioned on the damage;
+- Stage 3: change diagnosis by model-class selection and the hierarchical model;
+- Stage 4: predictive validation by calibrated blind prediction.
 
-Main text: about 15,450 → 14,540 words (docx plain text including references). It is now 35 pages in the LibreOffice render.
+The supporting checks each verify one result or assumption independently:
+- output error and AEKF check the baseline;
+- the equivalent-linear Monte Carlo is the reference for Stage 2;
+- the upper substructure checks the localization of the change;
+- EKF–RTS tracking checks that the parameters are constant within a record;
+- leave-one-sensor-out tests, sensitivity analyses, the damping bound and the NS direction check robustness.
+
+The three questions (dampers in the mainshock, cause of the frequency drop, trust) map onto Stages 0–2, Stage 3 and Stage 4.
+
+Changes in the text:
+- New Figure 5 is a framework diagram (`analysis/fig_framework.py`). The figures after it are renumbered, so the old Figure 5 becomes 6, and so on, up to Figure 22.
+- Table 3 now has "Core method" and "Supporting checks" columns and a Stage 4 row.
+- The Abstract, the Introduction contribution paragraphs, Section 3.1 and the Conclusions describe the framework as general, applicable to other instrumented buildings with supplemental dampers. The Introduction states the three new elements of the framework.
+- Section titles now carry their stage:
+  - 3.6 "Stage 3: change diagnosis";
+  - 3.7 "Stage 4: predictive validation and robustness";
+  - 4.5 "Stage 3: change diagnosis";
+  - 4.6 "Stage 3 check: within-record tracking", which restores the full v4 tracking section and Figures 16–17;
+  - 4.7 interpretation of the frequency reduction;
+  - 4.8 "Stage 4: blind prediction and calibration";
+  - 4.9 "Stage 4: robustness";
+  - 4.10 the NS direction.
+- The AEKF paragraph, Eq. (7) and the unknown-input filter paragraph are restored, each labelled as a supporting check or a tested alternative. Appendices A–I are as in v4.
+- The calibration table is Table 9 and the robustness table Table 10.
