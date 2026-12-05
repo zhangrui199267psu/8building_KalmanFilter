@@ -27,7 +27,7 @@ for num, path in figs:
         w, h = Image.open(src).size
         flag = "" if w >= 2244 else "  [below 2244 px full-page width for photographs; supply original]"
         report.append(f"Figure {num}: {src.suffix} ({w}x{h} px){flag}  <- {src.name}")
-for f in ["Main_Document_v4.docx", "Highlights.docx", "Cover_Letter.docx"]:
+for f in ["Main_Document_v5.docx", "Supplementary_Material.docx", "Highlights.docx", "Cover_Letter.docx"]:
     shutil.copy(H / f, OUT / f)
 for ext in ("png", "pdf"):
     shutil.copy(H.parent / "analysis" / "figures" / f"graphical_abstract.{ext}", OUT / f"Graphical_Abstract.{ext}")

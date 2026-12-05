@@ -29,7 +29,8 @@ DB.update({
 })
 ELS = json.load(open(H / "refs_elsevier.json", encoding="utf8"))
 DB.update(ELS)
-src = "\n".join(open(H / f, encoding="utf8").read() for f in ["part1.md", "part2.md", "part3.md"])
+SUPP = len(sys.argv) > 1 and sys.argv[1] == "supp"
+src = "\n".join(open(H / f, encoding="utf8").read() for f in (["Supplementary_Material.md"] if SUPP else ["part1.md", "part2.md", "part3.md"]))
 subprocess.run([sys.executable, str(H / "gen_tables.py")], check=True, capture_output=True)
 TOK = json.load(open(H / "build_tables.json", encoding="utf8"))
 for k in sorted(TOK, key=len, reverse=True):
@@ -66,13 +67,13 @@ def eq_row(m):
     return ("\n\n| | | |\n|:---|:----------------------------------:|---:|\n| | $$" + x + "$$ | (" + m.group(2) + ") |\n\n")
 
 
-body = re.sub(r"\$\$(.+?)\\qquad \(([A-I]?\.?\d+)\)\s*\$\$", eq_row, body, flags=re.S)
+body = re.sub(r"\$\$(.+?)\\qquad \(([A-IS]?\.?\d+)\)\s*\$\$", eq_row, body, flags=re.S)
 refs = "\n\n".join(f"[{i + 1}] {DB[k]}" for i, k in enumerate(order))
 body = body.replace("<!--REFERENCES-->", refs)
 (H / "build").mkdir(exist_ok=True)
-open(H / "build" / "manuscript_numbered.md", "w", encoding="utf8").write(body)
-out = H / "Main_Document_v4.docx"
-subprocess.run(["pandoc", str(H / "build" / "manuscript_numbered.md"), "-o", str(out), "--columns=10",
+open(H / "build" / ("supp_numbered.md" if SUPP else "manuscript_numbered.md"), "w", encoding="utf8").write(body)
+out = H / ("Supplementary_Material.docx" if SUPP else "Main_Document_v5.docx")
+subprocess.run(["pandoc", str(H / "build" / ("supp_numbered.md" if SUPP else "manuscript_numbered.md")), "-o", str(out), "--columns=10",
                 "--resource-path", str(H) + ":" + str(H.parent / "analysis"),
                 "--reference-doc", str(H / "reference.docx")], check=True)
 # equation rows: remove all table borders (direct formatting overrides the table style)
@@ -86,7 +87,7 @@ for it in zin.infolist():
         d = data.decode("utf8")
         def fix(mt):
             t = mt.group(0)
-            if "<m:oMath" in t and len(re.findall(r"<w:gridCol ", t)) == 3 and re.search(r"<w:t[^>]*>\([A-I]?\.?\d+\)</w:t>", t):
+            if "<m:oMath" in t and len(re.findall(r"<w:gridCol ", t)) == 3 and re.search(r"<w:t[^>]*>\([A-IS]?\.?\d+\)</w:t>", t):
                 t = re.sub(r"<w:tblStyle [^>]*/>", "", t, count=1)
                 t = t.replace("<w:tblPr>", "<w:tblPr>" + NOB, 1)
                 t = re.sub(r"<w:tcBorders>.*?</w:tcBorders>", "", t, flags=re.S)
