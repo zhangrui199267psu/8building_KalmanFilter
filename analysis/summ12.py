@@ -14,4 +14,4 @@ if R["real"]:
     for ev in sorted({r["event"] for r in R["real"]}):
         for m in ("EKF", "AEKF", "GLR"):
             rr = sorted([r for r in R["real"] if r["event"] == ev and r["method"] == m], key=lambda r: r["held"])
-            print(ev, "%-5s" % m, " ".join("%.3f" % r["nrmse_held"] for r in rr), " ndet", [len(r.get("detections", [])) for r in rr])
+            print(ev, "%-5s" % m, " ".join(("%.3f" % r["nrmse_held"]) if "nrmse_held" in r and r["nrmse_held"] < 100 else ("fail" if r.get("failed") else "div") for r in rr), " ndet", [len(r.get("detections", [])) for r in rr])
