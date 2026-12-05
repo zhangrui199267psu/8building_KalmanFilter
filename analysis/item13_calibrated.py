@@ -1,0 +1,144 @@
+"""Item 13: calibrated blind cross-event prediction.
+Compares, on the six blind source -> target pairs of item 7 (four same-hypothesis, two wrong-hypothesis controls):
+  M0 current       : source posterior, constant parameters, white error sd = source NRMSE x RMS (as in the paper)
+  M1 current-cal   : as M0 with the error scale calibrated on the source (90 % source coverage)
+  M2 hetero        : constant parameters, envelope-scaled discrepancy, calibrated on the source
+  M3 embedded      : hierarchical amplitude-dependent / between-event / within-record stiffness variability,
+                     constant error calibrated on the source
+  M4 proposed      : M3 + envelope-scaled discrepancy, calibrated on the source
+The hierarchical model is refitted without the target record; no target response is used anywhere.
+    python item13_calibrated.py -> results/item13_calibrated.json"""
+import json, sys, time
+import numpy as np
+from bldg.io import load_event
+from bldg.ident import fit_kelvin
+from bldg.modelsel import Problem, prep
+from bldg.hier import hierarchical
+from bldg import discrepancy as DQ
+
+B = 200
+R = json.load(open("results/results.json"))
+K_REF = np.array(R["ident"]["2011-03-09"]["k_story"])
+MS = json.load(open("results/item15_modelsel.json"))
+HW = json.load(open("results/item2_hier.json"))["windows"]
+REF1F = {"2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
+EV = {n: load_event(n) for n in REF1F}
+K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2010-06-13", "2011-03-09"]}
+K7 = {n: fit_kelvin(EV[n].u7, EV[n].f7) for n in EV}
+CH = ("a4", "a8", "u7")
+BEST = {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
+PAIRS = [("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
+         ("2011-03-09", "2011-04-07"), ("2010-06-13", "2011-03-24")]
+POST = lambda e: e > "2011-03-11"
+
+
+def key(c):
+    return c.replace(" ", "_").replace(",", "").replace("=", "")
+
+
+def source_samples(src, rng):
+    cls = BEST[src]
+    S = np.load(f"results/item15_samples_{src}.npz")[key(cls)]
+    names = MS[src]["classes"][cls]["names"]
+    S = S[rng.integers(len(S), size=B)]
+    p = dict(zip(names, S.T))
+    eta = p["eta"] if "eta" in p else np.full(B, 0.0 if "eta=0" in cls else 1.0)
+    sk = np.exp(p.get("sk", np.zeros(B)))
+    sL = np.exp(p["sL"]) if "sL" in p else sk
+    sU = np.exp(p["sU"]) if "sU" in p else sk
+    return eta, sL, sU, np.exp(p["z"])
+
+
+def hier_without(tgt, seed):
+    rows = [r for r in HW if r["event"] != tgt]
+    y = np.array([r["log_sk"] for r in rows]); s = np.array([r["log_sk_sd"] for r in rows])
+    x = np.log([r["A8_rms"] for r in rows]); post = np.array([r["status"] == "post" for r in rows], float)
+    ev = np.array([r["event"] for r in rows])
+    h = hierarchical(y, s, x, post, ev, n_iter=20000, seed=seed)
+    return h["samples"], h["names"]
+
+
+def embedded_offsets(H, names, src, rec_a8_med, nseg, new_event, rng):
+    """(B, nseg) log-stiffness offsets relative to the source posterior."""
+    H = H[rng.integers(len(H), size=B)]
+    col = {n: i for i, n in enumerate(names)}
+    b = H[:, col["b"]]; tau = H[:, col["tau"]]; sig = H[:, col["sig"]]
+    u_src = H[:, col[f"u_{src}"]]
+    xs = DQ.source_amplitude(prep(EV[src].a8))
+    xw = DQ.seg_amplitude(rec_a8_med, nseg)
+    d = b[:, None] * (xw[None] - xs) + sig[:, None] * rng.standard_normal((B, nseg))
+    if new_event:
+        d += (tau * rng.standard_normal(B) - u_src)[:, None]
+    return d
+
+
+def predict_all(src, tgt, seed=0):
+    rng = np.random.default_rng(seed)
+    d1 = K1[REF1F[src]]; d7 = K7[src]
+    P = Problem(EV[tgt], K_REF, d1["kd"], d1["cd"], d7["kd"], d7["cd"])
+    eta, sL, sU, z = source_samples(src, rng)
+    nseg = DQ.nseg_of(P)
+    Y0 = DQ.simulate_tv(P, eta, sL, sU, z, np.zeros((B, nseg)))
+    H, names = hier_without(tgt if tgt != src else "__none__", seed)
+    # embedded variability; amplitude of the predicted median, iterated once
+    a8 = np.median(Y0[:, 1], 0)
+    D = embedded_offsets(H, names, src, a8, nseg, new_event=(tgt != src), rng=rng)
+    Y1 = DQ.simulate_tv(P, eta, sL, sU, z, D)
+    D = embedded_offsets(H, names, src, np.median(Y1[:, 1], 0), nseg, new_event=(tgt != src), rng=rng)
+    Y1 = DQ.simulate_tv(P, eta, sL, sU, z, D)
+    i0 = P.i0
+    return P, Y0[:, :, i0:], Y1[:, :, i0:]
+
+
+def base_sds(Y):
+    med = np.median(Y, 0)
+    const = np.sqrt(np.mean(med ** 2, axis=1))[:, None] * np.ones_like(med)
+    env = np.array([DQ.envelope(med[j]) for j in range(med.shape[0])])
+    env = np.maximum(env, 0.05 * const)
+    return const, env
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    # source self-predictions -> calibration of every method on the source only
+    cal, selfn = {}, {}
+    for src in sorted({p[0] for p in PAIRS}):
+        P, Yc, Ye = predict_all(src, src, seed=1)
+        cc, ce = base_sds(Yc); ec, ee = base_sds(Ye)
+        cal[src] = {"M1": [], "M2": [], "M3": [], "M4": []}; selfn[src] = []
+        for j in range(3):
+            y = P.y[j]; med = np.median(Yc[:, j], 0)
+            selfn[src].append(float(np.sqrt(np.mean((y - med) ** 2) / np.mean(y ** 2))))
+            cal[src]["M1"].append(DQ.calibrate_scale(y, Yc[:, j], cc[j]))
+            cal[src]["M2"].append(DQ.calibrate_scale(y, Yc[:, j], ce[j]))
+            cal[src]["M3"].append(DQ.calibrate_scale(y, Ye[:, j], ec[j]))
+            cal[src]["M4"].append(DQ.calibrate_scale(y, Ye[:, j], ee[j]))
+        print("calibrated on", src, {k: np.round(v, 2).tolist() for k, v in cal[src].items()}, "self NRMSE", np.round(selfn[src], 3).tolist(), flush=True)
+    out = {"pairs": [], "calibration": cal, "self_nrmse": selfn}
+    for src, tgt in PAIRS:
+        P, Yc, Ye = predict_all(src, tgt, seed=2)
+        cc, ce = base_sds(Yc); ec, ee = base_sds(Ye)
+        row = {"source": src, "target": tgt, "wrong_hypothesis": POST(src) != POST(tgt),
+               "amp_ratio": EV[tgt].peaks["a8_gal"] / EV[src].peaks["a8_gal"], "scores": {}}
+        for m in ("M0", "M1", "M2", "M3", "M4"):
+            row["scores"][m] = {}
+            for j, c in enumerate(CH):
+                y = P.y[j]
+                if m == "M0":
+                    Ym, sd = Yc[:, j], selfn[src][j] * cc[j]
+                elif m == "M1":
+                    Ym, sd = Yc[:, j], cal[src]["M1"][j] * cc[j]
+                elif m == "M2":
+                    Ym, sd = Yc[:, j], cal[src]["M2"][j] * ce[j]
+                elif m == "M3":
+                    Ym, sd = Ye[:, j], cal[src]["M3"][j] * ec[j]
+                else:
+                    Ym, sd = Ye[:, j], cal[src]["M4"][j] * ee[j]
+                lo, hi, med = DQ.intervals(Ym, sd)
+                row["scores"][m][c] = DQ.scores(y, lo, hi, med)
+        out["pairs"].append(row)
+        print(f"{src} -> {tgt} x{row['amp_ratio']:.1f}{' WRONG' if row['wrong_hypothesis'] else ''}", flush=True)
+        for m, sc in row["scores"].items():
+            print("   %s cov %s  width %s  iscore %s  nrmse %s" % (m, *[" ".join("%.2f" % sc[c][k] for c in CH) for k in ("cov", "width", "iscore", "nrmse")]), flush=True)
+    json.dump(out, open("results/item13_calibrated.json", "w"), indent=1)
+    print("time %.0f s" % (time.time() - t0))
