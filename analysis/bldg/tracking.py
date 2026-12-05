@@ -40,7 +40,12 @@ class Tracker:
         C = np.zeros((3, 14)); C[0] = A[8]; C[1] = A[12]; C[2, 6] = 1; C[2, 5] = -1
         return Ad, Bd, C
 
-    def run(self, theta0, P_theta0, q, r_rel, qx=1e-10, smooth=True):
+    def run(self, theta0, P_theta0, q, r_rel, qx=1e-10, smooth=True, lam_max=1.0, rho=0.95, block="param"):
+        """lam_max = 1: standard EKF with random-walk parameters (fixed q).
+        lam_max > 1: strong-tracking adaptive EKF (fading factor of Zhou & Frank, as used in the
+        authors' AEKF [SCHM 2024]); the prior covariance of block ("param" or "all") is inflated by
+        lambda_k in [1, lam_max] when the innovations exceed their predicted covariance. The RTS
+        smoother uses the inflated prediction covariances, i.e. it is consistent with the adaptive filter."""
         p = len(self.params)
         nz = 14 + p
         N = self.y.shape[1]
@@ -52,6 +57,8 @@ class Tracker:
         zf = np.zeros((N, nz)); Pf = np.zeros((N, nz, nz)); zp = np.zeros((N, nz)); Pp = np.zeros((N, nz, nz)); Fs = np.zeros((N, nz, nz))
         loglik = 0.0
         eps = 1e-4
+        V = None; lam_h = np.ones(N); e_prev = None
+        idx = np.arange(14, nz) if block == "param" else np.arange(nz)
         for k in range(N):
             if k > 0:
                 th = z[14:]
@@ -64,7 +71,20 @@ class Tracker:
                     A2, B2, _ = self._mats(t2)
                     F[:14, 14 + j] = ((A2 @ xs + B2 * self.ag[k - 1]) - xn) / eps
                 z = np.r_[xn, th]
-                P = F @ P @ F.T + Q
+                P0 = F @ P @ F.T
+                if lam_max > 1.0 and e_prev is not None:
+                    # fading factor from the innovation covariance of the previous step
+                    _, _, Cp = self._mats(th)
+                    Hp = np.zeros((3, nz)); Hp[:, :14] = Cp
+                    V = np.outer(e_prev, e_prev) if V is None else (rho * V + np.outer(e_prev, e_prev)) / (1 + rho)
+                    Nk = V - Hp @ Q @ Hp.T - R
+                    Mk = Hp @ P0 @ Hp.T
+                    lam = np.clip(np.trace(Nk) / max(np.trace(Mk), 1e-300), 1.0, lam_max)
+                    lam_h[k] = lam
+                    if lam > 1.0:
+                        sq = np.ones(nz); sq[idx] = np.sqrt(lam)
+                        P0 = sq[:, None] * P0 * sq[None, :]
+                P = P0 + Q
                 Fs[k] = F
             zp[k], Pp[k] = z, P
             th = z[14:]
@@ -75,6 +95,7 @@ class Tracker:
                 t2 = th.copy(); t2[j] += eps
                 H[:, 14 + j] = (self._mats(t2)[2] @ z[:14] - yh) / eps
             e = self.y[:, k] - yh
+            e_prev = e
             S = H @ P @ H.T + R
             Si = np.linalg.inv(S)
             loglik += -0.5 * (e @ Si @ e + np.linalg.slogdet(2 * np.pi * S)[1])
@@ -83,7 +104,7 @@ class Tracker:
             IKH = np.eye(nz) - K @ H
             P = IKH @ P @ IKH.T + K @ R @ K.T
             zf[k], Pf[k] = z, P
-        out = {"filt": zf[:, 14:], "filt_sd": np.sqrt(np.einsum("kii->ki", Pf[:, 14:, 14:])), "loglik": loglik}
+        out = {"lam": lam_h, "filt": zf[:, 14:], "filt_sd": np.sqrt(np.einsum("kii->ki", Pf[:, 14:, 14:])), "loglik": loglik}
         if smooth:
             zs, Ps = zf.copy(), Pf.copy()
             for k in range(N - 2, -1, -1):
