@@ -134,12 +134,12 @@ if (A / "item4_mainshock.json").exists():
     T["I4_TAU"] = "–".join(f"{t:.0f}" for t in (min(B_['tau']), max(B_['tau'])))
     # combined mainshock table
     story = ["1–2F", "3F", "4F", "5F", "6F", "7F", "8F"]; cap_u = [24] + [13] * 6; cap_f = [200] + [100] * 6
-    rows = ["| Story | Allowable (mm) | Kelvin def. (mm) | Kelvin 5–95% | Maxwell travel median (mm) | 5–95% | P(stroke end) | Maxwell force median (kN) | Rated (kN) | P(force > rated) |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| Story | Allowable travel (mm) | Kelvin deformation (mm) | Maxwell piston travel (mm) | P(stroke end) | Maxwell force / rated (kN) |",
+            "|---|---|---|---|---|---|"]
     for s_ in range(7):
-        rows.append(f"| {story[s_]} | {cap_u[s_]} | {1e3*ms['nominal']['drift'][s_]:.0f} | {1e3*ms['mc_p05']['drift'][s_]:.0f}–{1e3*ms['mc_p95']['drift'][s_]:.0f} | "
-                    f"{1e3*fr_['xp']['p50'][s_]:.0f} | {1e3*fr_['xp']['p05'][s_]:.0f}–{1e3*fr_['xp']['p95'][s_]:.0f} | {O['P_exceed_stroke_free'][s_]:.2f} | "
-                    f"{fr_['F']['p50'][s_]/1e3:.0f} | {cap_f[s_]} | {O['P_exceed_force_free'][s_]:.2f} |")
+        rows.append(f"| {story[s_]} | {cap_u[s_]} | {1e3*ms['nominal']['drift'][s_]:.0f} ({1e3*ms['mc_p05']['drift'][s_]:.0f}–{1e3*ms['mc_p95']['drift'][s_]:.0f}) | "
+                    f"{1e3*fr_['xp']['p50'][s_]:.0f} ({1e3*fr_['xp']['p05'][s_]:.0f}–{1e3*fr_['xp']['p95'][s_]:.0f}) | {O['P_exceed_stroke_free'][s_]:.2f} | "
+                    f"{fr_['F']['p50'][s_]/1e3:.0f} / {cap_f[s_]} |")
     T["TABLE_MAIN"] = "\n".join(rows)
     # add TMCMC column to identification table
     lines = T["TABLE_IDENT"].split("\n")

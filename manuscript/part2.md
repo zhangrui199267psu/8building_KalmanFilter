@@ -55,7 +55,7 @@ With the Maxwell-type dampers and no stroke limit, the first-story piston travel
 
 The upper-story dampers also exceed their 13-mm travel in most samples, with the largest demands in the third to fifth stories (Table 7). This is where seal damage and leakage were observed. The demand at the top story remains below its travel, consistent with the unchanged behavior of the measured eighth-story damper.
 
-Table 7. Reconstructed mainshock demand per damper: equivalent-linear reference (Kelvin) and posterior-predictive nonlinear model without stroke limit (Maxwell-type). Story labels denote the floor at the bottom of the story.
+Table 7. Reconstructed mainshock demand per damper. Kelvin: equivalent-linear reference (5–95% range in parentheses). Maxwell: posterior-predictive nonlinear model without stroke limit (median, 5–95% range in parentheses). P(stroke end): probability that the Maxwell piston travel exceeds the allowable travel. Force: Maxwell median against the rated force. Story labels denote the floor at the bottom of the story.
 
 TABLE_MAIN
 
