@@ -59,6 +59,8 @@ class Tracker:
         eps = 1e-4
         V = None; lam_h = np.ones(N); e_prev = None
         idx = np.arange(14, nz) if block == "param" else np.arange(nz)
+        Pcap = np.asarray(P_theta0, float)          # bounded fading: parameter variance never exceeds its prior
+        lo = np.array([-1.0 if p_ == "lsk" else -0.5 for p_ in self.params]); hi = np.array([1.0 if p_ == "lsk" else 1.5 for p_ in self.params])
         for k in range(N):
             if k > 0:
                 th = z[14:]
@@ -83,6 +85,8 @@ class Tracker:
                     lam_h[k] = lam
                     if lam > 1.0:
                         sq = np.ones(nz); sq[idx] = np.sqrt(lam)
+                        d = np.diag(P0)[14:]
+                        sq[14:] = np.minimum(sq[14:], np.sqrt(np.maximum(Pcap / np.maximum(d, 1e-300), 1.0)))
                         P0 = sq[:, None] * P0 * sq[None, :]
                 P = P0 + Q
                 Fs[k] = F
@@ -101,6 +105,7 @@ class Tracker:
             loglik += -0.5 * (e @ Si @ e + np.linalg.slogdet(2 * np.pi * S)[1])
             K = P @ H.T @ Si
             z = z + K @ e
+            z[14:] = np.clip(z[14:], lo, hi)
             IKH = np.eye(nz) - K @ H
             P = IKH @ P @ IKH.T + K @ R @ K.T
             zf[k], Pf[k] = z, P

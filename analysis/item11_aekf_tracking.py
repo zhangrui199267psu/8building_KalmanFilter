@@ -66,10 +66,17 @@ def run_case(arg):
     Y = simulate(sk, eta, kd, cd, ag, seed)
     tr = Tracker(I6.K_REF, kd, cd, Y, ag, dt, 0.005)
     th0, P0 = np.array([0.0, 1.0]), np.array([0.1, 0.25])
+    def safe(**kw):
+        try:
+            o = tr.run(th0, P0, **kw)
+            return o if np.isfinite(o["loglik"]) else None
+        except (np.linalg.LinAlgError, ValueError, FloatingPointError):
+            return None
     if kind == "EKF":
-        cands = [(q, tr.run(th0, P0, q, [0.05] * 3)) for q in QS]
+        cands = [(q, safe(q=q, r_rel=[0.05] * 3)) for q in QS]
     else:
-        cands = [(lm, tr.run(th0, P0, Q_AEKF, [0.05] * 3, lam_max=lm)) for lm in LAMS]
+        cands = [(lm, safe(q=Q_AEKF, r_rel=[0.05] * 3, lam_max=lm)) for lm in LAMS]
+    cands = [c for c in cands if c[1] is not None]
     sel, o = max(cands, key=lambda c: c[1]["loglik"])
     res = {"scenario": name, "filter": kind, "seed": seed, "selected": sel, "loglik": float(o["loglik"])}
     for mode in ("filt", "smooth"):
