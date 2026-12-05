@@ -89,8 +89,11 @@ if __name__ == "__main__":
     seeds = [0, 1, 2] if len(sys.argv) < 2 else list(range(int(sys.argv[1])))
     jobs = [(s, k, None, sd) for s in ["damper rupture", "stiffness drop", "rupture + drop", "reversible softening", "constant"]
             for k in ("EKF", "AEKF") for sd in seeds]
+    res = []
     with Pool(4) as pool:
-        res = pool.map(run_case, jobs)
+        for r in pool.imap_unordered(run_case, jobs):
+            res.append(r)
+            print("done", r["scenario"], r["filter"], r["seed"], "%.0f s" % (time.time() - t0), flush=True)
     json.dump({"synthetic": res}, open("results/item11_aekf.json", "w"))
     for r in res:
         if r["seed"] == 0 or True:
