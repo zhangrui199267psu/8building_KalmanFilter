@@ -4,3 +4,4 @@ analysis/**/__pycache__/
 analysis/.pytest_cache/
 analysis/results/item11_log.txt
 analysis/results/item12_log_*.txt
+analysis/results/item12_cache_*.jsonl

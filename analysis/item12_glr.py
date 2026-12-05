@@ -40,7 +40,7 @@ def fit(tr, method, rs):
                 o = None
             c.append(((THR, r), o if o is not None and np.all(np.isfinite(o["smooth"])) else None))
     c = [x for x in c if x[1] is not None]
-    return max(c, key=lambda x: x[1]["loglik"])
+    return max(c, key=lambda x: x[1]["loglik"]) if c else (None, None)
 
 
 def synth_job(arg):
@@ -74,6 +74,8 @@ def real_job(arg):
     chans = [c for c in range(3) if c != held]
     tr = Tracker(I6.K_REF, kd, cd, Y[chans], ag, dt, 0.005, chans=chans)
     sel, o = fit(tr, method, I6.RS)
+    if o is None:
+        return {"event": name, "method": method, "held": held, "failed": True}
     th = np.c_[o["smooth"]]; x = o["x_smooth"]
     tr_full = Tracker(I6.K_REF, kd, cd, Y, ag, dt, 0.005)
     yp = tr_full.predict_channels(th, x)
@@ -96,8 +98,21 @@ if __name__ == "__main__":
                  for m in ("EKF", "GLR") for sd in (0, 1, 2)]
     jobs += [("R", (ev, m, h)) for ev in events for m in ("EKF", "AEKF", "GLR") for h in (0, 1, 2)]
     out = {"synthetic": [], "real": []}
-    with Pool(4) as pool:
-        for kind, r in pool.imap_unordered(dispatch, jobs):
+    cache = f"results/item12_cache_{DIR}.jsonl"
+    done = {}
+    try:
+        for line in open(cache):
+            kind, key, r = json.loads(line); done[key] = (kind, r)
+    except FileNotFoundError:
+        pass
+    keyf = lambda j: j[0] + "|" + "|".join(map(str, j[1]))
+    for j in jobs:
+        if keyf(j) in done:
+            kind, r = done[keyf(j)]; out["synthetic" if kind == "S" else "real"].append(r)
+    todo = [j for j in jobs if keyf(j) not in done]
+    with Pool(4) as pool, open(cache, "a") as fc:
+        for (kind, r), j in zip(pool.imap(dispatch, todo), todo):
+            fc.write(json.dumps([kind, keyf(j), r]) + "\n"); fc.flush()
             out["synthetic" if kind == "S" else "real"].append(r)
             print("done", kind, r.get("scenario", r.get("event")), r["method"], r.get("seed", r.get("held")), "%.0f s" % (time.time() - t0), flush=True)
     json.dump(out, open(f"results/item12_glr_{DIR}.json", "w"))
