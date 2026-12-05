@@ -1,0 +1,4 @@
+done damper rupture AEKF 0 11 s
+done damper rupture EKF 2 11 s
+done damper rupture EKF 1 12 s
+done damper rupture EKF 0 12 s
