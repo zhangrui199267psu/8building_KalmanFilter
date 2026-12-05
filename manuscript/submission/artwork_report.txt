@@ -16,6 +16,6 @@ Figure 15: vector PDF + PNG (2139x698 px)  <- fig_transfer_functions.png
 Figure 16: vector PDF + PNG (1050x759 px)  <- fig_frequency_amplitude.png
 Figure 17: vector PDF + PNG (2139x939 px)  <- fig_v4_tracking_synthetic.png
 Figure 18: vector PDF + PNG (2139x1358 px)  <- fig_v4_tracking_EW.png
-Figure 19: vector PDF + PNG (2157x758 px)  <- fig_v4_validation.png
+Figure 19: vector PDF + PNG (2157x819 px)  <- fig_v4_validation.png
 Figure 20: vector PDF + PNG (2138x758 px)  <- fig_v4_sensitivity.png
 Figure 21: vector PDF + PNG (2173x729 px)  <- fig_v4_ns_vs_ew.png

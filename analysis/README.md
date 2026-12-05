@@ -62,3 +62,14 @@ New modules: `bldg/bayes.py` (TMCMC, autocorrelation), `bldg/batch.py` (vectoris
 | `item4.py 4000` | mainshock reconstruction with 4000 samples, reusing the baseline posterior → `results/item4_*` |
 
 New module: `bldg/tracking.py`. `figures_v3.py` also draws `figures/fig_v4_*.png`.
+
+## Tracking-filter tests and calibrated blind prediction (v5)
+
+| Script | Output |
+|---|---|
+| `item11_aekf_tracking.py` | strong-tracking AEKF vs EKF + RTS, synthetic → `results/item11_aekf.json`, `results/item11_summary.md` |
+| `item12_glr.py [EW\|NS]` | GLR-gated adaptive filter–smoother vs EKF and AEKF, synthetic and leave-one-channel-out on the records → `results/item12_glr_*.json`, `results/item12_summary.md` |
+| `item13_calibrated.py [v1\|v2]` (env `DIR=NS`) | blind cross-event prediction with embedded hierarchical stiffness variability (M0–M4) → `results/item13_calibrated_*.json`, `results/item13_summary.md` |
+| `item13_hier_status.py` | hierarchical model with state-specific amplitude slopes → `results/item13_hier_status.json` |
+
+New module: `bldg/discrepancy.py` (time-varying simulation, interval construction and scores). `bldg/tracking.py` gained the strong-tracking option, the GLR detection pass (`detect_and_smooth`), AR(1) discrepancy states and channel selection; `bldg/hier.py` gained `hierarchical_status`.

@@ -228,4 +228,48 @@ for e in ("2011-03-24", "2011-04-07"):
 T["TABLE_ROBUST"] = "\n".join(rows)
 if (A / "item4_mainshock.json").exists():
     T["I4_NTOT"] = str(len(np.load(A / "item4_mainshock_samples.npz")["ok"]))
+
+# ---- item 13: calibrated blind prediction (embedded hierarchical variability)
+def _c13(tag):
+    rows = []
+    for suf in ("", "_NS"):
+        f = A / f"item13_calibrated_{tag}{suf}.json"
+        if f.exists():
+            rows += json.load(open(f))["pairs"]
+    return rows
+C13 = _c13("v2")
+if C13:
+    CHN = ("a4", "a8", "u7")
+    def agg(rows, m):
+        cov = [np.mean([p["scores"][m][c]["cov"] for c in CHN]) for p in rows]
+        g = lambda k: float(np.mean([np.mean([p["scores"][m][c][k] for c in CHN]) for p in rows]))
+        return {"cov": float(np.mean(cov)), "covmin": float(min(cov)), "width": g("width"), "is": g("iscore"), "nr": g("nrmse")}
+    good = [p for p in C13 if not p["wrong_hypothesis"]]; bad = [p for p in C13 if p["wrong_hypothesis"]]
+    G = {m: agg(good, m) for m in ("M0", "M1", "M2", "M3", "M4")}; W = {m: agg(bad, m) for m in ("M0", "M1", "M2", "M3", "M4")}
+    T["CALB_COV_CURCAL"] = f"{G['M1']['cov']:.2f}"; T["CALB_COV_CUR"] = f"{G['M0']['cov']:.2f}"
+    T["CALB_COVMIN_CUR"] = f"{G['M0']['covmin']:.2f}"; T["CALB_COV_PROP"] = f"{G['M3']['cov']:.2f}"; T["CALB_COVMIN_PROP"] = f"{G['M3']['covmin']:.2f}"
+    T["CALB_COV_HET"] = f"{G['M2']['cov']:.2f}"; T["CALB_COV_BOTH"] = f"{G['M4']['cov']:.2f}"
+    T["CALB_IS_CUR"] = f"{G['M0']['is']:.2f}"; T["CALB_IS_PROP"] = f"{G['M3']['is']:.2f}"; T["CALB_IS_RED"] = f"{100 * (1 - G['M3']['is'] / G['M0']['is']):.0f}"
+    T["CALB_NR_CUR"] = f"{G['M0']['nr']:.2f}"; T["CALB_NR_PROP"] = f"{G['M3']['nr']:.2f}"; T["CALB_NR_RED"] = f"{100 * (1 - G['M3']['nr'] / G['M0']['nr']):.0f}"
+    T["CALB_WD_CUR"] = f"{G['M0']['width']:.2f}"; T["CALB_WD_PROP"] = f"{G['M3']['width']:.2f}"
+    T["CALB_WR_COV"] = f"{W['M3']['cov']:.2f}"; T["CALB_WR_IS"] = f"{W['M3']['is']:.1f}"
+    T["CALB_NPAIR"] = str(len(good)); T["CALB_NWRONG"] = str(len(bad))
+    SB = _c13("seedB")
+    if SB:
+        gb = agg([p for p in SB if not p["wrong_hypothesis"]], "M3")
+        T["CALB_SEED"] = f"coverage {gb['cov']:.2f}, interval score {gb['is']:.2f}, median NRMSE {gb['nr']:.2f}"
+    NM = {"M0": "conventional", "M1": "M0, source-calibrated", "M2": "envelope-scaled error",
+          "M3": "embedded variability", "M4": "M3 + envelope error"}
+    rows = ["| Construction | Coverage (min) | Width | Interval score | Median NRMSE | Coverage, controls | Interval score, controls |",
+            "|-------------------|----------|-------|---------|---------|---------|---------|"]
+    for m in ("M0", "M1", "M2", "M3", "M4"):
+        g, w = G[m], W[m]
+        rows.append(f"| {m}: {NM[m]} | {g['cov']:.2f} ({g['covmin']:.2f}) | {g['width']:.2f} | {g['is']:.2f} | {g['nr']:.2f} | {w['cov']:.2f} | {w['is']:.1f} |")
+    T["TABLE_CALIB"] = "\n".join(rows)
+HS = A / "item13_hier_status.json"
+if HS.exists():
+    H = json.load(open(HS))
+    fmt = lambda d, n: f"{H[d][n]['mean']:.3f} (95% interval {H[d][n]['q025']:.3f} to {H[d][n]['q975']:.3f})".replace("-", "−")
+    T["HSTAT_EW_BPRE"] = fmt("EW", "b_pre"); T["HSTAT_EW_BPOST"] = fmt("EW", "b_post")
+    T["HSTAT_NS_BPRE"] = fmt("NS", "b_pre"); T["HSTAT_NS_BPOST"] = fmt("NS", "b_post")
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

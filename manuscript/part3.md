@@ -1,5 +1,5 @@
 
-Appendices A–H give the formulation and settings of every method used in the paper, in the order of the stages in Table 3.
+Appendices A–I give the formulation and settings of every method used in the paper, in the order of the stages in Table 3.
 
 # Appendix A. Damper constitutive laws and evidence approximation
 
@@ -97,11 +97,35 @@ The records are band-pass filtered (0.2–10 Hz) and decimated to 50 Hz. The ini
 
 # Appendix H. Validation metrics
 
-The normalized error of a channel is $\mathrm{NRMSE}=\lVert\mathbf y-\hat{\mathbf y}\rVert_2/\lVert\mathbf y\rVert_2$, with $\hat{\mathbf y}$ the median prediction [`item7_validation.py`]. In the blind cross-event predictions, 200 posterior samples of the source record are simulated with the target base input, using the damper laws of the source record.
+The normalized error of a channel is $\mathrm{NRMSE}=\lVert\mathbf y-\hat{\mathbf y}\rVert_2/\lVert\mathbf y\rVert_2$, with $\hat{\mathbf y}$ the median prediction. In the blind cross-event predictions, 200 posterior samples of the source record are simulated with the target base input, using the damper laws of the source record.
 
-The 90% predictive interval adds to each sample a Gaussian error with standard deviation $\gamma\,\mathrm{NRMSE}_{\mathrm{src},j}\,\mathrm{RMS}(\hat{\mathbf y}_j)$. The coverage is the fraction of target samples inside the interval. The inflation factor $\gamma$ that gives 90% coverage, averaged over the channels, is found by bisection.
+In the conventional construction (M0), the 90% predictive interval adds to each sample a Gaussian error with standard deviation $\mathrm{NRMSE}_{\mathrm{src},j}\,\mathrm{RMS}(\hat{\mathbf y}_j)$, where $\mathrm{NRMSE}_{\mathrm{src},j}$ is the error of the source record's own fit. The coverage is the fraction of target samples inside the interval. The other constructions and the interval score are defined in Appendix I.
 
 In the leave-one-sensor-out test, the class C6 posterior is identified from two channels and the median prediction of the third channel is compared with its NRMSE when it is used in the identification.
+
+# Appendix I. Blind prediction with embedded stiffness variability
+
+The hierarchical model of Appendix F is extended by amplitude slopes that depend on the structural state,
+
+$$y_w=a+b_{\mathrm{pre}}\,x_w\,(1-p_e)+g\,p_e+b_{\mathrm{post}}\,x_w\,p_e+u_e+\varepsilon_w \qquad (I.1)$$
+
+with $x_w=\ln(A_w/A_{\mathrm{ref}})$, $p_e=1$ for the post-earthquake records and 0 otherwise, $u_e\sim N(0,\tau^2)$ and $\varepsilon_w\sim N(0,s_w^2+\sigma^2)$. Both slopes have Gaussian priors $N(0,0.05^2)$, so that a slope informed by a single record remains uncertain, and the model is sampled as in Appendix F.
+
+For a blind prediction of a target record $e^*$ from a source record $e$, Eq. (I.1) is refitted without the windows of $e^*$. Each of $B$ = 200 posterior samples of the best class of the source record is combined with a joint sample of the hierarchical parameters, and the stiffness factors of the lower and upper stories are made piecewise constant over segments of 10 s:
+
+$$\ln s_{L,U}(t)=\ln s_{L,U}^{(e)}+b_{p_e}\left[\bar x(t)-\bar x_e\right]+\left(u_{e^*}-u_e\right)+\varepsilon(t),\quad u_{e^*}\sim N(0,\tau^2),\ \varepsilon(t)\sim N(0,\sigma^2) \qquad (I.2)$$
+
+Here $\bar x(t)$ is the logarithm of the RMS eighth-floor acceleration in a 20-s window centred on the segment, taken from the predicted median response and updated once, and $\bar x_e$ is the energy-weighted mean window amplitude of the source record. Both are limited to the amplitude range of the windows used in the fit, so the log-linear law is not extrapolated. The slope $b_{p_e}$ belongs to the structural state of the source record, that is, to the hypothesis being tested. Within each segment the response is simulated exactly by zero-order hold, with state continuity across segments.
+
+The predictive distribution of channel $j$ adds a Gaussian error,
+
+$$\tilde y_j(t)=\hat y_j(t)+c_j\,r_j(t)\,\xi_j(t),\qquad \xi_j(t)\sim N(0,1) \qquad (I.3)$$
+
+where $r_j$ is the RMS of the predicted median (M1, M3) or its 2-s moving RMS (M2, M4), and $c_j$ is chosen so that the 90% interval of the source record's own prediction covers 90% of its samples. For this self-prediction the new-event term of Eq. (I.2) is omitted. M1 and M2 use constant stiffness factors, M3 and M4 use Eq. (I.2), and no target response is used in any construction. The interval score of a central $(1-\alpha)$ interval $[l,u]$ is
+
+$$S=(u-l)+\frac{2}{\alpha}(l-y)\,\mathbb{1}(y<l)+\frac{2}{\alpha}(y-u)\,\mathbb{1}(y>u) \qquad (I.4)$$
+
+averaged over time and normalized by the RMS of the measured response [@gneiting2007]. It rewards narrow intervals and penalizes observations that fall outside them.
 
 # CRediT authorship contribution statement
 

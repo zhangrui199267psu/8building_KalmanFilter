@@ -21,11 +21,11 @@ We submit the manuscript **"Bayesian Forensic Assessment of an Oil-Damped Steel 
 
 1. The forensic conclusions rest on several independent lines of evidence: sensor kinematics, device-level model selection, structure-level model-class selection, substructuring, a hierarchical model, Kalman tracking and the mainshock reconstruction. Removing any one of them would leave the alternative explanations open.
 2. MSSP requires clear verification and demonstration. The validation programme (Section 4.8) and the independent north–south analysis (Section 4.9) are essential to show that the conclusions do not depend on the error model, the priors or the direction analysed.
-3. For reproducibility, every method is formulated in Appendices A–H, and the code is released.
+3. For reproducibility, every method is formulated in Appendices A–I, and the code is released.
 
 Material that is not needed to follow the argument has been kept in the appendices. We are glad to move parts to Supplementary Material if the Editor prefers.
 
-**Relation to previous work.** The building was studied earlier by members of our group [7–13 in the manuscript]. The present manuscript is not under consideration elsewhere. It differs from those studies in [authors to confirm after checking the full texts of the 2023 papers]: probabilistic reconstruction of the mainshock conditioned on the observed damage, Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, within-record tracking, the validation programme and the north–south analysis. It also corrects inconsistencies of an earlier implementation (Section 3.8).
+**Relation to previous work.** The building was studied earlier by members of our group [7–13 in the manuscript]. The present manuscript is not under consideration elsewhere. It differs from those studies in [authors to confirm after checking the full texts of the 2023 papers]: probabilistic reconstruction of the mainshock conditioned on the observed damage, Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, within-record tracking, the validation programme with calibrated blind predictions that embed the identified stiffness variability, and the north–south analysis. It also corrects inconsistencies of an earlier implementation (Section 3.8).
 
 **Declarations.** All authors have approved the manuscript. The use of generative AI tools is declared in the manuscript. Data availability follows the journal's Option C [authors to complete].
 

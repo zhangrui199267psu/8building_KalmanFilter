@@ -57,5 +57,8 @@
 "r12": "Y. Tong, L. Xie, S. Xue, H. Tang, Identification of a monitoring nonlinear oil damper using particle filtering approach, Mech. Syst. Signal Process. 189 (2023) 110020.",
 "r13": "Y. Tong, S. Xue, L. Xie, H. Tang, Damping evaluation of an eight-story steel building with nonlinear oil damper under strong earthquakes, J. Build. Eng. 67 (2023) 106004.",
 "ljung": "L. Ljung, System Identification: Theory for the User, second ed., Prentice Hall, Upper Saddle River, NJ, 1999.",
-"r43": "R. Zhang, S. Xue, X. Ban, R. Zhang, L. Xie, System identification of a structure equipped with a cable-bracing inerter system using adaptive extended Kalman filter, Struct. Control Health Monit. 2024 (2024) 4930237."
+"r43": "R. Zhang, S. Xue, X. Ban, R. Zhang, L. Xie, System identification of a structure equipped with a cable-bracing inerter system using adaptive extended Kalman filter, Struct. Control Health Monit. 2024 (2024) 4930237.",
+"sedehi2019": "O. Sedehi, C. Papadimitriou, L.S. Katafygiotis, Probabilistic hierarchical Bayesian framework for time-domain model updating and robust predictions, Mech. Syst. Signal Process. 123 (2019) 648–673.",
+"sargsyan2015": "K. Sargsyan, H.N. Najm, R. Ghanem, On the statistical calibration of physical models, Int. J. Chem. Kinet. 47 (2015) 246–276.",
+"gneiting2007": "T. Gneiting, A.E. Raftery, Strictly proper scoring rules, prediction, and estimation, J. Am. Stat. Assoc. 102 (2007) 359–378."
 }
