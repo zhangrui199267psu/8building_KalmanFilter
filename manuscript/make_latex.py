@@ -9,7 +9,10 @@ import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 H = Path(__file__).parent
-OUT = H / "latex"; FIG = OUT / "figures"
+CAS = "--cas" in sys.argv                    # Elsevier CAS template (cas-sc.cls), from els-cas-templates.zip
+if CAS:
+    sys.argv.remove("--cas")
+OUT = H / ("latex_cas" if CAS else "latex"); FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- reference database (shared with build.py)
