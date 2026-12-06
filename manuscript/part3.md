@@ -59,7 +59,7 @@ The same model is run with the mainshock record scaled by 0.05–1.0 (200 sample
 
 # Appendix E. Upper-substructure model
 
-For stories 3–7 (DOFs 3–7) the measured absolute acceleration of the fourth floor (DOF 2), $\ddot x_4^{\mathrm{abs}}$, is the base input [`bldg/modelsel.py`, class `UpperProblem`]:
+For stories 3–7 (DOFs 3–7) the measured absolute acceleration of the fourth floor (DOF 2), $\ddot x_4^{\mathrm{abs}}$, is the base input:
 
 $$\mathbf M_U\ddot{\mathbf x}_U+\mathbf C_U\dot{\mathbf x}_U+\mathbf K_U\mathbf x_U=-\mathbf M_U\mathbf 1\,\ddot x_4^{\mathrm{abs}},\qquad \mathbf K_U=\mathrm{chain}\left(s_U k_{3..7}+n k_d\right) \qquad (E.1)$$
 
