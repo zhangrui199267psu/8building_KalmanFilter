@@ -12,7 +12,8 @@ from bldg.mainshock_bayes import build, ALLOW
 c = dict(np.load(f"{RM.CACHE}/base_cr_{RM.N}_2.npz"))
 rup = ~c["alive"].astype(bool); ok = np.nonzero(rup[:, 0] & ~rup[:, 1:].any(1))[0]
 # accepted sample whose 1F rupture time is closest to the median
-j = ok[np.argmin(np.abs(c["t_rup"][ok, 0] - np.median(c["t_rup"][ok, 0])))]
+tc = c["t_contact"][ok, 0]; typ = ok[np.abs(tc - np.nanmedian(tc)) < 1.0]      # first contact near its median
+j = typ[np.argmin(np.abs(c["t_rup"][typ, 0] - np.median(c["t_rup"][ok, 0])))]
 th, s1, sU, alpha, f_rup, kctf, xp0, lam = RM.draw("base", RM.N, 11)
 pick = lambda d: {k: np.atleast_1d(v)[[j]] if np.ndim(v) else v for k, v in d.items()}
 out, H = {"index": int(j), "kappa": float(kctf[j]), "Frup1_kN": float(f_rup[j, 0] / 1e3), "lam": float(lam[j])}, {}
@@ -40,12 +41,13 @@ a.plot(t, 1e3 * H["free8"]["d"], color="tab:blue", lw=0.5, label="no stroke limi
 a.plot(t, 1e3 * H["cr8"]["d"], color="tab:red", lw=0.5, label="contact and rupture")
 a.set_ylabel("1F drift (mm)"); a.set_xlim(0, 200); a.legend(fontsize=7, loc="upper right"); a.set_title("(a) first-story drift", fontsize=8)
 a = ax[1, 0]
-a.plot(t, 1e3 * H["cr8"]["xp"], color="tab:red", lw=0.6)
+mr = t < tr
+a.plot(t[mr], 1e3 * H["cr8"]["xp"][mr], color="tab:red", lw=0.6); a.axvline(tr, color="k", ls=":", lw=0.6)
 for s_ in (1, -1):
     a.axhline(s_ * 1e3 * ALLOW[0], color="k", ls="--", lw=0.6)
-a.set_ylabel("1F piston travel (mm)"); a.set_xlabel("time (s)"); a.set_xlim(0, 200); a.set_title("(c) piston travel with stroke limit (±24 mm)", fontsize=8)
+a.set_ylabel("1F piston travel (mm)"); a.set_xlabel("time (s)"); a.set_xlim(0, 200); a.set_title("(c) piston travel up to rupture (stroke limit ±24 mm)", fontsize=8)
 a = ax[0, 1]
-m_ = t <= tr + 0.5
+m_ = t < tr
 a.plot(1e3 * H["free8"]["d"], H["free8"]["F"] / 1e3, color="tab:blue", lw=0.3, alpha=0.6, label="no stroke limit")
 a.plot(1e3 * H["cr8"]["d"][m_], H["cr8"]["F"][m_] / 1e3, color="tab:red", lw=0.4, label="contact, up to rupture")
 a.axhline(out["Frup1_kN"], color="k", ls=":", lw=0.6); a.axhline(-out["Frup1_kN"], color="k", ls=":", lw=0.6)

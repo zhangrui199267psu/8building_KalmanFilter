@@ -291,3 +291,19 @@ if HS.exists():
 import re as _re
 T["TABLE_IDENT"] = "\n".join(_re.sub(r"\|\s*(?=\|)", "| – ", l) if not l.startswith("|---") else l for l in T["TABLE_IDENT"].split("\n"))
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+
+# ======================================================== review: mainshock sensitivity (Table 8)
+MSR = json.load(open(A / "review_mainshock.json"))
+lab = [("base", "Interpolated SLS (reference)"), ("law_0309", "SLS, 2011-03-09 parameters"), ("law_2010", "SLS, 2010 parameters"),
+       ("law_MP", "Nonlinear Maxwell (MP)"), ("law_relief", "Square-root dashpot"), ("law_orifice", "Quadratic (orifice) dashpot"),
+       ("frame_tau", "Frame spread, τ = 0.032"), ("frame_tau_hi", "Frame spread, τ = 0.11"),
+       ("soft_before", "20% softening from the start"), ("soft_during", "20% softening between 40 and 90 s"),
+       ("prior_wide", "Capacities U(50, 1000) kN, shared upper"), ("prior_story", "Capacities U(50, 1000) kN, per story")]
+rows = ["| Variant | 1F travel (mm) | 1F Maxwell force (kN) | First contact (s) | Accepted | Rupture time (s) |", "|---|---|---|---|---|---|"]
+f3 = lambda v, d=0: "–" if v is None else f"{v[1]:.{d}f} ({v[0]:.{d}f}–{v[2]:.{d}f})"
+for k, l in lab:
+    v = MSR[k]
+    rows.append(f"| {l} | {f3(v.get('xp1_mm'))} | {f3(v.get('F1_kN'))} | {('–' if v.get('t_contact1_s') is None else f'{v['t_contact1_s'][1]:.0f}')} | "
+                f"{100 * v['P_consistent']:.1f}% | {v['t_rup1_s'][1]:.1f} |")
+T["TABLE_MS_SENS"] = "\n".join(rows)
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

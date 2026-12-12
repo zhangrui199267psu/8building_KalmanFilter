@@ -117,12 +117,14 @@ def summarize(free, cr):
                     "P_rup1": float(rup[:, 0].mean()), "P_rup_any_upper": float(rup[:, 1:].any(1).mean()),
                     "P_rup_story": rup.mean(0).tolist()})
         if ok.sum() >= 5:
-            q = lambda x: [float(np.percentile(x, p)) for p in (5, 50, 95)]
+            q = lambda x: [float(np.percentile(x, p)) for p in (5, 50, 95)] if len(x) else None
             out["t_rup1_s"] = q(cr["t_rup"][ok, 0])
             out["t_contact1_s"] = q(cr["t_contact"][ok, 0][~np.isnan(cr["t_contact"][ok, 0])])
             out["Frup1_kN"] = q(cr["f_rup"][ok, 0] / 1e3)
             out["FrupU_min_kN"] = q(cr["f_rup"][ok, 1:].min(1) / 1e3)
             out["kappa"] = q(cr["kctf"][ok]); out["kappa_prior"] = q(cr["kctf"])
+            out["FrupU_prior_kN"] = q(cr["f_rup"][:, 1:].min(1) / 1e3)
+            out["P_contact1"] = float((~np.isnan(cr["t_contact"][:, 0])).mean())
             out["Frup1_prior_kN"] = q(cr["f_rup"][:, 0] / 1e3)
     return out
 

@@ -110,5 +110,6 @@
 "HSTAT_EW_BPRE": "−0.042 (95% interval −0.059 to −0.024)",
 "HSTAT_EW_BPOST": "−0.004 (95% interval −0.026 to 0.022)",
 "HSTAT_NS_BPRE": "−0.048 (95% interval −0.063 to −0.031)",
-"HSTAT_NS_BPOST": "−0.018 (95% interval −0.039 to −0.001)"
+"HSTAT_NS_BPOST": "−0.018 (95% interval −0.039 to −0.001)",
+"TABLE_MS_SENS": "| Variant | 1F travel (mm) | 1F Maxwell force (kN) | First contact (s) | Accepted | Rupture time (s) |\n|---|---|---|---|---|---|\n| Interpolated SLS (reference) | 55 (36–67) | 160 (81–258) | 42 | 8.1% | 86.9 |\n| SLS, 2011-03-09 parameters | 34 (34–35) | 270 (262–278) | 86 | 14.4% | 87.3 |\n| SLS, 2010 parameters | 66 (64–68) | 73 (71–75) | 42 | 3.0% | 86.9 |\n| Nonlinear Maxwell (MP) | 40 (39–41) | 257 (250–265) | 86 | 20.0% | 86.9 |\n| Square-root dashpot | 54 (53–56) | 170 (168–173) | 52 | 10.6% | 86.8 |\n| Quadratic (orifice) dashpot | 24 (24–24) | 323 (313–334) | – | 25.7% | 86.8 |\n| Frame spread, τ = 0.032 | 55 (37–66) | 160 (80–260) | 51 | 9.1% | 86.9 |\n| Frame spread, τ = 0.11 | 54 (37–73) | 162 (78–293) | 49 | 8.3% | 86.9 |\n| 20% softening from the start | 44 (33–51) | 117 (60–206) | 42 | 2.5% | 86.4 |\n| 20% softening between 40 and 90 s | 45 (33–53) | 126 (60–215) | 42 | 5.5% | 87.0 |\n| Capacities U(50, 1000) kN, shared upper | – | – | 42 | 28.8% | 86.3 |\n| Capacities U(50, 1000) kN, per story | – | – | 42 | 20.3% | 86.4 |"
 }

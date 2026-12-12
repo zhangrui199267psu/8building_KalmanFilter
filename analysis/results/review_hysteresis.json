@@ -1,0 +1,48 @@
+{
+ "index": 395,
+ "kappa": 2.9759620161825455,
+ "Frup1_kN": 391.7088147666269,
+ "lam": 0.6045155352799262,
+ "free_sub2": {
+  "t_rup1": NaN,
+  "t_contact1": NaN,
+  "peak_drift1_mm": 66.96553577462757,
+  "E_end_kJ": 333.85719067646147,
+  "n_contact_episodes": 29
+ },
+ "cr_sub2": {
+  "t_rup1": 86.86,
+  "t_contact1": 42.160000000000004,
+  "peak_drift1_mm": 78.58364270462688,
+  "E_end_kJ": 96.60036114176876,
+  "n_contact_episodes": 9
+ },
+ "free_sub4": {
+  "t_rup1": NaN,
+  "t_contact1": NaN,
+  "peak_drift1_mm": 66.96552373759359,
+  "E_end_kJ": 333.85719678992035,
+  "n_contact_episodes": 29
+ },
+ "cr_sub4": {
+  "t_rup1": 86.8575,
+  "t_contact1": 42.160000000000004,
+  "peak_drift1_mm": 78.86737251588022,
+  "E_end_kJ": 96.52782471876614,
+  "n_contact_episodes": 9
+ },
+ "free_sub8": {
+  "t_rup1": NaN,
+  "t_contact1": NaN,
+  "peak_drift1_mm": 66.96552302638602,
+  "E_end_kJ": 333.857196802649,
+  "n_contact_episodes": 29
+ },
+ "cr_sub8": {
+  "t_rup1": 86.85875,
+  "t_contact1": 42.160000000000004,
+  "peak_drift1_mm": 78.90671341224575,
+  "E_end_kJ": 96.48856632861292,
+  "n_contact_episodes": 9
+ }
+}
