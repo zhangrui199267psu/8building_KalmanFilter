@@ -18,7 +18,7 @@ We submit the manuscript **"Bayesian Forensic Assessment of an Oil-Damped Steel 
 
 **Relation to previous work.** The building was studied earlier by members of our group (Refs. [1] and [8–15] of the manuscript). The present manuscript goes beyond those studies through the probabilistic reconstruction of the mainshock conditioned on the observed damage, the Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, within-record tracking, a validation programme with calibrated blind predictions, and the analysis of the north–south direction.
 
-**Declarations.** The manuscript has not been published previously and is not under consideration for publication elsewhere. All authors have approved the manuscript and agree with its submission to *Engineering Structures*. The authors declare no competing interests. Data will be made available on request.
+**Declarations.** The manuscript has not been published previously and is not under consideration for publication elsewhere. All authors have approved the manuscript and agree with its submission to *Engineering Structures*. The authors declare no competing interests. Data and code will be made available on request.
 
 Yours sincerely,
 
