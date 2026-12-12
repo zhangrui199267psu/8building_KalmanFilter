@@ -7,3 +7,4 @@ analysis/results/item12_log_*.txt
 analysis/results/item12_cache_*.jsonl
 manuscript/final_package/
 manuscript/Submission_package_v6.zip
+analysis/results/review_upper_dampers.log
