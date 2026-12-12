@@ -139,13 +139,9 @@ The authors declare that they have no known competing financial interests or per
 
 Data will be made available on request.
 
-# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
-
-During the preparation of this work the authors used Claude (Anthropic) to assist in re-implementing and verifying the analysis code, producing data visualizations directly from that code, and drafting and editing the manuscript text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
-
 # Funding
 
-This work was supported by the Shandong Provincial Natural Science Foundation [grant number ZR2025QC505] and the National Natural Science Foundation of China [grant number 52608507], both awarded to Kangqian Xu.
+This work was supported by the Shandong Provincial Natural Science Foundation [grant number ZR2025QC505] and the National Natural Science Foundation of China [grant number 52608507].
 
 # Acknowledgements
 

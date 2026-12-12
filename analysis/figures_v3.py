@@ -52,7 +52,7 @@ for j, e in enumerate(EV):
     d = np.clip(lz - lz.max(), -60, 0)
     ax[0].bar(np.arange(len(classes)) + (j - 1.5) * w, d, w, color=COL[e], label=e)
 ax[0].set_xticks(range(len(classes))); ax[0].set_xticklabels([c.split(" ", 1)[0] for c in classes])
-ax[0].set_ylabel("log evidence − best (clipped at −60)"); ax[0].legend(fontsize=6, loc="lower left")
+ax[0].set_ylabel("log evidence − best (clipped at −60)"); ax[0].legend(fontsize=6, loc="lower right")
 ax[0].set_title("(a) model classes", fontsize=8)
 for j, e in enumerate(EV):
     p = M[e]["classes"]["C4 eta, sk"]["post"]["eta"]
