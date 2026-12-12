@@ -1,6 +1,6 @@
 {
 "r1": "O. El-Khoury, H. Adeli, Recent advances on vibration control of structures under dynamic loading, Arch. Comput. Methods Eng. 20 (2013) 353–360.",
-"r2": "Z.R. Wani, M. Tantray, E.N. Farsangi, N. Nikitas, M. Noori, B. Samali, T.Y. Yang, A critical review on control strategies for structural vibration control, Annu. Rev. Control (2022). [volume and pages to be completed]",
+"r2": "Z.R. Wani, M. Tantray, E. Noroozinejad Farsangi, N. Nikitas, M. Noori, B. Samali, T.Y. Yang, A critical review on control strategies for structural vibration control, Annu. Rev. Control 54 (2022) 103–124.",
 "r3": "Q. Wu, H. Yan, H. Zhu, X. Bai, Shaking table test study on the seismic isolation effect of a hybrid passive control system, Measurement 164 (2020) 108125.",
 "r4": "M. Basili, M. De Angelis, G. Fraraccio, Shaking table experimentation on adjacent structures controlled by passive and semi-active MR dampers, J. Sound Vib. 332 (2013) 3113–3133.",
 "r5": "N. Caterino, M. Spizzuoco, A. Occhiuzzi, Shaking table testing of a steel frame structure equipped with semi-active MR dampers: comparison of control algorithms, Smart Struct. Syst. 15 (2015) 963–995.",
@@ -27,7 +27,7 @@
 "r39": "H. Zhou, P.M. Frank, Strong tracking Kalman filtering of nonlinear time-varying stochastic systems with coloured noise: application to parameter estimation and empirical robustness analysis, Int. J. Control 65 (1996) 295–307.",
 "r40": "H. Zhang, J. Xie, J. Ge, W. Lu, B. Zong, Adaptive strong tracking square-root cubature Kalman filter for maneuvering aircraft tracking, IEEE Access 6 (2018) 10052–10061.",
 "r41": "D.J. Jwo, S.H. Wang, Adaptive fuzzy strong tracking extended Kalman filtering for GPS navigation, IEEE Sens. J. 7 (2007) 778–789.",
-"r42": "Y. Du, H. Zhang, L. Zhao, W. Li, Time-varying parametric identification of nonlinear structural systems based on STUKF, 2017. [source details to be completed]",
+"r42": "Y. Du, H. Zhang, L. Zhao, W. Li, Time-varying parametric identification of nonlinear structural systems based on STUKF, J. Vib. Shock 36 (2017) 171–176 (in Chinese).",
 "r19": "C.K. Ma, J.M. Chang, D.C. Lin, Input forces estimation of beam structures by an inverse method, J. Sound Vib. 259 (2003) 387–407.",
 "r20": "E. Lourens, E. Reynders, G. De Roeck, G. Lombaert, An augmented Kalman filter for force identification in structural dynamics, Mech. Syst. Signal Process. 27 (2012) 446–460.",
 "r21": "F. Naets, J. Cuadrado, W. Desmet, Stable force identification in structural dynamics using Kalman filtering and dummy-measurements, Mech. Syst. Signal Process. 50–51 (2015) 235–248.",

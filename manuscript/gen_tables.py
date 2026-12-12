@@ -116,7 +116,7 @@ if (A / "item4_mainshock.json").exists():
     T["I4_PRUP1"] = pct(O["P_rupture_prior_predictive"][0]); T["I4_PRUPU"] = pct(1 - np.prod([1 - p for p in O["P_rupture_prior_predictive"][1:]])) if False else pct(max(O["P_rupture_prior_predictive"][1:]))
     T["I4_PCONS"] = pct(O["P_consistent"]).capitalize(); T["I4_PCONS_LOWER"] = pct(O["P_consistent"]); T["I4_NCONS"] = str(O["conditional"]["n"])
     C = O["conditional"]
-    T["I4_TR_MED"] = f"{C['t_rup_1F']['median']:.0f}"; T["I4_TR_Q05"] = f"{C['t_rup_1F']['p05']:.0f}"; T["I4_TR_Q95"] = f"{C['t_rup_1F']['p95']:.0f}"
+    T["I4_TR_MED"] = f"{C['t_rup_1F']['median']:.1f}"; T["I4_TR_Q05"] = f"{C['t_rup_1F']['p05']:.1f}"; T["I4_TR_Q95"] = f"{C['t_rup_1F']['p95']:.1f}"
     T["I4_FR1_POST"] = f"{C['F_rup_1F_kN']['post_mean']:.0f}"; T["I4_FR1_Q05"] = f"{C['F_rup_1F_kN']['post_q05']:.0f}"; T["I4_FR1_Q95"] = f"{C['F_rup_1F_kN']['post_q95']:.0f}"
     T["I4_FRU_POST"] = f"{C['F_rup_up_kN']['post_mean']:.0f}"; T["I4_FRU_Q05"] = f"{C['F_rup_up_kN']['post_q05']:.0f}"; T["I4_FRU_Q95"] = f"{C['F_rup_up_kN']['post_q95']:.0f}"
     T["I4_DRIFT1_POST"] = f"{1e3 * C['drift_p50'][0]:.0f}"
@@ -137,7 +137,7 @@ if (A / "item4_mainshock.json").exists():
     rows = ["| Story | Allowable travel (mm) | Kelvin deformation (mm) | Maxwell piston travel (mm) | P(stroke end) | Maxwell force / rated (kN) |",
             "|---|---|---|---|---|---|"]
     for s_ in range(7):
-        rows.append(f"| {story[s_]} | {cap_u[s_]} | {1e3*ms['nominal']['drift'][s_]:.0f} ({1e3*ms['mc_p05']['drift'][s_]:.0f}–{1e3*ms['mc_p95']['drift'][s_]:.0f}) | "
+        rows.append(f"| {story[s_]} | {cap_u[s_]} | {1e3*ms['mc_p50']['drift'][s_]:.0f} ({1e3*ms['mc_p05']['drift'][s_]:.0f}–{1e3*ms['mc_p95']['drift'][s_]:.0f}) | "
                     f"{1e3*fr_['xp']['p50'][s_]:.0f} ({1e3*fr_['xp']['p05'][s_]:.0f}–{1e3*fr_['xp']['p95'][s_]:.0f}) | {O['P_exceed_stroke_free'][s_]:.2f} | "
                     f"{fr_['F']['p50'][s_]/1e3:.0f} / {cap_f[s_]} |")
     T["TABLE_MAIN"] = "\n".join(rows)

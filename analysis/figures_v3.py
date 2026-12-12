@@ -64,9 +64,9 @@ for j, e in enumerate(EV):
     c5 = M[e]["classes"]["C5 eta, sL, sU"]["post"]
     up = M[e]["upper"]
     ax[2].errorbar(j - 0.15, c5["sL"]["mean"], yerr=[[c5["sL"]["mean"] - c5["sL"]["q05"]], [c5["sL"]["q95"] - c5["sL"]["mean"]]],
-                   fmt="s", color="tab:blue", ms=4, label="stories 1-2 ($s_L$, full model)" if j == 0 else None)
+                   fmt="s", color="tab:blue", ms=4, label="stories 1–2 ($s_L$, full model)" if j == 0 else None)
     ax[2].errorbar(j + 0.15, up["sU_mean"], yerr=[[up["sU_mean"] - up["sU_q05"]], [up["sU_q95"] - up["sU_mean"]]],
-                   fmt="o", color="tab:green", ms=4, label="stories 3-8 ($s_U$, substructure)" if j == 0 else None)
+                   fmt="o", color="tab:green", ms=4, label="stories 3–7 ($s_U$, substructure)" if j == 0 else None)
 ax[2].axhline(1, color="k", lw=0.6, ls="--")
 ax[2].set_xticks(range(4)); ax[2].set_xticklabels([e[2:] for e in EV], rotation=40, fontsize=7)
 ax[2].set_ylabel("stiffness factor"); ax[2].set_ylim(0.7, 1.17); ax[2].legend(fontsize=5.5, loc="upper right"); ax[2].set_title("(c) localisation", fontsize=8)
@@ -268,7 +268,7 @@ if (RES / "item15_modelsel_NS.json").exists():
             ax[1].errorbar(j + (0.12 if d == "NS" else -0.12), u["sU_mean"], yerr=[[u["sU_mean"] - u["sU_q05"]], [u["sU_q95"] - u["sU_mean"]]],
                            fmt=mk, color=c, ms=4, label=d if j == 0 else None)
     ax[1].axhline(1, color="k", lw=0.5, ls="--"); ax[1].set_xticks(range(4)); ax[1].set_xticklabels([e[2:] for e in EV], rotation=40, fontsize=7)
-    ax[1].set_ylabel("upper-substructure $s_U$"); ax[1].legend(fontsize=6); ax[1].set_title("(b) stories 3–8, independent of 1F", fontsize=8)
+    ax[1].set_ylabel("upper-substructure $s_U$"); ax[1].legend(fontsize=6); ax[1].set_title("(b) stories 3–7, independent of 1F", fontsize=8)
     SE = np.load(RES / "item2_hier_samples.npy")
     ax[2].hist(np.exp(SE[:, 2]), bins=50, density=True, alpha=0.6, color="k", label="EW")
     ax[2].hist(np.exp(SN[:, 2]), bins=50, density=True, alpha=0.6, color="tab:purple", label="NS")
@@ -322,8 +322,8 @@ ax[0].text(xc + 1.6, 6 * 1.18 + 0.35, "8F damper\nforce & def.", fontsize=6, col
 ycut = 2 * 1.18 + 0.05
 ax[0].plot([-1.7, 3.3], [ycut, ycut], "--", color="tab:green", lw=1.0)
 ax[0].text(-1.7, ycut + 0.1, "interface: 4F (instrumented)", fontsize=6.5, color="tab:green")
-ax[0].text(-1.7, 0.9, "lower part: stories 1-2\n(base to 4F, $s_L$)", fontsize=6.5, color="tab:green")
-ax[0].text(-1.7, 5.0, "upper part: stories 3-7\n(4F to roof, $s_U$)", fontsize=6.5, color="tab:green")
+ax[0].text(-1.7, 0.9, "lower part: stories 1–2\n(base to 4F, $s_L$)", fontsize=6.5, color="tab:green")
+ax[0].text(-1.7, 5.0, "upper part: stories 3–7\n(4F to roof, $s_U$)", fontsize=6.5, color="tab:green")
 ax[0].set_title("(a) seven-DOF model with explicit dampers", fontsize=8)
 # (b) upper substructure
 ground(ax[1], xc, 2 * 1.18 + 0.28)
