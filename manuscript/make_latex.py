@@ -47,6 +47,13 @@ def cite(m):
             order.append(k)
     return "\\cite{" + ",".join(keys) + "}"
 CITE = re.compile(r"\[(@[^\]]+)\]")
+# Fix the numbering from the full text in reading order first, exactly as build.py does, so that
+# captions and tables converted out of order (e.g. Table 1 citing the design report) cannot jump ahead.
+for _m in CITE.finditer(tokens(p1 + "\n" + p2 + "\n" + p3)):
+    for _k in _m.group(1).split(";"):
+        _k = _k.strip().lstrip("@")
+        if _k in DB and _k not in order:
+            order.append(_k)
 
 # ---------------------------------------------------------------- inline escaping for hand-built LaTeX (tables, captions)
 def esc(s):
