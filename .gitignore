@@ -8,3 +8,7 @@ analysis/results/item12_cache_*.jsonl
 manuscript/final_package/
 manuscript/Submission_package_v6.zip
 analysis/results/review_upper_dampers.log
+analysis/results/review_mainshock_cache/
+analysis/results/review_mainshock.log
+analysis/results/review_queue.log
+analysis/results/review_calibration.log

@@ -89,8 +89,10 @@ class NonlinearModel:
         self.xp0 = np.zeros_like(k) if xp0 is None else xp0
         self.kct = kb if kct is None else kct   # stiffness while the piston bears on the abutment
 
-    def run(self, ag, dt, sub=1, record_every=1):
-        """RK4 with `sub` substeps per input sample. Returns dict of histories (subsampled)."""
+    def run(self, ag, dt, sub=1, record_every=1, k_t=None):
+        """RK4 with `sub` substeps per input sample. Returns dict of histories (subsampled).
+        k_t: optional frame-stiffness factor per input sample, shape (N,) or (N, B); default constant."""
+        k0 = self.k
         B, n = self.k.shape
         x = np.zeros((B, n)); v = np.zeros((B, n)); F = np.zeros((B, n)); xp = self.xp0.copy()
         ub = np.zeros((B, n))     # backlash output (connected deformation)
@@ -122,6 +124,9 @@ class NonlinearModel:
             return v, acc, dF, vp, fs, acc + a_g
 
         for i in range(N - 1):
+            if k_t is not None:
+                kf = k_t[i]
+                self.k = k0 * (kf[:, None] if np.ndim(kf) else kf)
             a0, a1 = ag[i], ag[i + 1]
             for s in range(sub):
                 f0 = a0 + (a1 - a0) * s / sub
@@ -154,4 +159,5 @@ class NonlinearModel:
                 j = (i + 1) // record_every
                 if j < nrec:
                     rec["drift"][j], rec["F"][j], rec["xp"][j], rec["acc"][j] = d, F, xp, a_abs
+        self.k = k0
         return {"rec": rec, "peak": peak, "t_rup": t_rup, "t_contact": t_contact, "alive": alive, "dt_rec": dt * record_every}

@@ -73,6 +73,21 @@ for loc in ["1F", "8F"]:
         lab = {"shared": "shared", "separate": "separate", "prepost": "pre/post groups"}[v]
         rows.append(f"| {loc} | {lab} | " + " | ".join(f"{x - best:.0f}" for x in xs) + " |")
 T["TABLE_LAWS"] = "\n".join(rows)
+# --- Table 4: Kelvin columns from the force-deformation fit, SLS columns from the law comparison (record-specific)
+EVD = {"2010-06-13": 0, "2011-03-09": 1, "2011-03-24": 2, "2011-04-07": 3}
+rows = ["| Event | Location | $c_d$ (kN·s/m) | $k_d$ (kN/m) | $R^2$ Kelvin | $c$ SLS (kN·s/m) | $k_b$ (kN/m) | $k_e$ (kN/m) | $R^2$ SLS |",
+        "|---|---|---|---|---|---|---|---|---|"]
+for n, dd in R["dampers"].items():
+    for l, d in dd.items():
+        if d["r2"] < 0.2:
+            rows.append(f"| {n} | {l} | – | – | {d['r2']:.2f} | – | – | – | – |"); continue
+        r = EVD[n]
+        s = D3[f"{l}_SLS"]["separate"]["params"][r]; nr = D3[f"{l}_SLS"]["separate"]["nrmse"][r]
+        rows.append(f"| {n} | {l} | {d['cd']/1e3:.0f} | {d['kd']/1e3:.0f} | {d['r2']:.2f} | {s['c']/1e3:.0f} | {s['kb']/1e3:.0f} | {s['ke']/1e3:.0f} | {1-nr**2:.2f} |")
+for g in ("pre", "post"):
+    s = D3["8F_SLS"]["prepost"][g]
+    rows.append(f"| {'2010, 2011-03-09' if g=='pre' else '2011-03-24, 04-07'} (grouped) | 8F | – | – | – | {s['c']/1e3:.0f} | {s['kb']/1e3:.0f} | {s['ke']/1e3:.0f} | – |")
+T["TABLE_DAMPERS"] = "\n".join(rows)
 # --- items 1, 5
 M = json.load(open(A / "item15_modelsel.json"))
 EV = ["2010-06-13", "2011-03-09", "2011-03-24", "2011-04-07"]
@@ -88,11 +103,12 @@ for c in cls:
     rows.append(f"| {c.split(' ')[0]} | {desc[c]} | " + " | ".join(cells) + " |")
 def pm(e, c, p):
     x = M[e]["classes"][c]["post"][p]; return f"{x['mean']:.2f} [{x['q05']:.2f}, {x['q95']:.2f}]"
-rows.append("| η (C4) | posterior mean [90%] | " + " | ".join(pm(e, "C4 eta, sk", "eta") for e in EV) + " |")
-rows.append("| $s_k$ (C4) | | " + " | ".join(pm(e, "C4 eta, sk", "sk") for e in EV) + " |")
-rows.append("| $s_L$ (C5) | | " + " | ".join(pm(e, "C5 eta, sL, sU", "sL") for e in EV) + " |")
-rows.append("| $s_U$ (substructure) | | " + " | ".join(f"{M[e]['upper']['sU_mean']:.2f} [{M[e]['upper']['sU_q05']:.2f}, {M[e]['upper']['sU_q95']:.2f}]" for e in EV) + " |")
-rows.append("| $N_{\\mathrm{eff}}$ / $N$ | (a4, a8, u7) | " + " | ".join("/".join(f"{1/t:.2f}" for t in M[e]["tau"]) for e in EV) + " |")
+rows.append("| *Posterior mean [90% interval]* | | | | | |")
+rows.append("| η | class C4 | " + " | ".join(pm(e, "C4 eta, sk", "eta") for e in EV) + " |")
+rows.append("| $s_k$ | class C4 | " + " | ".join(pm(e, "C4 eta, sk", "sk") for e in EV) + " |")
+rows.append("| $s_L$ | class C5 | " + " | ".join(pm(e, "C5 eta, sL, sU", "sL") for e in EV) + " |")
+rows.append("| $s_U$ | upper substructure | " + " | ".join(f"{M[e]['upper']['sU_mean']:.2f} [{M[e]['upper']['sU_q05']:.2f}, {M[e]['upper']['sU_q95']:.2f}]" for e in EV) + " |")
+rows.append("| $N_{\\mathrm{eff}}/N$ | 4F acc. / 8F acc. / 7F def. | " + " | ".join("/".join(f"{1/t:.2f}" for t in M[e]["tau"]) for e in EV) + " |")
 T["TABLE_CLASSES"] = "\n".join(rows)
 # --- item 2
 H = json.load(open(A / "item2_hier.json"))["posterior"]
@@ -272,4 +288,6 @@ if HS.exists():
     fmt = lambda d, n: f"{H[d][n]['mean']:.3f} (95% interval {H[d][n]['q025']:.3f} to {H[d][n]['q975']:.3f})".replace("-", "−")
     T["HSTAT_EW_BPRE"] = fmt("EW", "b_pre"); T["HSTAT_EW_BPOST"] = fmt("EW", "b_post")
     T["HSTAT_NS_BPRE"] = fmt("NS", "b_pre"); T["HSTAT_NS_BPOST"] = fmt("NS", "b_post")
+import re as _re
+T["TABLE_IDENT"] = "\n".join(_re.sub(r"\|\s*(?=\|)", "| – ", l) if not l.startswith("|---") else l for l in T["TABLE_IDENT"].split("\n"))
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

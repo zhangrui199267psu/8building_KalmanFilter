@@ -49,10 +49,13 @@ fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1
 w = 0.2
 for j, e in enumerate(EV):
     lz = np.array([M[e]["classes"][c]["logZ"] for c in classes])
-    d = np.clip(lz - lz.max(), -60, 0)
+    d = lz - lz.max()
     ax[0].bar(np.arange(len(classes)) + (j - 1.5) * w, d, w, color=COL[e], label=e)
 ax[0].set_xticks(range(len(classes))); ax[0].set_xticklabels([c.split(" ", 1)[0] for c in classes])
-ax[0].set_ylabel("log evidence − best (clipped at −60)"); ax[0].legend(fontsize=6, loc="lower right")
+ax[0].set_yscale("symlog", linthresh=10); ax[0].set_ylim(-2000, 0)
+ax[0].set_yticks([0, -5, -10, -100, -1000]); ax[0].set_yticklabels(["0", "−5", "−10", "−100", "−1000"])
+ax[0].axhline(-5, color="k", lw=0.5, ls=":")
+ax[0].set_ylabel("log evidence − best"); ax[0].legend(fontsize=6, loc="lower left", ncol=2)
 ax[0].set_title("(a) model classes", fontsize=8)
 for j, e in enumerate(EV):
     p = M[e]["classes"]["C4 eta, sk"]["post"]["eta"]
@@ -130,7 +133,7 @@ if (RES / "item4_mainshock.json").exists():
         ax[1, 1].set_xlabel("base PGA of scaled mainshock (cm/s²)"); ax[1, 1].set_ylabel("probability")
         ax[1, 1].legend(fontsize=6); ax[1, 1].set_title("(d) fragility (mainshock waveform scaled)", fontsize=8)
     fig.tight_layout(); fig.savefig(FIG / "fig_v3_mainshock.png"); plt.close(fig)
-    if (RES / "item4_history.npz").exists():
+    if (RES / "item4_history.npz").exists() and not (RES / "review_hysteresis.npz").exists():   # else drawn by review_hysteresis.py
         Hh = dict(np.load(RES / "item4_history.npz"))
         for key in ("drift_free", "drift_cr", "F_free", "F_cr"):
             if Hh[key].ndim == 2:
@@ -243,12 +246,12 @@ if (RES / "item8_sensitivity.json").exists():
         for v_i, v in enumerate(var):
             p = Sx[e][v]["C5 eta, sL, sU"]["post"]
             ax[1].errorbar(v_i + (k - 0.5) * 0.3, p["eta"]["mean"], yerr=[[p["eta"]["mean"] - p["eta"]["q05"]], [p["eta"]["q95"] - p["eta"]["mean"]]],
-                           fmt="o", color=COL[e], ms=3, label=e if v_i == 0 else None)
+                           fmt="o", color=COL[e], ms=3, label=f"η, {e}" if v_i == 0 else None)
             ax[1].plot(v_i + (k - 0.5) * 0.3, p["sU"]["mean"], "s", color=COL[e], mfc="none", ms=4, label=f"$s_U$ {e[5:]}" if v_i == 0 else None)
     ax[0].set_yscale("log"); ax[0].set_xticks(range(len(var))); ax[0].set_xticklabels(vl, fontsize=6, rotation=30)
-    ax[0].set_ylabel("log Bayes factor vs best class"); ax[0].legend(fontsize=5); ax[0].set_title("(a) rejection of single-cause classes", fontsize=8)
+    ax[0].set_ylabel("log Bayes factor vs best class"); ax[0].set_ylim(50, 3e4); ax[0].legend(fontsize=6, ncol=2, loc="upper left"); ax[0].set_title("(a) rejection of single-cause classes", fontsize=8)
     ax[1].set_xticks(range(len(var))); ax[1].set_xticklabels(vl, fontsize=6, rotation=30); ax[1].axhline(1, color="k", lw=0.5, ls="--")
-    ax[1].set_ylabel("η (C5, 90% CI) and $s_U$"); ax[1].legend(fontsize=5, loc="center right"); ax[1].set_title("(b) parameters across error models", fontsize=8)
+    ax[1].set_ylabel("η (90% interval) and $s_U$, class C5"); ax[1].set_ylim(-0.05, 1.25); ax[1].legend(fontsize=6, loc="upper center", ncol=4, columnspacing=0.8, handletextpad=0.3); ax[1].set_title("(b) parameters across error models", fontsize=8)
     fig.tight_layout(); fig.savefig(FIG / "fig_v4_sensitivity.png"); plt.close(fig)
 
 # ------------------------------------------------ item 9: NS vs EW
@@ -322,8 +325,8 @@ ax[0].text(xc + 1.6, 6 * 1.18 + 0.35, "8F damper\nforce & def.", fontsize=6, col
 ycut = 2 * 1.18 + 0.05
 ax[0].plot([-1.7, 3.3], [ycut, ycut], "--", color="tab:green", lw=1.0)
 ax[0].text(-1.7, ycut + 0.1, "interface: 4F (instrumented)", fontsize=6.5, color="tab:green")
-ax[0].text(-1.7, 0.9, "lower part: stories 1–2\n(base to 4F, $s_L$)", fontsize=6.5, color="tab:green")
-ax[0].text(-1.7, 5.0, "upper part: stories 3–7\n(4F to roof, $s_U$)", fontsize=6.5, color="tab:green")
+ax[0].text(xc + 1.6, 1.0, "lower part: stories 1–2\n(base to 4F, $s_L$)", fontsize=6.5, color="tab:green")
+ax[0].text(xc + 1.6, 4.3, "upper part: stories 3–7\n(4F to roof, $s_U$)", fontsize=6.5, color="tab:green")
 ax[0].set_title("(a) seven-DOF model with explicit dampers", fontsize=8)
 # (b) upper substructure
 ground(ax[1], xc, 2 * 1.18 + 0.28)
