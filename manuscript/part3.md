@@ -21,7 +21,7 @@ TMCMC [@ching2007] samples a sequence of tempered densities $p_m(\boldsymbol\the
 
 $$p(\mathbf D\mid\mathcal M)\approx\prod_{m=0}^{M-1}\frac{1}{N_s}\sum_{i=1}^{N_s}w_i^{(m)} \qquad (B.1)$$
 
-The implementation evaluates the likelihood for all samples of a stage at once (vectorized exact simulation of the linear model, or fourth-order Runge–Kutta integration of the nonlinear model). It uses $N_s$ = 500 samples per stage and three Metropolis–Hastings steps per sample and stage, and required 8–12 stages. The log-evidence is decomposed into the posterior mean log-likelihood (data fit) and the expected information gain from prior to posterior (complexity penalty) [@muto2008].
+The likelihood is evaluated by exact simulation of the linear model or by fourth-order Runge–Kutta integration of the nonlinear model. The sampler uses $N_s$ = 500 samples per stage and three Metropolis–Hastings steps per sample and stage, and required 8–12 stages. The log-evidence is decomposed into the posterior mean log-likelihood (data fit) and the expected information gain from prior to posterior (complexity penalty) [@muto2008].
 
 # Appendix C. Adaptive extended Kalman filter (baseline cross-check)
 
@@ -129,7 +129,7 @@ averaged over time and normalized by the RMS of the measured response [@gneiting
 
 # CRediT authorship contribution statement
 
-**Rui Zhang:** Writing – original draft, Visualization, Validation, Software, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. **Songtao Xue:** Writing – review & editing, Supervision, Resources, Project administration, Data curation, Conceptualization. **Kangqian Xu:** Writing – review & editing, Project administration, Methodology, Funding acquisition. **Zhuoran Yi:** Writing – review & editing, Validation, Investigation. **Liyu Xie:** Writing – review & editing, Validation, Supervision, Resources, Data curation.
+**Rui Zhang:** Writing – original draft, Visualization, Validation, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. **Songtao Xue:** Writing – review & editing, Supervision, Resources, Project administration, Data curation, Conceptualization. **Kangqian Xu:** Writing – review & editing, Project administration, Methodology, Funding acquisition. **Zhuoran Yi:** Writing – review & editing, Validation, Investigation. **Liyu Xie:** Writing – review & editing, Validation, Supervision, Resources, Data curation.
 
 # Declaration of competing interest
 
