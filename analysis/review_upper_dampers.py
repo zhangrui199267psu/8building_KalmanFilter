@@ -68,6 +68,11 @@ def summ(x):
 
 
 def one(name):
+    import os
+    cache = f"results/review_upper_dampers_{name}.json"
+    if os.path.exists(cache):
+        return name, json.load(open(cache))
+    log = lambda *a: print(name, *a, flush=True)
     e = load_event(name); er = load_event(REF1F[name])
     d1 = fit_kelvin(er.u1, er.f1); d7 = fit_kelvin(e.u7, e.f7)
     P = ScaledProblem(e, K_REF, d1["kd"], d1["cd"], d7["kd"], d7["cd"])
@@ -78,6 +83,7 @@ def one(name):
         P.up = np.array(s, float)
         r = run_class(P, "C5 eta, sL, sU", n=500, seed=2)
         out["full"][v] = {"logZ": r["logZ"], **{k: r["post"][k] for k in ("eta", "sL", "sU", "z")}}
+        log("full", v, round(r["logZ"], 1), "sL %.3f sU %.3f" % (r["post"]["sL"]["mean"], r["post"]["sU"]["mean"]))
     P.up = np.ones(6)
     names = ["eta", "sL", "sU", "etaU", "z"]
     lo = [0, MS.BOUNDS["sL"][0], MS.BOUNDS["sU"][0], 0, MS.BOUNDS["z"][0]]
@@ -94,12 +100,15 @@ def one(name):
         U.set_scale(s[1:], kd0, cd0)
         ru = MS.run_upper(U, n=500, seed=2); ru.pop("samples")
         out["upper"][v] = ru
+        log("sub", v, round(ru["logZ"], 1), "sU %.3f" % ru["sU_mean"])
     U.set_scale([1] * 5, kd0, cd0)
     r = tmcmc(UniformPrior(["sU", "etaU", "z"], [MS.BOUNDS["sU"][0], 0, MS.BOUNDS["z"][0]], [MS.BOUNDS["sU"][1], 1.5, MS.BOUNDS["z"][1]]),
               U.loglik_free, n=500, seed=2); S = r["samples"]
     out["upper"]["free"] = {"logZ": float(r["logZ"]), "sU": summ(np.exp(S[:, 0])), "etaU": summ(S[:, 1]),
                             "corr_sU_etaU": float(np.corrcoef(S[:, 0], S[:, 1])[0, 1])}
     # contribution of the upper dampers to the first frequency (pre-earthquake reference model)
+    json.dump(out, open(cache, "w"), indent=1)
+    log("done")
     return name, out
 
 
