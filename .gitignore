@@ -1,0 +1,9 @@
+manuscript/build/
+manuscript/ref_tmp.docx
+analysis/**/__pycache__/
+analysis/.pytest_cache/
+analysis/results/item11_log.txt
+analysis/results/item12_log_*.txt
+analysis/results/item12_cache_*.jsonl
+manuscript/final_package/
+manuscript/Submission_package_v6.zip
