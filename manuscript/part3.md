@@ -129,7 +129,7 @@ averaged over time and normalized by the RMS of the measured response [@gneiting
 
 # CRediT authorship contribution statement
 
-**Rui Zhang:** Writing – original draft, Visualization, Validation, Software, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. **Songtao Xue:** Writing – review & editing, Supervision, Resources, Project administration, Data curation, Conceptualization. **Kangqian Xu:** Writing – review & editing, Supervision, Project administration, Methodology, Funding acquisition, Conceptualization. **Zhuoran Yi:** Writing – review & editing, Validation, Investigation, Data curation. **Liyu Xie:** Writing – review & editing, Validation, Supervision, Resources, Data curation.
+**Rui Zhang:** Writing – original draft, Visualization, Validation, Software, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. **Songtao Xue:** Writing – review & editing, Supervision, Resources, Project administration, Data curation, Conceptualization. **Kangqian Xu:** Writing – review & editing, Project administration, Methodology, Funding acquisition. **Zhuoran Yi:** Writing – review & editing, Validation, Investigation. **Liyu Xie:** Writing – review & editing, Validation, Supervision, Resources, Data curation.
 
 # Declaration of competing interest
 
