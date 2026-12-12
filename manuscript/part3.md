@@ -63,7 +63,7 @@ For stories 3–7 (DOFs 3–7) the measured absolute acceleration of the fourth 
 
 $$\mathbf M_U\ddot{\mathbf x}_U+\mathbf C_U\dot{\mathbf x}_U+\mathbf K_U\mathbf x_U=-\mathbf M_U\mathbf 1\,\ddot x_4^{\mathrm{abs}},\qquad \mathbf K_U=\mathrm{chain}\left(s_U k_{3..7}+n k_d\right) \qquad (E.1)$$
 
-Here $\mathbf x_U$ is the displacement relative to the fourth floor, and $\mathbf C_U$ is assembled in the same way from the frame damping and the dampers. The upper-story dampers use the Kelvin law measured by the eighth-story damper in the same record. The outputs are the absolute eighth-floor acceleration and the seventh-story deformation. Because the input is measured, the substructure is independent of the first-story dampers, of the lower stories and of the foundation. The unknowns $s_U$ and $\zeta_f$ are sampled by TMCMC with the likelihood of Eq. (4), with $N_{\mathrm{eff}}$ calibrated from a pilot run.
+Here $\mathbf x_U$ is the displacement relative to the fourth floor, and $\mathbf C_U$ is assembled in the same way from the frame damping and the dampers. The upper-story dampers use the Kelvin law measured by the eighth-story damper in the same record; the effect of this assumption is examined in Section 4.9. The outputs are the absolute eighth-floor acceleration and the seventh-story deformation. Because the input is measured, the substructure is independent of the first-story dampers, of the lower stories and of the foundation. The unknowns $s_U$ and $\zeta_f$ are sampled by TMCMC with the likelihood of Eq. (4), with $N_{\mathrm{eff}}$ calibrated from a pilot run.
 
 # Appendix F. Hierarchical amplitude-dependent stiffness model
 
