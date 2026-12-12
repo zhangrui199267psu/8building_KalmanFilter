@@ -3,11 +3,13 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{newunicodechar}
-\usepackage{mathptmx}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath}
+\usepackage{txfonts}  % Times text and math with bold Greek (mathptmx has none)
+\usepackage{bm}
 \usepackage{graphicx}
 \usepackage{booktabs,tabularx}
 \usepackage[hidelinks]{hyperref}
+\renewcommand{\ttdefault}{txtt}  % outline typewriter font (e-mail address)
 \biboptions{sort&compress}
 \newunicodechar{η}{\ensuremath{\eta}}
 \newunicodechar{σ}{\ensuremath{\sigma}}
@@ -224,7 +226,7 @@ J(\boldsymbol{\theta})=\sum_{j}\frac{1}{\overline{y_j^2}}\sum_{t}\left[y_j(t)-\h
 \tag{3}\label{eq:3}
 \end{equation}
 
-over the measured fourth- and eighth-floor accelerations and the first- and seventh-story damper deformations, with the damper properties fixed to their Stage 0 values for the same event. Stories 3--4 and 5--6 share stiffness parameters because they have the same member sections, which improves identifiability without affecting the fit. The parameter covariance is approximated by \(\mathbf{\Sigma}_{\theta}=\hat\sigma^2(\mathbf{J}^{\mathsf T}\mathbf{J})^{-1}\), with \(\mathbf{J}\) the Jacobian of the weighted residuals and \(\hat\sigma^2\) the residual variance scaled to the effective number of independent samples (\(2BT\) per channel for bandwidth \(B\) and duration \(T\)), which accounts for the correlation of band-limited residuals \cite{ljung}. The quality of fit is measured by the normalized root-mean-square error, NRMSE \(=\lVert y-\hat y\rVert_2/\lVert y\rVert_2\).
+over the measured fourth- and eighth-floor accelerations and the first- and seventh-story damper deformations, with the damper properties fixed to their Stage 0 values for the same event. Stories 3--4 and 5--6 share stiffness parameters because they have the same member sections, which improves identifiability without affecting the fit. The parameter covariance is approximated by \(\boldsymbol{\Sigma}_{\theta}=\hat\sigma^2(\mathbf{J}^{\mathsf T}\mathbf{J})^{-1}\), with \(\mathbf{J}\) the Jacobian of the weighted residuals and \(\hat\sigma^2\) the residual variance scaled to the effective number of independent samples (\(2BT\) per channel for bandwidth \(B\) and duration \(T\)), which accounts for the correlation of band-limited residuals \cite{ljung}. The quality of fit is measured by the normalized root-mean-square error, NRMSE \(=\lVert y-\hat y\rVert_2/\lVert y\rVert_2\).
 
 As a supporting check, the same model is also identified with an AEKF whose state contains the displacements, velocities and log-parameters. The prediction covariance is inflated by a strong-tracking fading factor \(\lambda_k\geq1\) \cite{r39,r43} (Appendix C), and the measurement noise covariance corresponds to a 5\% RMS noise level of each channel.
 
@@ -763,12 +765,12 @@ The AEKF follows the strong-tracking formulation used in \cite{r43}. The augment
 \tag{C.1}\label{eq:C.1}
 \end{equation}
 
-and the transition Jacobian \(\mathbf{\Phi}_{k-1}\) with respect to \(\boldsymbol\theta\) is evaluated by finite differences. The measurement equation \(\mathbf{y}_k=h(\mathbf{z}_k)+\mathbf{v}_k\) contains the absolute accelerations at DOFs 2 and 6 and the drifts of stories 1 and 7. The prediction covariance is inflated by the fading factor
+and the transition Jacobian \(\boldsymbol{\Phi}_{k-1}\) with respect to \(\boldsymbol\theta\) is evaluated by finite differences. The measurement equation \(\mathbf{y}_k=h(\mathbf{z}_k)+\mathbf{v}_k\) contains the absolute accelerations at DOFs 2 and 6 and the drifts of stories 1 and 7. The prediction covariance is inflated by the fading factor
 
 \begin{equation}
 \begin{gathered}
-\mathbf{P}_k^-=\lambda_k\mathbf{\Phi}_{k-1}\mathbf{P}_{k-1}^+\mathbf{\Phi}_{k-1}^{\mathsf T}+\mathbf{Q}, \\
-\lambda_k=\max\left(1,\frac{\mathrm{tr}\left[\mathbf{V}_k-\mathbf{H}_k\mathbf{Q}\mathbf{H}_k^{\mathsf T}-\mathbf{R}\right]}{\mathrm{tr}\left[\mathbf{H}_k\mathbf{\Phi}_{k-1}\mathbf{P}_{k-1}^+\mathbf{\Phi}_{k-1}^{\mathsf T}\mathbf{H}_k^{\mathsf T}\right]}\right)
+\mathbf{P}_k^-=\lambda_k\boldsymbol{\Phi}_{k-1}\mathbf{P}_{k-1}^+\boldsymbol{\Phi}_{k-1}^{\mathsf T}+\mathbf{Q}, \\
+\lambda_k=\max\left(1,\frac{\mathrm{tr}\left[\mathbf{V}_k-\mathbf{H}_k\mathbf{Q}\mathbf{H}_k^{\mathsf T}-\mathbf{R}\right]}{\mathrm{tr}\left[\mathbf{H}_k\boldsymbol{\Phi}_{k-1}\mathbf{P}_{k-1}^+\boldsymbol{\Phi}_{k-1}^{\mathsf T}\mathbf{H}_k^{\mathsf T}\right]}\right)
 \end{gathered}
 \tag{C.2}\label{eq:C.2}
 \end{equation}
