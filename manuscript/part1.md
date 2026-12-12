@@ -108,7 +108,7 @@ where $\mathbf{x}$ is the displacement relative to the base, $\mathbf{M}=\mathrm
 
 $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
-Unlike the earlier implementation, the dampers are part of the identification model, so that the frame parameters and the damper contribution are not confounded. Story $i$ connects DOF $i-1$ and DOF $i$ (DOF 0 is the base), so story 1 is the atrium story and story 7 lies between the eighth floor and the roof; in the tables, stories are labelled by the floor at their bottom. Equation (1) is integrated exactly for piecewise-constant input (zero-order hold), and absolute accelerations are obtained from the state equation.
+The dampers are part of the identification model, so that the frame parameters and the damper contribution are not confounded. Story $i$ connects DOF $i-1$ and DOF $i$ (DOF 0 is the base), so story 1 is the atrium story and story 7 lies between the eighth floor and the roof; in the tables, stories are labelled by the floor at their bottom. Equation (1) is integrated exactly for piecewise-constant input (zero-order hold), and absolute accelerations are obtained from the state equation.
 
 ![Figure 5. (a) Seven-degree-of-freedom shear model with frame (spring, dashpot) and damper elements in each story, the sensor locations and the interface used for substructuring at the instrumented fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
 
