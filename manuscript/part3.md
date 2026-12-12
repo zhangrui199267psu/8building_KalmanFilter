@@ -129,15 +129,15 @@ averaged over time and normalized by the RMS of the measured response [@gneiting
 
 # CRediT authorship contribution statement
 
-**Rui Zhang:** [Authors to complete, e.g. Conceptualization, Methodology, Software, Formal analysis, Validation, Visualization, Writing – original draft]. **Songtao Xue:** [e.g. Conceptualization, Resources, Supervision, Writing – review and editing]. **Kangqian Xu:** [e.g. Supervision, Funding acquisition, Writing – review and editing]. **Zhuoran Yi:** [e.g. Investigation, Data curation]. **Liyu Xie:** [e.g. Data curation, Validation, Writing – review and editing].
+**Rui Zhang:** Writing – original draft, Visualization, Validation, Software, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. **Songtao Xue:** Writing – review & editing, Supervision, Resources, Project administration, Data curation, Conceptualization. **Kangqian Xu:** Writing – review & editing, Supervision, Project administration, Methodology, Funding acquisition, Conceptualization. **Zhuoran Yi:** Writing – review & editing, Validation, Investigation, Data curation. **Liyu Xie:** Writing – review & editing, Validation, Supervision, Resources, Data curation.
 
 # Declaration of competing interest
 
-The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. [Authors to confirm; the declarations tool must also be completed at submission.]
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 # Data availability
 
-[Authors to choose one, as required by the journal's research data policy.] (a) The monitoring records and the analysis code have been deposited at [repository name] and are available at [DOI/URL]. (b) The monitoring records cannot be shared publicly because [reason, e.g. agreement with the building owner]; the analysis code is available at [DOI/URL].
+Data will be made available on request.
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

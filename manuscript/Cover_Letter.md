@@ -1,4 +1,4 @@
-[Date]
+12 December 2026
 
 Editor-in-Chief
 *Engineering Structures*
@@ -14,14 +14,14 @@ We submit the manuscript **"Bayesian Forensic Assessment of an Oil-Damped Steel 
 3. The frequency drop after the earthquake is therefore caused mainly by distributed stiffness loss, not by the damper failure, contrary to earlier interpretations of this building.
 4. Predictive intervals derived from a single record understate the uncertainty between records; propagating the stiffness variability identified by a hierarchical model gives calibrated blind predictions.
 
-**Relevance to the journal.** Field evidence on the failure of supplemental damping devices in real buildings during strong earthquakes is scarce. The study provides such evidence with quantified uncertainty and derives practical lessons for the stroke design of oil dampers under long-duration ground motions, for damper health monitoring, and for the post-earthquake assessment of passively controlled buildings. The conclusions rest on several independent lines of evidence and are checked by blind cross-event predictions, leave-one-sensor-out tests, sensitivity analyses of the error model and the priors, and an independent analysis of the second horizontal direction. Every method is formulated in Appendices A–I, and the code is released.
+**Relevance to the journal.** Field evidence on the failure of supplemental damping devices in real buildings during strong earthquakes is scarce. The study provides such evidence with quantified uncertainty and derives practical lessons for the stroke design of oil dampers under long-duration ground motions, for damper health monitoring, and for the post-earthquake assessment of passively controlled buildings. The conclusions rest on several independent lines of evidence and are checked by blind cross-event predictions, leave-one-sensor-out tests, sensitivity analyses of the error model and the priors, and an independent analysis of the second horizontal direction. Every method is formulated in Appendices A–I, and the data and code are available on request.
 
-**Relation to previous work.** The building was studied earlier by members of our group [7–13 in the manuscript]. The present manuscript is not under consideration elsewhere. It differs from those studies in [authors to confirm after checking the full texts of the 2023 papers]: probabilistic reconstruction of the mainshock conditioned on the observed damage, Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, within-record tracking, the validation programme with calibrated blind predictions, and the north–south analysis. It also corrects inconsistencies of an earlier implementation (Section 3.8).
+**Relation to previous work.** The building was studied earlier by members of our group (Refs. [1] and [8–15] of the manuscript). The present manuscript is not under consideration elsewhere. It differs from those studies in probabilistic reconstruction of the mainshock conditioned on the observed damage, Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, within-record tracking, the validation programme with calibrated blind predictions, and the north–south analysis. It also corrects inconsistencies of an earlier implementation (Section 3.8).
 
-**Declarations.** All authors have approved the manuscript. The use of generative AI tools is declared in the manuscript. Data availability is stated in the manuscript [authors to complete].
+**Declarations.** All authors have approved the manuscript. The use of generative AI tools is declared in the manuscript. Data and code will be made available on request, as stated in the manuscript.
 
 Yours sincerely,
 
 Kangqian Xu (corresponding author), on behalf of all authors
-School of Civil Engineering, Qingdao University of Technology, Qingdao 266520, China
+School of Civil Engineering, Qingdao University of Technology, 777 Jialingjiang East Road, Huangdao District, Qingdao 266520, China
 E-mail: xukangqian@qut.edu.cn
