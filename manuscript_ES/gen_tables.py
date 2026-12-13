@@ -267,7 +267,7 @@ if C13:
     T["CALB_COV_HET"] = f"{G['M2']['cov']:.2f}"; T["CALB_COV_BOTH"] = f"{G['M4']['cov']:.2f}"
     T["CALB_IS_CUR"] = f"{G['M0']['is']:.2f}"; T["CALB_IS_PROP"] = f"{G['M3']['is']:.2f}"; T["CALB_IS_RED"] = f"{100 * (1 - G['M3']['is'] / G['M0']['is']):.0f}"
     T["CALB_NR_CUR"] = f"{G['M0']['nr']:.2f}"; T["CALB_NR_PROP"] = f"{G['M3']['nr']:.2f}"; T["CALB_NR_RED"] = f"{100 * (1 - G['M3']['nr'] / G['M0']['nr']):.0f}"
-    T["CALB_WD_CUR"] = f"{G['M0']['width']:.2f}"; T["CALB_WD_PROP"] = f"{G['M3']['width']:.2f}"
+    T["CALB_WD_CUR"] = f"{G['M0']['width']:.2f}"; T["CALB_WD_PROP"] = f"{G['M3']['width']:.2f}"; T["CALB_WD_PCT"] = f"{100 * (G['M3']['width'] / G['M0']['width'] - 1):.0f}"
     T["CALB_WR_COV"] = f"{W['M3']['cov']:.2f}"; T["CALB_WR_IS"] = f"{W['M3']['is']:.1f}"
     T["CALB_NPAIR"] = str(len(good)); T["CALB_NWRONG"] = str(len(bad))
     SB = _c13("seedB")

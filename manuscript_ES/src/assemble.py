@@ -49,7 +49,7 @@ FIGCAP = {
  19: "Validation: (a) blind cross-event predictions; (b) coverage of 90% intervals; (c) leave-one-sensor-out test.",
 }
 TABCAP = {
- 1: "Earthquake records and peak EW responses (one damper; –: not available).",
+ 1: "Earthquake records and peak EW responses (one damper; –: not available; 2015-05-13 damper values at very low amplitude, not used).",
  2: "Identified single-damper properties (EW; –: disconnected damper).",
  3: "Identified frame parameters and fit quality.",
  4: "Reconstructed mainshock demand per damper (median, 5–95% range).",

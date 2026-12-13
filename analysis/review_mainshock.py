@@ -10,8 +10,9 @@ upper-story rupture).  Variants:
   law_MP        nonlinear Maxwell law (power-law dashpot) identified on 2011-03-09
   law_orifice   quadratic dashpot (F ~ v^2), equal to the 2011-03-09 law at the foreshock peak velocity
   law_relief    square-root dashpot (F ~ v^0.5), a relief-valve-like softening law, same calibration
-  frame_tau     frame stiffness x exp(N(0, 0.032)): between-record spread of the hierarchical model
-  frame_tau_hi  same with the upper 97.5% value of tau (0.11)
+  frame_tau     frame stiffness x exp(N(0, tau)), tau = posterior mean between-record spread of the hierarchical model
+  frame_tau_hi  same with the upper 97.5% value of tau
+  lin_ke        parallel spring k_e interpolated linearly between the two states (others log-linear)
   soft_before   frame stiffness reduced by 20% from the start of the record
   soft_during   frame stiffness reduced linearly from 100% to 80% between 40 s and 90 s
   prior_wide    capacities U(50, 1000) kN in all stories (one upper-story value)
@@ -29,6 +30,7 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 O4 = json.load(open("results/item4_mainshock.json")); LAW = O4["laws"]
 D3 = json.load(open("results/item3_damperlaw.json"))
 S = np.load("results/item4_baseline.npz")["S"]
+TAU = json.load(open("results/item2_hier.json"))["posterior"]["tau"]   # between-record spread (hierarchical model)
 ag, dt = read_mainshock("EW")
 ag = signal.sosfiltfilt(signal.butter(4, [0.1, 20], "band", fs=100, output="sos"), ag)
 CACHE = "results/review_mainshock_cache"; os.makedirs(CACHE, exist_ok=True)
@@ -47,6 +49,9 @@ def draw(name, n, seed):
     li = lambda a, b: np.exp((1 - lam) * np.log(max(a, 1e3)) + lam * np.log(max(b, 1e3)))
     s1 = {k: li(LAW["2010-06-13"]["1F"][k], LAW["2011-03-09"]["1F"][k]) for k in ("c", "kb", "ke")}
     sU = {k: li(LAW["2010-06-13"]["8F"][k], LAW["2011-03-09"]["8F"][k]) for k in ("c", "kb", "ke")}
+    if name == "lin_ke":                      # parallel spring interpolated linearly (no floor), others as in base
+        s1["ke"] = (1 - lam) * LAW["2010-06-13"]["1F"]["ke"] + lam * LAW["2011-03-09"]["1F"]["ke"]
+        sU["ke"] = (1 - lam) * LAW["2010-06-13"]["8F"]["ke"] + lam * LAW["2011-03-09"]["8F"]["ke"]
     alpha = np.ones((n, 7))
     if name == "law_MP":
         p1, p8 = D3["1F_MP"]["separate"]["params"][1], D3["8F_MP"]["separate"]["params"][1]
@@ -60,7 +65,7 @@ def draw(name, n, seed):
         s1 = {"c": np.full(n, l1["c"] * V1 ** (1 - a)), "kb": np.full(n, l1["kb"]), "ke": np.full(n, l1["ke"])}
         sU = {"c": np.full(n, l8["c"] * V8 ** (1 - a)), "kb": np.full(n, l8["kb"]), "ke": np.full(n, l8["ke"])}
         alpha[:] = a
-    tau = {"frame_tau": 0.032, "frame_tau_hi": 0.11}.get(name)
+    tau = {"frame_tau": TAU["mean"], "frame_tau_hi": TAU["q975"]}.get(name)
     if tau:
         th[:, :5] += rng.normal(0, tau, n)[:, None]
     if name in ("prior_wide", "prior_story"):
@@ -131,7 +136,7 @@ def summarize(free, cr):
 
 if __name__ == "__main__":
     V = ["base", "law_0309", "law_2010", "law_MP", "law_orifice", "law_relief", "frame_tau", "frame_tau_hi",
-         "soft_before", "soft_during"]
+         "soft_before", "soft_during", "lin_ke"]
     jobs = [(v, m, N, 11, 2) for v in V for m in ("free", "cr")]
     jobs += [("prior_wide", "cr", N, 11, 2), ("prior_story", "cr", N, 11, 2)]
     jobs += [("base", "cr", 600, 5, s) for s in (2, 4, 8)]
