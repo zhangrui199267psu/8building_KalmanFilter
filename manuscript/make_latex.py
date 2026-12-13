@@ -12,8 +12,11 @@ H = Path(__file__).parent
 CAS = "--cas" in sys.argv                    # Elsevier CAS template (cas-sc.cls), from els-cas-templates.zip
 if CAS:
     sys.argv.remove("--cas")
-OUT = H / ("latex_cas" if CAS else "latex"); FIG = OUT / "figures"
-FIG.mkdir(parents=True, exist_ok=True)
+SUPPL = "--supp" in sys.argv                 # Supplementary Material -> latex_supp/supp.tex
+if SUPPL:
+    sys.argv.remove("--supp")
+OUT = H / ("latex_supp" if SUPPL else "latex_cas" if CAS else "latex"); FIG = OUT / "figures"
+shutil.rmtree(FIG, ignore_errors=True); FIG.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- reference database (shared with build.py)
 code = open(H / "build.py", encoding="utf8").read()
@@ -49,7 +52,9 @@ def cite(m):
 CITE = re.compile(r"\[(@[^\]]+)\]")
 # Fix the numbering from the full text in reading order first, exactly as build.py does, so that
 # captions and tables converted out of order (e.g. Table 1 citing the design report) cannot jump ahead.
-for _m in CITE.finditer(tokens(p1 + "\n" + p2 + "\n" + p3)):
+if SUPPL:
+    supp_src = open(H / "Supplementary_Material.md", encoding="utf8").read()
+for _m in CITE.finditer(tokens(supp_src if SUPPL else p1 + "\n" + p2 + "\n" + p3)):
     for _k in _m.group(1).split(";"):
         _k = _k.strip().lstrip("@")
         if _k in DB and _k not in order:
@@ -80,7 +85,7 @@ def figure(m):
     src = (H / path) if (H / path).exists() else (H.parent / "analysis" / path)
     if src.suffix == ".png" and src.with_suffix(".pdf").exists() and src.parent.name != "media":
         src = src.with_suffix(".pdf")
-    dst = FIG / f"fig{int(num):02d}{src.suffix.lower()}"
+    dst = FIG / (f"figS{int(num[1:]):02d}" if num.startswith("S") else f"fig{int(num):02d}") .__add__(src.suffix.lower())
     shutil.copy(src, dst)
     w = float(width)
     wtex = r"\textwidth" if w >= 6 else f"{w / 6.5:.2f}\\textwidth"
@@ -124,15 +129,15 @@ def split_long(eq):
 
 def convert(md, appendix=False):
     md = tokens(md)
-    md = re.sub(r"\$\$(.+?)\\qquad \(([A-I]?\.?\d+)\)\s*\$\$",
+    md = re.sub(r"\$\$(.+?)\\qquad \(((?:S|[A-I]\.)?\d+)\)\s*\$\$",
                 lambda m: raw("\\begin{equation}\n" + split_long(" ".join(m.group(1).split())) + "\n\\tag{" + m.group(2) + "}\\label{eq:" + m.group(2) + "}\n\\end{equation}"),
                 md, flags=re.S)
-    md = re.sub(r"^!\[Figure (\d+)\. (.*?)\]\(([^)]+)\)\{width=([\d.]+)in\}\s*$", figure, md, flags=re.M)
+    md = re.sub(r"^!\[Figure (S?\d+)\. (.*?)\]\(([^)]+)\)\{width=([\d.]+)in\}\s*$", figure, md, flags=re.M)
     blocks = re.split(r"\n\s*\n", md)
     out, i = [], 0
     while i < len(blocks):
         b = blocks[i].strip()
-        m = re.match(r"^Table (\d+)\. (.*)$", b, flags=re.S)
+        m = re.match(r"^Table (S?\d+)\. (.*)$", b, flags=re.S)
         if m and i + 1 < len(blocks) and blocks[i + 1].strip().startswith("|"):
             out.append(table(m.group(2), m.group(1), blocks[i + 1].strip().split("\n"))); i += 2; continue
         if b.startswith("|"):
@@ -146,6 +151,40 @@ def pandoc(md):
                        input=md, capture_output=True, text=True, check=True)
     return r.stdout
 
+if SUPPL:
+    sb = supp_src[supp_src.index("This Supplementary Material gives"):supp_src.index("# References")]
+    stex = pandoc(convert(sb))
+    bib = "\n".join(f"\\bibitem{{{k}}} " + re.sub(r"\*([^*]+)\*", r"\\textit{\1}", DB[k]).replace("&", r"\&").replace("%", r"\%") for k in order)
+    UNI = {"η": r"\ensuremath{\eta}", "σ": r"\ensuremath{\sigma}", "→": r"\ensuremath{\rightarrow}", "−": r"\ensuremath{-}",
+           "≈": r"\ensuremath{\approx}", "≥": r"\ensuremath{\geq}", "≤": r"\ensuremath{\leq}", "τ": r"\ensuremath{\tau}",
+           "ζ": r"\ensuremath{\zeta}", "μ": r"\ensuremath{\mu}", "Δ": r"\ensuremath{\Delta}", "⁸": r"\textsuperscript{8}", "‰": r"\textperthousand{}"}
+    stex_doc = (r"""\documentclass[preprint,times,12pt]{elsarticle}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newunicodechar}\usepackage{amsmath}\usepackage{txfonts}\usepackage{bm}
+\usepackage{graphicx}\usepackage{booktabs,tabularx}\usepackage[hidelinks]{hyperref}\renewcommand{\ttdefault}{txtt}
+\usepackage{setspace}\AtBeginDocument{\onehalfspacing}
+\biboptions{sort&compress}
+""" + "\n".join(f"\\newunicodechar{{{c}}}{{{t}}}" for c, t in UNI.items()) + r"""
+\setlength{\emergencystretch}{3em}\setcounter{secnumdepth}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\begin{center}{\Large\bfseries Supplementary Material for\\[4pt] Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake\par}
+\vspace{8pt}Rui Zhang, Songtao Xue, Kangqian Xu, Zhuoran Yi, Liyu Xie\end{center}
+\vspace{6pt}
+""" + stex + r"""
+\begin{thebibliography}{99}
+""" + bib + r"""
+\end{thebibliography}
+\end{document}
+""")
+    stex_doc = re.sub(r"\\mathbf\{\s*(\\(?:Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|varphi|chi|psi|omega))\s*\}", r"\\boldsymbol{\1}", stex_doc)
+    open(OUT / "supp.tex", "w", encoding="utf8").write(stex_doc)
+    for _ in range(3):
+        rr = subprocess.run(["pdflatex", "-interaction=nonstopmode", "supp.tex"], cwd=OUT, capture_output=True, text=True)
+    errs = [l for l in rr.stdout.splitlines() if l.startswith("!")]
+    print("supp pdflatex:", "OK" if not errs else errs[:10], "refs", len(order))
+    sys.exit(0)
 body = pandoc(convert(body_md))
 app = pandoc(convert(app_md))
 end = re.sub(r"^# (.+)$", lambda m: raw("\\section*{" + m.group(1) + "}"), end_md, flags=re.M)
@@ -164,7 +203,7 @@ UNI = {"η": r"\ensuremath{\eta}", "σ": r"\ensuremath{\sigma}", "⁸": r"\texts
        "τ": r"\ensuremath{\tau}", "ζ": r"\ensuremath{\zeta}", "μ": r"\ensuremath{\mu}", "Δ": r"\ensuremath{\Delta}", "‰": r"\textperthousand{}"}
 unicode_defs = "\n".join(f"\\newunicodechar{{{c}}}{{{t}}}" for c, t in UNI.items())
 
-tex = r"""\documentclass[3p,times,12pt]{elsarticle}
+tex = r"""\documentclass[preprint,times,12pt]{elsarticle}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{newunicodechar}
@@ -174,6 +213,7 @@ tex = r"""\documentclass[3p,times,12pt]{elsarticle}
 \usepackage{graphicx}
 \usepackage{booktabs,tabularx}
 \usepackage[hidelinks]{hyperref}
+\usepackage{setspace}\AtBeginDocument{\doublespacing}
 \renewcommand{\ttdefault}{txtt}  % outline typewriter font (e-mail address)
 \biboptions{sort&compress}
 """ + unicode_defs + r"""
@@ -214,10 +254,10 @@ tex = r"""\documentclass[3p,times,12pt]{elsarticle}
 
 \end{frontmatter}
 
-""" + body + "\n" + end + r"""
+""" + body + r"""
 \appendix
 
-""" + app + r"""
+""" + app + "\n" + end + r"""
 \begin{thebibliography}{99}
 
 """ + bib + r"""
@@ -230,9 +270,9 @@ tex = r"""\documentclass[3p,times,12pt]{elsarticle}
 tex = re.sub(r"\\mathbf\{\s*(\\(?:Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|varphi|chi|psi|omega))\s*\}",
              r"\\boldsymbol{\1}", tex)
 open(OUT / "main.tex", "w", encoding="utf8").write(tex)
-CLS = sys.argv[1] if len(sys.argv) > 1 else "3p,times,12pt"
-if CLS != "3p,times,12pt":
-    tex = tex.replace("\\documentclass[3p,times,12pt]{elsarticle}", "\\documentclass[" + CLS + "]{elsarticle}")
+CLS = sys.argv[1] if len(sys.argv) > 1 else "preprint,times,12pt"
+if CLS != "preprint,times,12pt":
+    tex = tex.replace("\\documentclass[preprint,times,12pt]{elsarticle}", "\\documentclass[" + CLS + "]{elsarticle}")
     open(OUT / "main.tex", "w", encoding="utf8").write(tex)
 open(OUT / "highlights.tex", "w", encoding="utf8").write(
     "\\documentclass[12pt]{article}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{mathptmx}\n"

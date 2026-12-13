@@ -94,6 +94,14 @@ for it in zin.infolist():
             return t
         d = re.sub(r"<w:tbl>.*?</w:tbl>", fix, d, flags=re.S)
         data = d.encode("utf8")
+    if it.filename == "word/styles.xml" and not SUPP:
+        # journal format: double line spacing throughout the manuscript
+        d = data.decode("utf8")
+        d = re.sub(r'<w:spacing ([^>]*?)w:line="\d+" w:lineRule="auto"', r'<w:spacing \1', d)
+        d = re.sub(r"<w:spacing ([^>]*?)/>", r'<w:spacing \1 w:line="480" w:lineRule="auto"/>', d)
+        d = re.sub(r'(<w:rPrDefault>.*?<w:sz w:val=")\d+(")', r"\g<1>24\2", d, count=1, flags=re.S)   # 12 pt
+        d = re.sub(r'(w:styleId="(?:Abstract|AbstractTitle)".*?<w:sz w:val=")\d+(")', r"\g<1>24\2", d, flags=re.S)
+        data = d.encode("utf8")
     zout.writestr(it, data)
 zout.close(); zin.close(); _sh.move(tmpf, out)
 print("wrote", out, "with", len(order), "references")
