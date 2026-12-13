@@ -40,19 +40,20 @@ for n, d in modal.items():
     a_.plot(events[n].peaks["a8_gal"], d["f1"], "o" if pre else "s", ms=4, color="k" if pre else "tab:red",
             mfc="none" if pre else "tab:red")
     right = events[n].peaks["a8_gal"] < 200
-    a_.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=5.5, xytext=(5 if right else -5, -6 if n == "2011-03-24" else 0),
+    a_.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=5.5,
+                xytext=(5 if right else -5, {"2011-03-24": -6, "2003-05-26": 4, "2005-08-16": -4}.get(n, 0)),
                 ha="left" if right else "right", va="center", textcoords="offset points")
-# long-term records (2011-07 aftershocks; 2014-2017 after the repair), same estimator as above (item16_longterm.py)
+# long-term records (2011-07 aftershocks; 2012-12 without 1F devices; 2013-2017 after the repair), same estimator as above (item16_longterm.py)
 import json as _json
 _LT = _json.load(open(OUT / "item16_longterm.json"))["rows"]
-_first = {"after_2011": True, "repaired": True}
+_first = {"after_2011": True, "interim": True, "repaired": True}
 for r in _LT:
     if r["dir"] != "EW" or (r["event"] in modal and r["event"] < "2012") or r["coh_coarse"] < 0.5:
         continue
     g = r["group"]
-    a_.plot(r["a8_gal"], r["f1_coarse"], "s" if g == "after_2011" else "^", ms=3.5 if g == "repaired" else 4,
-            color="tab:red" if g == "after_2011" else "tab:green", mfc="tab:red" if g == "after_2011" else "none",
-            label=({"after_2011": "aftershocks 2011", "repaired": "after repair 2014–2017"}[g] if _first[g] else None))
+    a_.plot(r["a8_gal"], r["f1_coarse"], {"after_2011": "s", "interim": "D", "repaired": "^"}[g], ms=3.5 if g == "repaired" else 4,
+            color={"after_2011": "tab:red", "interim": "tab:purple", "repaired": "tab:green"}[g], mfc="tab:red" if g == "after_2011" else "none",
+            label=({"after_2011": "aftershocks 2011", "interim": "2012, no 1F devices", "repaired": "after repair 2013–2017"}[g] if _first[g] else None))
     _first[g] = False
 a_.legend(fontsize=5.5, loc="lower left", handlelength=1.0, borderaxespad=0.3, framealpha=0.9)
 a_.axhline(fcheck["2010-06-13"]["no_1F_dampers"], color="tab:blue", ls=":", lw=0.8)

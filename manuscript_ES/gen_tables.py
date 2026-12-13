@@ -222,8 +222,9 @@ lzn = lambda e, c: MN[e]["classes"][c]["logZ"] - max(v["logZ"] for v in MN[e]["c
 T["NS_C1"] = f"{-max(lzn(e, 'C1 eta') for e in ('2011-03-24', '2011-04-07')):.0f}"
 T["NS_C2"] = f"{-max(lzn(e, 'C2 sk') for e in ('2011-03-24', '2011-04-07')):.0f}–{-min(lzn(e, 'C2 sk') for e in ('2011-03-24', '2011-04-07')):.0f}"
 T["NS_ETA_FREE"] = f"{min(MN[e]['classes']['C5 eta, sL, sU']['post']['eta']['mean'] for e in ('2011-03-24', '2011-04-07')):.2f}–{max(MN[e]['classes']['C5 eta, sL, sU']['post']['eta']['mean'] for e in ('2011-03-24', '2011-04-07')):.2f}"
-T["NS_ETA_FLOOR"] = f"{max(DF['NS'][e]['C5 eta, sL, sU']['post']['eta']['q95'] for e in DF['NS']):.2f}"
-T["EW_ETA_FLOOR"] = f"{min(DF['EW'][e]['C5 eta, sL, sU']['post']['eta']['mean'] for e in DF['EW']):.2f}–{max(DF['EW'][e]['C5 eta, sL, sU']['post']['eta']['mean'] for e in DF['EW']):.2f}"
+E11 = ("2011-03-24", "2011-04-07")
+T["NS_ETA_FLOOR"] = f"{max(DF['NS'][e]['C5 eta, sL, sU']['post']['eta']['q95'] for e in E11):.2f}"
+T["EW_ETA_FLOOR"] = f"{min(DF['EW'][e]['C5 eta, sL, sU']['post']['eta']['mean'] for e in E11):.2f}–{max(DF['EW'][e]['C5 eta, sL, sU']['post']['eta']['mean'] for e in E11):.2f}"
 T["NS_ZFLOOR"] = f"{100 * DF['NS']['2011-03-24']['z_floor']:.1f}"
 T6n = json.load(open(A / "item6_tracking_NS.json"))
 en = {e: np.median(np.array(T6n["events"][e]["eta"])[np.array(T6n["events"][e]["env8"]) > 0.5 * max(T6n["events"][e]["env8"])]) for e in ("2011-03-24", "2011-04-07")}
@@ -414,4 +415,44 @@ for m in ("M0", "M3", "A1", "A2", "A3"):
 _L = [_RC["loo_shape"]]
 _B = [p for p in _V if p["source"] == "2010-06-13" and p["target"] == "2011-03-09"]
 T["RC_LOO"] = f"{_mm(_L, 'M3', 'cov'):.2f} and {_mm(_L, 'M3', 'nrmse'):.3f} against {_mm(_B, 'M3', 'cov'):.2f} and {_mm(_B, 'M3', 'nrmse'):.3f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+# ======================================================== 2005-08-16 and 2012-12-07 records
+AG = json.load(open(A / "item14_ageing.json")); E1, E8 = AG["EW_1F"], AG["EW_8F"]
+T["AGE05_U"] = f"{E1['peaks']['2005-08-16']['u_mm']:.0f}"; T["AGE05_F"] = f"{E1['peaks']['2005-08-16']['F_kN']:.0f}"
+T["AGE05_C"] = f"{E1['kelvin']['2005-08-16']['cd'] / 1e3:.0f}"; T["AGE05_K"] = f"{E1['kelvin']['2005-08-16']['kd'] / 1e6:.1f}"
+T["AGE05_C8"] = f"{E8['kelvin']['2005-08-16']['cd'] / 1e3:.0f}"
+T["AGE05_LNB"] = f"{E1['ageing05_2003_K']['lnB_separate_vs_shared']:.0f}–{E1['ageing05_2003_SLS']['lnB_separate_vs_shared']:.0f}"
+T["NSB_C05"] = f"{AG['NS_1F']['window_bins']['5-10mm']['2005-08-16']['cd_med'] / 1e3:.0f}"
+_cnc = AG["NS_1F"]["kelvin"]; T["AGE05_CNS"] = f"{_cnc['2005-08-16']['cd'] / 1e3:.0f}"; T["AGE03_CNS"] = f"{_cnc['2003-05-26']['cd'] / 1e3:.0f}"
+_M = {"EW": json.load(open(A / "item15_modelsel.json")), "NS": json.load(open(A / "item15_modelsel_NS.json"))}
+def _lz(d, e): return {c: v["logZ"] for c, v in _M[d][e]["classes"].items()}
+def _loss(d, e):
+    z = _lz(d, e); b = max(z.values()); x = [b - z[c] for c in ("C3 eta=0, sk", "C6 eta=0, sL, sU")]
+    return f"{min(x):.0f}–{max(x):.0f}" if round(min(x)) != round(max(x)) else f"{min(x):.0f}"
+T["MS05_LOSS"] = _loss("EW", "2005-08-16"); T["MS05_LOSSNS"] = _loss("NS", "2005-08-16")
+_z = _lz("EW", "2005-08-16"); T["MS05_BEST"] = max(_z, key=_z.get).split()[0]
+T["MS05_SK"] = f"{_M['EW']['2005-08-16']['classes']['C2 sk']['post']['sk']['mean']:.2f}"
+for d in ("EW", "NS"):
+    z = _lz(d, "2012-12-07"); p = _M[d]["2012-12-07"]["classes"]["C5 eta, sL, sU"]["post"]
+    T[f"MS12_{d}_ETA"] = f"{p['eta']['mean']:.2f}"; T[f"MS12_{d}_Z"] = f"{100 * p['z']['mean']:.1f}"
+    T[f"MS12_{d}_DL"] = f"{z['C5 eta, sL, sU'] - z['C6 eta=0, sL, sU']:.0f}"
+    T[f"MS12_{d}_ZC6"] = f"{100 * _M[d]['2012-12-07']['classes']['C6 eta=0, sL, sU']['post']['z']['mean']:.1f}"
+DF2 = json.load(open(A / "item10_dampfloor.json"))
+_f = DF2["NS"]["2012-12-07"]; _zf = {c: _f[c]["logZ"] for c in _f if c.startswith("C")}
+T["F12_NS_BEST"] = max(_zf, key=_zf.get).split()[0]; T["F12_NS_ETA95"] = f"{_f['C5 eta, sL, sU']['post']['eta']['q95']:.2f}"
+_f = DF2["EW"]["2012-12-07"]; T["F12_EW_ETA"] = f"{_f['C5 eta, sL, sU']['post']['eta']['mean']:.2f}"
+DG = json.load(open(A / "review_2012_diag.json"))
+T["D12_E34"] = f"{DG['C7 e34, sL, sU']['post']['e34']['mean']:.1f}"
+T["D12_LNB"] = f"{DG['C7 e34, sL, sU']['logZ'] - DG['C5 eta, sL, sU']['logZ']:.0f}"
+T["D12_EU"] = f"{DG['C8 eU, sL, sU']['post']['eU']['mean']:.1f}"
+T["D12_ETA"] = f"{DG['C10 eta, e34, sL, sU']['post']['eta']['mean']:.2f}"; T["D12_Z"] = f"{100 * DG['C10 eta, e34, sL, sU']['post']['z']['mean']:.1f}"
+P2 = json.load(open(A / "item2_hier.json"))["posterior"]
+T["HIER_U05"] = f"{100 * P2['u_2005-08-16']['mean']:+.1f}".replace("-", "−"); T["HIER_U12"] = f"{100 * P2['u_2012-12-07']['mean']:+.1f}".replace("-", "−")
+T["HIER_NREC"] = str(len([k for k in P2 if k.startswith("u_")]))
+_LR = {(r["event"], r["dir"]): r for r in json.load(open(A / "item16_longterm.json"))["rows"]}
+T["LT_F05"] = f"{_LR[('2005-08-16', 'EW')]['f1']:.3f}"; T["LT_F03"] = f"{_LR[('2003-05-26', 'EW')]['f1']:.3f}"
+T["LT_F12"] = f"{_LR[('2012-12-07', 'EW')]['f1']:.3f}"; T["LT_A12"] = f"{_LR[('2012-12-07', 'EW')]['a8_gal']:.0f}"
+T["LT_F13"] = f"{_LR[('2013-08-04', 'EW')]['f1']:.3f}"; T["LT_A13"] = f"{_LR[('2013-08-04', 'EW')]['a8_gal']:.0f}"
+_fa = json.load(open(A / "item16_longterm.json"))["fits"]["EW_after_2011"]
+T["LT_F12P"] = f"{_fa['f_at_30gal'] * (_LR[('2012-12-07', 'EW')]['a8_gal'] / 30) ** _fa['slope_b']:.3f}"
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

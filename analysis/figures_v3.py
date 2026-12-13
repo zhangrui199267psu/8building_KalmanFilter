@@ -20,7 +20,7 @@ def _savefig_png_pdf(self, fname, *a, **k):
         _orig_savefig(self, str(fname)[:-4] + ".pdf", *a, **k)
 _mf.Figure.savefig = _savefig_png_pdf
 EV = ["2010-06-13", "2011-03-09", "2011-03-24", "2011-04-07"]
-COL = {"2003-05-26": "tab:blue", "2010-06-13": "k", "2011-03-09": "0.45", "2011-03-24": "tab:red", "2011-04-07": "tab:orange"}
+COL = {"2003-05-26": "tab:blue", "2005-08-16": "tab:cyan", "2010-06-13": "k", "2011-03-09": "0.45", "2011-03-24": "tab:red", "2011-04-07": "tab:orange", "2012-12-07": "tab:purple"}
 
 # ------------------------------------------------ item 3: damper laws
 D = json.load(open(RES / "item3_damperlaw.json"))
