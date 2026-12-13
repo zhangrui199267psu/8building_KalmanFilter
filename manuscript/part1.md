@@ -41,13 +41,11 @@ This paper develops such a combination as a staged Bayesian framework in which e
 
 ## 2.1 Building and damping system
 
-The building is an eight-story steel office building completed in 2003 (Figure 1), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Oil dampers are installed in every story through chevron braces, four per story in the EW direction (Figure 2). According to the design report, they are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 3); their mechanical limits are listed in Table 1. The rated maximum resistances are used as nominal capacities; the higher orifice design forces of 300 and 200 kN fall within the range considered for the rupture capacity in Section 3.4.
+The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Oil dampers are installed in every story through chevron braces, four per story in the EW direction (Figure 1b, c). According to the design report, they are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 2); their mechanical limits are listed in Table 1. The rated maximum resistances are used as nominal capacities; the higher orifice design forces of 300 and 200 kN fall within the range considered for the rupture capacity in Section 3.4.
 
-![Figure 1. The eight-story steel building.](media/fig1_building.jpeg){width=3.4in}
+![Figure 1. The eight-story steel building: (a) exterior; (b) damper and sensor layout; (c) damper installation.](media/fig1_combined.png){width=6.5in}
 
-![Figure 2. (a) Damper and sensor layout; (b) damper installation.](media/fig2_combined.png){width=6.3in}
-
-![Figure 3. Dimensions of the oil damper (adapted from [@r44]).](media/fig5_damper_dims.png){width=3.6in}
+![Figure 2. Dimensions of the oil damper (adapted from [@r44]).](media/fig5_damper_dims.png){width=3.6in}
 
 Table 1. Mechanical capacity of a single oil damper (design documentation [@r44]).
 
@@ -58,9 +56,9 @@ Table 1. Mechanical capacity of a single oil damper (design documentation [@r44]
 
 ## 2.2 Damage after the 2011 GEJE
 
-During the GEJE (moment magnitude 9.0–9.1) the peak acceleration at the first floor was 354 cm/s² (EW) and 280 cm/s² (NS). All first-story dampers failed mechanically, with the piston rods separated from the cylinders and extensive oil leakage (Figure 4). The upper-story dampers did not rupture, although oil leakage through worn seals was observed at the third story [@r7] and, according to later reports, at the fourth story [@r8;@qiu]. No significant visible damage to the steel frame was reported [@r7;@r8].
+During the GEJE (moment magnitude 9.0–9.1) the peak acceleration at the first floor was 354 cm/s² (EW) and 280 cm/s² (NS). All first-story dampers failed mechanically, with the piston rods separated from the cylinders and extensive oil leakage (Figure 3). The upper-story dampers did not rupture, although oil leakage through worn seals was observed at the third story [@r7] and, according to later reports, at the fourth story [@r8;@qiu]. No significant visible damage to the steel frame was reported [@r7;@r8].
 
-![Figure 4. First-story oil damper (a) before and (b) after the 2011 GEJE.](media/fig4_combined.png){width=6.3in}
+![Figure 3. First-story oil damper (a) before and (b) after the 2011 GEJE.](media/fig4_combined.png){width=6.3in}
 
 ## 2.3 Monitoring system and available records
 
@@ -80,7 +78,7 @@ The framework is organized by the data typical of a monitored damped building af
 
 ## 3.2 Structural model with explicit dampers
 
-Each horizontal direction is represented by a seven-degree-of-freedom (DOF) shear model (Figure 5) subjected to the base acceleration $\ddot{x}_g$:
+Each horizontal direction is represented by a seven-degree-of-freedom (DOF) shear model (Figure 4) subjected to the base acceleration $\ddot{x}_g$:
 
 $$\mathbf{M}\ddot{\mathbf{x}}+\left(\mathbf{C}_f+\mathbf{C}_d\right)\dot{\mathbf{x}}+\left(\mathbf{K}_f+\mathbf{K}_d\right)\mathbf{x}=-\mathbf{M}\mathbf{1}\ddot{x}_g \qquad (1)$$
 
@@ -88,15 +86,21 @@ where $\mathbf{x}$ is the displacement relative to the base, $\mathbf{M}=\mathrm
 
 $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
-![Figure 5. (a) Seven-degree-of-freedom shear model with frame and damper elements, sensor locations and the substructure interface at the fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
+![Figure 4. (a) Seven-degree-of-freedom shear model with frame and damper elements, sensor locations and the substructure interface at the fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
 
 ## 3.3 Stages 0 and 1: device state, damper law and baseline
 
-The damper sensors are first checked against kinematics: the first-story damper deformation is compared with the fourth-floor displacement relative to the base obtained by double integration of the measured accelerations, and the static offsets of the damper channels are tracked across records. For every healthy device record, six constitutive laws are compared: Kelvin, power-law Kelvin (including the quadratic orifice law), Maxwell (dashpot $c$ in series with the brace and oil-column stiffness $k_b$), Maxwell with a power-law dashpot, the standard linear solid (SLS, a Maxwell element in parallel with a spring $k_e$ representing the viscoelastic seal) and Maxwell with lost motion. Each law is fitted with shared or record-specific parameters, and the alternatives are ranked by the Laplace approximation of the log-evidence (Section S3).
+The damper sensors are first checked against kinematics: the first-story damper deformation is compared with the fourth-floor displacement relative to the base obtained by double integration of the measured accelerations, and the static offsets of the damper channels are tracked across records. For every healthy device record, six constitutive laws are compared: Kelvin, power-law Kelvin (including the quadratic orifice law), Maxwell (dashpot $c$ in series with the brace and oil-column stiffness $k_b$), Maxwell with a power-law dashpot, the standard linear solid (SLS, a Maxwell element in parallel with a spring $k_e$ representing the viscoelastic seal) and Maxwell with lost motion. Each law is fitted with shared or record-specific parameters, and the alternatives are ranked by the Laplace approximation of the log-evidence.
+
+With deformation $\delta(t)$ and rate $\dot\delta(t)$ of one device, the six laws are
+
+$$\begin{aligned}&\text{K:}\ f=c\dot\delta+k\delta; \qquad \text{PK:}\ f=c\,\mathrm{sgn}(\dot\delta)|\dot\delta|^{a}+k\delta;\\ &\text{M:}\ \dot f=k_b\left(\dot\delta-f/c\right);\qquad \text{MP:}\ \dot f=k_b\left(\dot\delta-\mathrm{sgn}(f)\,(|f|/c)^{1/a}\right);\\ &\text{SLS:}\ f=k_e\delta+f_M,\ \dot f_M=k_b(\dot\delta-f_M/c);\qquad \text{MG:}\ \text{M driven by}\ \mathcal{B}_g[\delta] \end{aligned} \qquad (3)$$
+
+where $\mathcal B_g$ is the backlash operator with gap $g$. The Maxwell-type laws are integrated by backward Euler with Newton iterations. The parameters are estimated by weighted nonlinear least squares from several starting points, each record weighted by the inverse RMS of its force, and with the error variance of each record integrated out and $N_{\mathrm{eff},r}=2BT_r$ ($B$ = 10 Hz) the log-evidence is approximated by the Laplace/BIC form $\ln p(\mathbf D\mid\mathcal M)\approx-\sum_r\frac{N_{\mathrm{eff},r}}{2}\ln\hat\sigma_r^2-\frac{n_\theta+n_r}{2}\ln\sum_r N_{\mathrm{eff},r}$, where $\hat\sigma_r^2$ is the mean squared residual of record $r$, $n_\theta$ the number of law parameters and $n_r$ the number of records. The ranking is unchanged when $N_{\mathrm{eff}}$ is reduced tenfold.
 
 The frame parameters $\boldsymbol{\theta}=[\ln k_1,\ln k_2,\ln k_{34},\ln k_{56},\ln k_7,\ln\zeta_f]$ are identified from the two pre-earthquake records by transitional Markov chain Monte Carlo (TMCMC) [@ching2007], with the dampers modelled explicitly. With an unknown prediction-error variance per channel $j$ integrated out, the log-likelihood is
 
-$$\ln p(\mathbf{D}\mid\boldsymbol\theta,\mathcal{M})=-\sum_j \frac{N_{\mathrm{eff},j}}{2}\ln\left(\frac{1}{N}\sum_t\left[y_j(t)-\hat y_j(t;\boldsymbol\theta)\right]^2\right)+\mathrm{const} \qquad (3)$$
+$$\ln p(\mathbf{D}\mid\boldsymbol\theta,\mathcal{M})=-\sum_j \frac{N_{\mathrm{eff},j}}{2}\ln\left(\frac{1}{N}\sum_t\left[y_j(t)-\hat y_j(t;\boldsymbol\theta)\right]^2\right)+\mathrm{const} \qquad (4)$$
 
 over the fourth- and eighth-floor accelerations and the first- and seventh-story damper deformations (0.2–10 Hz, 50 Hz). The effective sample size $N_{\mathrm{eff},j}=N/\tau_j$, with $\tau_j$ the integrated autocorrelation time of the residuals at a pilot estimate, accounts approximately for the temporal correlation of errors dominated by model-form error [@simoen2013]. TMCMC also returns the log-evidence $\ln p(\mathbf{D}\mid\mathcal{M})$ used for model-class selection [@muto2008]. Output-error and adaptive extended Kalman filter (AEKF) estimates [@r39;@r43] serve as cross-checks, and all estimators were verified on synthetic data (Section S4).
 
@@ -104,22 +108,22 @@ over the fourth- and eighth-floor accelerations and the first- and seventh-story
 
 The recorded first-floor EW acceleration of the mainshock drives the model with the selected damper law, a dashpot $c$ in series with $k_b$ and in parallel with $k_e$. The piston travel $x_p$ is tracked; when $|x_p|$ reaches the allowable travel $x_{\mathrm{all}}$ (24 mm in the first story, 13 mm above), the piston bears on the abutment:
 
-$$\dot f_M=\begin{cases}k_b\left(\dot\delta-f_M/c\right), & \text{no contact}\\ \kappa k_b\,\dot\delta, & \text{contact}\end{cases}\qquad \dot x_p=f_M/c\ \text{(no contact)} \qquad (4)$$
+$$\dot f_M=\begin{cases}k_b\left(\dot\delta-f_M/c\right), & \text{no contact}\\ \kappa k_b\,\dot\delta, & \text{contact}\end{cases}\qquad \dot x_p=f_M/c\ \text{(no contact)} \qquad (5)$$
 
 where $f_M$ is the Maxwell force. Contact persists while the force pushes the piston towards the abutment, and a device ruptures permanently when $|f_M|$ exceeds its capacity $F_{\mathrm{rup}}$; these rules, which reflect the brittle rod–abutment failure observed in the field [@r8], are detailed in Section S5. In each of 4000 samples, the frame parameters are drawn from the TMCMC posterior of the 2011-03-09 record, the damper parameters are log-interpolated between the 2010 and 2011-03-09 fits, $\kappa$ is log-uniform on [1, 10], and $F_{\mathrm{rup}}$ is uniform on [200, 600] kN in the first story and on [100, 400] kN in the upper stories (one shared value). The equations are integrated by a fourth-order Runge–Kutta scheme at 200 Hz. The observed damage (rupture of the first-story dampers, no rupture above) is then used as binary data: retaining the consistent samples is exact rejection sampling of the posterior given the damage, in the manner of approximate Bayesian computation. Fragility curves are obtained with the record scaled in amplitude. An equivalent-linear Monte Carlo reconstruction with Kelvin dampers serves as a reference.
 
 ## 3.5 Stage 3: change diagnosis
 
-For each record, seven model classes are compared by their evidence (Table 4). All share the frame shape identified on 2011-03-09, with the frame damping as a nuisance parameter. The first-story damper contribution is scaled by an efficiency $\eta$ (uniform on [0, 1.5]) relative to the amplitude-matched pre-earthquake record, and the frame stiffness is scaled globally ($s_k$) or separately for stories 1–2 ($s_L$, base to fourth floor) and stories 3–7 ($s_U$, fourth floor to roof), with log-uniform priors. C0 assumes no change, C1 changes only $\eta$, C2 only $s_k$, C3 removes the first-story dampers and scales $s_k$, C4 estimates $\eta$ and $s_k$, and C5 and C6 estimate $s_L$ and $s_U$ with $\eta$ free (C5) or zero (C6). The fourth- and eighth-floor accelerations and the seventh-story deformation are used, and the upper-story dampers follow the law measured by the eighth-story damper in the same record. Stage 3 uses the linear Kelvin law, whose complex stiffness in the first-mode band lies within 0.95–1.11 times that of the SLS fits (Section S3).
+For each record, seven model classes are compared by their evidence. All share the frame shape identified on 2011-03-09, with the frame damping as a nuisance parameter. The first-story damper contribution is scaled by an efficiency $\eta$ (uniform on [0, 1.5]) relative to the amplitude-matched pre-earthquake record, and the frame stiffness is scaled globally ($s_k$) or separately for stories 1–2 ($s_L$, base to fourth floor) and stories 3–7 ($s_U$, fourth floor to roof), with log-uniform priors. C0 assumes no change, C1 changes only $\eta$, C2 only $s_k$, C3 removes the first-story dampers and scales $s_k$, C4 estimates $\eta$ and $s_k$, and C5 and C6 estimate $s_L$ and $s_U$ with $\eta$ free (C5) or zero (C6). The fourth- and eighth-floor accelerations and the seventh-story deformation are used, and the upper-story dampers follow the law measured by the eighth-story damper in the same record. Stage 3 uses the linear Kelvin law, whose complex stiffness in the first-mode band lies within 0.95–1.11 times that of the SLS fits (Section S3).
 
-Stories 3–7 are also identified as a substructure driven by the measured fourth-floor acceleration [@koh1991] (Figure 5b). It contains no first-story damper and is insensitive to the base and soil, so a stiffness change identified in it cannot be caused by the loss of the first-story dampers or by soil–structure interaction (Section S6).
+Stories 3–7 are also identified as a substructure driven by the measured fourth-floor acceleration [@koh1991] (Figure 4b). It contains no first-story damper and is insensitive to the base and soil, so a stiffness change identified in it cannot be caused by the loss of the first-story dampers or by soil–structure interaction (Section S6).
 
 To separate amplitude dependence from permanent change, each record is divided into 20-s windows (10-s step) with significant response, and the stiffness factor is estimated in each window with the initial state eliminated by least squares. The window estimates $y_w=\ln s_{k,w}$, with posterior standard deviations $s_w$, are modelled hierarchically [@behmanesh2015;@song2019] as
 
-$$y_w=a+b\ln A_w+g\,\mathbb{1}_{\mathrm{post}}+u_e+\epsilon_w,\qquad u_e\sim\mathcal N(0,\tau^2),\quad \epsilon_w\sim\mathcal N(0,s_w^2+\sigma^2) \qquad (5)$$
+$$y_w=a+b\ln A_w+g\,\mathbb{1}_{\mathrm{post}}+u_e+\epsilon_w,\qquad u_e\sim\mathcal N(0,\tau^2),\quad \epsilon_w\sim\mathcal N(0,s_w^2+\sigma^2) \qquad (6)$$
 
 where $A_w$ is the RMS eighth-floor acceleration of the window and $u_e$ an event random effect. The slope $b$ describes the amplitude dependence of the effective stiffness, and $\exp(g)$ is the post-to-pre stiffness ratio at equal amplitude. The posterior is sampled by Metropolis-within-Gibbs (Section S6). The assumption of parameters constant within a record is checked by a joint state–parameter Kalman tracker (Section S7).
 
 ## 3.6 Stage 4: predictive validation
 
-In blind cross-event predictions, the posterior of the best class identified on a source record predicts a target record from its base acceleration alone; the pre-earthquake model applied to the post-earthquake records serves as a wrong-hypothesis control. The conventional predictive interval (M0) adds a prediction error at the source error level to the posterior samples and treats the stiffness as constant. In the proposed construction (M3), the stiffness factors are perturbed segment by segment according to the amplitude law, a new-event effect and the within-record scatter of Eq. (5) refitted without the target record [@behmanesh2015;@sedehi2019;@sargsyan2015]. All error scales are calibrated on the source record. The constructions are compared by the coverage of their 90% intervals and the interval score [@gneiting2007] (Section S9). Robustness checks and the NS direction are described in Sections S10–S11.
+In blind cross-event predictions, the posterior of the best class identified on a source record predicts a target record from its base acceleration alone; the pre-earthquake model applied to the post-earthquake records serves as a wrong-hypothesis control. The conventional predictive interval (M0) adds a prediction error at the source error level to the posterior samples and treats the stiffness as constant. In the proposed construction (M3), the stiffness factors are perturbed segment by segment according to the amplitude law, a new-event effect and the within-record scatter of Eq. (6) refitted without the target record [@behmanesh2015;@sedehi2019;@sargsyan2015]. All error scales are calibrated on the source record. The constructions are compared by the coverage of their 90% intervals and the interval score [@gneiting2007] (Section S9). Robustness checks and the NS direction are described in Sections S10–S11.
