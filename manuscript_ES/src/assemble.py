@@ -66,8 +66,10 @@ for fn in ("part1.md", "part2.md"):
 print("short captions applied")
 
 # ---- ES layout: the two within-record tracking figures are set narrower so that they share a page with text
-WIDTH = {"fig_v4_tracking_EW.png": "5.2in", "fig_v4_tracking_NS.png": "5.2in", "fig_v4_validation.png": "6.1in"}
-t = (H / "part2.md").read_text()
-for fn_, w in WIDTH.items():
-    t = re.sub(r"(\(figures/" + re.escape(fn_) + r"\))\{width=[^}]*\}", r"\1{width=" + w + "}", t)
-(H / "part2.md").write_text(t)
+WIDTH = {"fig_v4_tracking_EW.png": "5.2in", "fig_v4_tracking_NS.png": "5.2in", "fig_v4_validation.png": "5.8in"}
+WIDTH.update({"fig1_combined.png": "5.0in", "fig_v4_model.png": "5.4in", "fig_v3_mainshock.png": "5.8in", "fig_v3_mainshock_history.png": "5.8in", "fig_ident_fit_0309_2x2.png": "5.8in", "fig_mainshock_demand.png": "5.8in", "fig_v4_tracking_synthetic.png": "5.8in", "fig_v3_hierarchical.png": "5.8in", "fig_v4_sensitivity.png": "5.8in", "fig_review_eta_zeta.png": "5.8in"})
+for part in ("part1.md", "part2.md"):
+    t = (H / part).read_text()
+    for fn_, w in WIDTH.items():
+        t = re.sub(r"(\((?:figures|media)/" + re.escape(fn_) + r"\))\{width=[^}]*\}", r"\1{width=" + w + "}", t)
+    (H / part).write_text(t)

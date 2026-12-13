@@ -106,7 +106,7 @@
 "CALB_NPAIR": "26",
 "CALB_NWRONG": "10",
 "CALB_SEED": "coverage 0.88, interval score 1.84, median NRMSE 0.42",
-"TABLE_CALIB": "| Construction | Coverage (min) | Width | Interval score | Median NRMSE | Coverage, controls | Interval score, controls |\n|-------------------|----------|-------|---------|---------|---------|---------|\n| Conventional | 0.69 (0.41) | 0.77 | 3.14 | 0.46 | 0.44 | 11.1 |\n| Proposed (embedded variability) | 0.89 (0.61) | 1.27 | 1.88 | 0.43 | 0.56 | 7.5 |",
+"TABLE_CALIB": "| Construction | Coverage (min) | Width | Interval score | Median NRMSE | Coverage, controls | Interval score, controls |\n|-------------------|----------|-------|---------|---------|---------|---------|\n| Conventional | 0.69 (0.41) | 0.77 | 3.14 | 0.46 | 0.44 | 11.1 |\n| Embedded variability | 0.89 (0.61) | 1.27 | 1.88 | 0.43 | 0.56 | 7.5 |",
 "V12_NR": "0.20–0.27 EW, 0.37–0.59 NS",
 "V12_COV": "0.88–0.94 EW, 0.86–0.96 NS",
 "V12W_NR": "1.10 EW, 1.02 NS",

@@ -49,7 +49,7 @@ Section 2 describes the building and the data, Section 3 the methods and Section
 
 The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Four oil dampers per story and direction are installed through chevron braces (Figure 1b, c). They are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 1d). A first-story damper has a piston stroke of 16 mm and a cushion of 8 mm, so an allowable deformation of 24 mm, and a nominal force capacity of 200 kN; an upper-story damper has 8 + 5 = 13 mm and 100 kN. The design maximum forces used to size the orifices were 300 and 200 kN, and the force ratios in this paper refer to the nominal capacities. Forced-vibration tests show that the dampers raise the first frequency by only about 7% at very small amplitude [@r44].
 
-![Figure 1. The building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) oil damper (adapted from [@r44]).](media/fig1_combined.png){width=6.5in}
+![Figure 1. The building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) oil damper (adapted from [@r44]).](media/fig1_combined.png){width=5.0in}
 
 ## 2.2 Damage after the 2011 GEJE
 
@@ -87,7 +87,7 @@ where $\mathbf{x}$ is the displacement relative to the base, $\mathbf{M}=\mathrm
 
 $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
-![Figure 4. (a) Shear model with dampers and sensors; (b) upper substructure driven by the fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
+![Figure 4. (a) Shear model with dampers and sensors; (b) upper substructure driven by the fourth-floor acceleration.](figures/fig_v4_model.png){width=5.4in}
 
 ## 3.3 Stage 0: device state and damper law
 
