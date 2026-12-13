@@ -1,5 +1,5 @@
 ---
-title: "Bayesian Forensic Assessment of Stroke-Limited Oil-Damper Failure and Distributed Stiffness Loss in a Steel Building during the 2011 Great East Japan Earthquake"
+title: "Bayesian Forensic Assessment of Oil-Damper Failure and Effective Stiffness Loss during the 2011 Great East Japan Earthquake"
 ---
 
 ::: {custom-style="Author"}
