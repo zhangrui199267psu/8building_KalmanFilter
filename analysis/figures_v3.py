@@ -56,7 +56,7 @@ ax[0].set_xticks(range(len(classes))); ax[0].set_xticklabels([c.split(" ", 1)[0]
 ax[0].set_yscale("symlog", linthresh=10); ax[0].set_ylim(-2000, 0)
 ax[0].set_yticks([0, -5, -10, -100, -1000]); ax[0].set_yticklabels(["0", "−5", "−10", "−100", "−1000"])
 ax[0].axhline(-5, color="k", lw=0.5, ls=":")
-ax[0].set_ylabel("log evidence − best"); ax[0].legend(fontsize=6, loc="lower left", ncol=2)
+ax[0].set_ylabel("log evidence − best"); ax[0].legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3)
 ax[0].set_title("(a) model classes", fontsize=8)
 for j, e in enumerate(EVM):
     p = M[e]["classes"]["C4 eta, sk"]["post"]["eta"]
@@ -73,7 +73,7 @@ for j, e in enumerate(EVM):
                    fmt="o", color="tab:green", ms=4, label="stories 3–7 ($s_U$, substructure)" if j == 0 else None)
 ax[2].axhline(1, color="k", lw=0.6, ls="--")
 ax[2].set_xticks(range(len(EVM))); ax[2].set_xticklabels([e[2:] for e in EVM], rotation=40, fontsize=7)
-ax[2].set_ylabel("stiffness factor"); ax[2].set_ylim(0.7, 1.17); ax[2].legend(fontsize=5.5, loc="upper right"); ax[2].set_title("(c) localisation", fontsize=8)
+ax[2].set_ylabel("stiffness factor"); ax[2].set_ylim(0.7, 1.2); ax[2].legend(fontsize=5.5, loc="lower left"); ax[2].set_title("(c) localisation", fontsize=8)
 fig.tight_layout(); fig.savefig(FIG / "fig_v3_model_classes.png"); plt.close(fig)
 
 # ------------------------------------------------ item 2: hierarchical amplitude model
@@ -89,7 +89,7 @@ for post, c, lab in [(0, "k", "pre-earthquake"), (1, "tab:red", "post-earthquake
     ax[0].plot(xa, np.median(curves, 0), color=c, lw=1, label=f"{lab} (posterior median)")
     ax[0].fill_between(xa, np.percentile(curves, 2.5, 0), np.percentile(curves, 97.5, 0), color=c, alpha=0.15)
 ax[0].set_xscale("log"); ax[0].set_xlabel("8F RMS acceleration in window (m/s²)"); ax[0].set_ylabel("frame-stiffness factor $s_k$")
-ax[0].legend(fontsize=5.5, ncol=2); ax[0].set_title("(a) window estimates and hierarchical fit", fontsize=8)
+ax[0].set_ylim(0.55, 1.22); ax[0].legend(fontsize=5.5, ncol=3, loc="lower center"); ax[0].set_title("(a) window estimates and hierarchical fit", fontsize=8)
 ax[1].hist(np.exp(S[:, 2]), bins=50, color="tab:red", alpha=0.7, density=True)
 ax[1].set_xlabel("post / pre stiffness ratio $\\exp(g)$"); ax[1].set_ylabel("posterior density")
 ax[1].set_title("(b) shift at equal amplitude", fontsize=8)
