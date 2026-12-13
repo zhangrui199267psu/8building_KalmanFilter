@@ -12,7 +12,7 @@ from bldg.hier import window_estimates, hierarchical, hierarchical_status
 
 R = json.load(open("results/results.json"))
 K_REF = np.array(R["ident"]["2011-03-09"]["k_story"])
-EVENTS = {"2010-06-13": "pre", "2011-03-09": "pre", "2011-03-24": "post", "2011-04-07": "post"}
+EVENTS = {"2003-05-26": "pre", "2010-06-13": "pre", "2011-03-09": "pre", "2011-03-24": "post", "2011-04-07": "post"}
 WIN = {"20s_overlap": (20.0, 10.0), "20s_nonoverlap": (20.0, 20.0), "10s_nonoverlap": (10.0, 10.0), "30s_nonoverlap": (30.0, 30.0)}
 
 

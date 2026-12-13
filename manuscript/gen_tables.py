@@ -307,3 +307,83 @@ for k, l in lab:
                 f"{100 * v['P_consistent']:.1f}% | {v['t_rup1_s'][1]:.1f} |")
 T["TABLE_MS_SENS"] = "\n".join(rows)
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+
+# ======================================================== 2003 record, damper ageing, long-term frequency
+EVR = {r["event"]: r for r in R["events"]}
+T["SENS_CORR03"] = f"{EVR['2003-05-26']['corr_u1_x4']:.2f}"
+AG = json.load(open(A / "item14_ageing.json"))
+E1, E8 = AG["EW_1F"], AG["EW_8F"]
+T["AGE_U03"] = f"{E1['peaks']['2003-05-26']['u_mm']:.0f}"; T["AGE_F03"] = f"{E1['peaks']['2003-05-26']['F_kN']:.0f}"
+T["AGE_U09"] = f"{E1['peaks']['2011-03-09']['u_mm']:.0f}"; T["AGE_F09"] = f"{E1['peaks']['2011-03-09']['F_kN']:.0f}"
+T["AGE_C03"] = f"{E1['kelvin']['2003-05-26']['cd'] / 1e3:.0f}"; T["AGE_C09"] = f"{E1['kelvin']['2011-03-09']['cd'] / 1e3:.0f}"
+T["AGE_K03"] = f"{E1['kelvin']['2003-05-26']['kd'] / 1e6:.1f}"; T["AGE_K09"] = f"{E1['kelvin']['2011-03-09']['kd'] / 1e6:.1f}"
+T["AGE_C803"] = f"{E8['kelvin']['2003-05-26']['cd'] / 1e3:.0f}"; T["AGE_C809"] = f"{E8['kelvin']['2011-03-09']['cd'] / 1e3:.0f}"
+T["AGE_BLIND"] = f"{E1['ageing_SLS']['blind_0309_from_2003_nrmse']:.2f}"; T["AGE_OWN"] = f"{E1['ageing_SLS']['own_0309_nrmse']:.2f}"
+T["AGE_LNB"] = f"{E1['ageing_K']['lnB_separate_vs_shared']:.0f}–{E1['ageing_SLS']['lnB_separate_vs_shared']:.0f}"
+W1 = [w["kd"] for w in E1["windows"] if w["event"] in ("2003-05-26", "2011-03-09") and w["peak_mm"] >= 5]
+T["AGE_KWIN"] = f"{min(W1) / 1e6:.1f}–{max(W1) / 1e6:.1f}"
+LM = AG["lost_motion"]
+T["LM_GAP"] = f"{LM['NS_2011-03-09_22-70s']['g_mm']:.0f}"
+T["LM_NR"] = f"{LM['NS_2011-03-09_22-70s']['nrmse_gap']:.2f}"; T["LM_NR0"] = f"{LM['NS_2011-03-09_22-70s']['nrmse_nogap']:.2f}"
+H2 = json.load(open(A / "item2_hier.json"))
+P2 = H2["posterior"]
+T["HIER_NWIN"] = str(len(H2["windows"]))
+for n, k in (("2003-05-26", "HIER_U03"), ("2010-06-13", "HIER_U10"), ("2011-03-09", "HIER_U09")):
+    T[k] = f"{100 * P2['u_' + n]['mean']:+.1f}".replace("-", "−")
+S2 = np.load(A / "item2_hier_samples.npy")
+_b, _g = S2[:, 1], S2[:, 2]
+pc = lambda v: [float(np.percentile(v, q)) for q in (50, 2.5, 97.5)]
+fd = pc(100 * (1 - np.sqrt(np.exp(_g))))
+fa = pc(100 * (1 - np.exp(_b * np.log(1.9))))
+ft = pc(100 * (1 - np.sqrt(np.exp(_g + _b * np.log(1.9))) * (1 - 0.018)))
+T["HIER_FD"] = f"{fd[0]:.0f}"; T["HIER_FD_LO"] = f"{fd[1]:.0f}"; T["HIER_FD_HI"] = f"{fd[2]:.0f}"
+T["HIER_AMPK"] = f"{fa[0]:.0f}"; T["HIER_AMPF"] = f"{fa[0] / 2:.1f}"
+T["HIER_FT"] = f"{ft[0]:.0f}"; T["HIER_FT_LO"] = f"{ft[1]:.0f}"; T["HIER_FT_HI"] = f"{ft[2]:.0f}"
+LT = json.load(open(A / "item16_longterm.json"))
+F = LT["fits"]
+rep = [r for r in LT["rows"] if r["group"] == "repaired" and r["dir"] == "EW"]
+T["LT_N"] = str(len(rep)); T["LT_AMIN"] = f"{min(r['a8_gal'] for r in rep):.0f}"; T["LT_AMAX"] = f"{max(r['a8_gal'] for r in rep):.0f}"
+T["LT_FPRE"] = f"{F['EW_pre']['f_at_30gal']:.3f}"; T["LT_FAFT"] = f"{F['EW_after_2011']['f_at_30gal']:.3f}"; T["LT_FREP"] = f"{F['EW_repaired']['f_at_30gal']:.3f}"
+_rng = np.random.default_rng(0)
+def _rec(d, k=""):
+    g = lambda n: _rng.normal(F[f"{d}_{n}{k}"]["f_at_30gal"], F[f"{d}_{n}{k}"]["f_at_30gal_sd"], 200000)
+    p, a, r = g("pre"), g("after_2011"), g("repaired"); ok = p > a
+    return np.percentile(((r - a) / (p - a))[ok], [50, 5, 95]), 100 * (1 - np.median(r / p)), float((r < p).mean())
+(rm, rlo, rhi), dfe, pe = _rec("EW"); (rmc, _, _), dfec, _ = _rec("EW", "_coarse"); (_, _, _), dfn, pn = _rec("NS")
+T["LT_DEF"] = f"{min(dfe, dfec):.0f}–{max(dfe, dfec):.0f}"; T["LT_PDEF"] = f"{pe:.3f}"
+T["LT_REC"] = f"{100 * rm:.0f}"; T["LT_REC_LO"] = f"{100 * rlo:.0f}"; T["LT_REC_HI"] = f"{100 * rhi:.0f}"; T["LT_REC_C"] = f"{100 * rmc:.0f}"
+T["LT_DEFNS"] = f"{dfn:.0f}"; T["LT_PNS"] = f"{pn:.2f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+AG = json.load(open(A / "item14_ageing.json"))
+EPH = AG["energy_phase"]
+T["AGE_E03"] = f"{EPH['EW_1F_2003-05-26']['E_kJ']:.1f}"; T["AGE_E09"] = f"{EPH['EW_1F_2011-03-09']['E_kJ']:.1f}"
+T["AGE_PH03"] = f"{EPH['EW_1F_2003-05-26']['phase_deg']:.0f}"; T["AGE_PH09"] = f"{EPH['EW_1F_2011-03-09']['phase_deg']:.0f}"
+NB = AG["NS_1F"]["window_bins"]["5-10mm"]
+T["NSB_C03"] = f"{NB['2003-05-26']['cd_med'] / 1e3:.0f}"; T["NSB_C10"] = f"{NB['2010-06-13']['cd_med'] / 1e3:.0f}"; T["NSB_N10"] = str(NB['2010-06-13']['n'])
+T["NSB_C09"] = f"{NB['2011-03-09']['cd_med'] / 1e3:.0f}"
+T["NS_PH03"] = f"{EPH['NS_1F_2003-05-26']['phase_deg']:.0f}"; T["NS_PH10"] = f"{EPH['NS_1F_2010-06-13']['phase_deg']:.0f}"; T["NS_PH09"] = f"{EPH['NS_1F_2011-03-09']['phase_deg']:.0f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+RHJ = json.load(open(A / "review_hier.json"))
+_r = lambda L, i: f"{min(x[i] for x in L):.2f}–{max(x[i] for x in L):.2f}"
+_W = [RHJ["windows"][w]["pooled"]["ratio"] for w in ("10s_nonoverlap", "20s_nonoverlap", "30s_nonoverlap")]
+_H = [v["pooled"]["ratio"] for v in RHJ["hyperprior"].values()]
+_L = {k.split(" without ")[1]: v["pooled"]["ratio"] for k, v in RHJ["leave_one_out"].items() if k.startswith("20s_overlap")}
+T["RH_WIN"] = _r(_W, 1); T["RH_WIN_UB"] = _r(_W, 2); T["RH_HP"] = _r(_H, 1); T["RH_HP_UB"] = _r(_H, 2)
+T["RH_LOO"] = _r(list(_L.values()), 1)
+T["RH_LOO_PRE_UB"] = _r([v for k, v in _L.items() if k < "2011-03-11"], 2); T["RH_LOO_POST_UB"] = _r([v for k, v in _L.items() if k > "2011-03-11"], 2)
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+
+# --- 2003 model classes (Stage 3) ---
+def _ms03(MM):
+    c = MM["2003-05-26"]["classes"]; zb = max(v["logZ"] for v in c.values())
+    loss = [zb - c[k]["logZ"] for k in c if k.startswith(("C3", "C6"))]
+    best = max(c, key=lambda k: c[k]["logZ"])
+    return loss, best, c
+_l, _b, _c = _ms03(M)
+T["MS03_LOSS"] = f"{min(_l):.0f}–{max(_l):.0f}"
+T["MS03_BEST"] = _b.split()[0]
+T["MS03_SK"] = f"{_c[_b]['post']['sk']['mean']:.2f}" if "sk" in _c[_b]["post"] else "n/a"
+T["MS03_SU"] = f"{M['2003-05-26']['upper']['sU_mean']:.2f}"
+_l, _b, _c = _ms03(MN)
+T["MS03_LOSSNS"] = f"{min(_l):.0f}–{max(_l):.0f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

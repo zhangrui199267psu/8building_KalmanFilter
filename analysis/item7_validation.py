@@ -16,9 +16,9 @@ from bldg.modelsel import Problem, run_class
 R = json.load(open("results/results.json"))
 K_REF = np.array(R["ident"]["2011-03-09"]["k_story"])
 M = json.load(open("results/item15_modelsel.json"))
-REF1F = {"2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
+REF1F = {"2003-05-26": "2003-05-26", "2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
 EV = {n: load_event(n) for n in REF1F}
-K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2010-06-13", "2011-03-09"]}
+K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2003-05-26", "2010-06-13", "2011-03-09"]}
 K7 = {n: fit_kelvin(EV[n].u7, EV[n].f7) for n in EV}
 CH = ("a4", "a8", "u7")
 rng = np.random.default_rng(5)
@@ -87,7 +87,9 @@ def self_nrmse(ev_name, cls):
 
 res = {"cross": [], "loso": {}}
 best = {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
-pairs = [("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
+best["2003-05-26"] = max(M["2003-05-26"]["classes"], key=lambda c: M["2003-05-26"]["classes"][c]["logZ"])
+pairs = [("2003-05-26", "2011-03-09"), ("2011-03-09", "2003-05-26"), ("2003-05-26", "2010-06-13"), ("2003-05-26", "2011-04-07"),
+         ("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
          ("2011-03-09", "2011-04-07"), ("2010-06-13", "2011-03-24")]          # last two: pre-model -> post record (wrong hypothesis)
 self_fit = {n: self_nrmse(n, best[n]) for n in EV}
 for src, tgt in pairs:

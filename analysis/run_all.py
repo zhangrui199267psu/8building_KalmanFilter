@@ -272,7 +272,8 @@ for i, n in enumerate(["2011-03-09", "2011-04-07"]):
 yrs = [r["event"] for r in rows]
 ax[2].plot(range(len(yrs)), [r["u1_offset_mm"] for r in rows], "o-k", ms=3, label="1F damper residual deformation (mm)")
 ax[2].plot(range(len(yrs)), [r["F1_offset_kN"] for r in rows], "s--", color="tab:red", ms=3, label="1F force-channel offset (kN)")
-ax[2].axvline(2.5, color="gray", ls=":"); ax[2].text(2.55, -150, "3/11", fontsize=7)
+_i311 = sum(1 for n in events if n < "2011-03-11") - 0.5
+ax[2].axvline(_i311, color="gray", ls=":"); ax[2].text(_i311 + 0.05, -150, "3/11", fontsize=7)
 ax[2].set_xticks(range(len(yrs))); ax[2].set_xticklabels([y[2:] for y in yrs], rotation=60, fontsize=6)
 ax[2].set_ylabel("offset (mm or kN)")
 ax[2].legend(fontsize=5.5, loc="lower left"); ax[2].set_title("(c) static sensor offsets", fontsize=8)

@@ -19,19 +19,23 @@ from bldg import discrepancy as DQ
 B = 200
 VARIANT = sys.argv[1] if len(sys.argv) > 1 else "v2"      # v1: pooled slope, no clipping; v2: status slopes + clipping
 import os
+OFF = int(os.environ.get("SEED_OFFSET", "0"))              # seed repetition (results/item13_calibrated_seedB*: SEED_OFFSET=10)
 DIR = os.environ.get("DIR", "EW"); SUF = "" if DIR == "EW" else "_NS"
 R = json.load(open("results/results.json"))
 K_REF = np.array(R["ident"]["2011-03-09"]["k_story"]) if DIR == "EW" else np.array(json.load(open("results/item9_ns.json"))["k_ref"])
 MS = json.load(open(f"results/item15_modelsel{SUF}.json"))
 HW = json.load(open(f"results/item2_hier{SUF}.json"))["windows"]
-REF1F = {"2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
+REF1F = {"2003-05-26": "2003-05-26", "2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
 EV = {n: load_event(n, direction=DIR) for n in REF1F}
-K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2010-06-13", "2011-03-09"]}
+K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2003-05-26", "2010-06-13", "2011-03-09"]}
 K7 = {n: fit_kelvin(EV[n].u7, EV[n].f7) for n in EV}
 CH = ("a4", "a8", "u7")
 BEST = {e: max(v["classes"], key=lambda c: v["classes"][c]["logZ"]) for e, v in MS.items()} if DIR == "NS" else \
     {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
-PAIRS = [("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
+BEST.setdefault("2003-05-26", max(MS["2003-05-26"]["classes"], key=lambda c: MS["2003-05-26"]["classes"][c]["logZ"]))
+# pairs with the 2003-05-26 record (8 years apart; 2003 -> 2011-04-07 is a wrong-hypothesis control)
+PAIRS = [("2003-05-26", "2011-03-09"), ("2011-03-09", "2003-05-26"), ("2003-05-26", "2010-06-13"), ("2003-05-26", "2011-04-07"),
+         ("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
          ("2011-03-09", "2011-04-07"), ("2010-06-13", "2011-03-24")]
 POST = lambda e: e > "2011-03-11"
 
@@ -112,7 +116,7 @@ if __name__ == "__main__":
     # source self-predictions -> calibration of every method on the source only
     cal, selfn = {}, {}
     for src in sorted({p[0] for p in PAIRS}):
-        P, Yc, Ye = predict_all(src, src, seed=1)
+        P, Yc, Ye = predict_all(src, src, seed=1 + OFF)
         cc, ce = base_sds(Yc); ec, ee = base_sds(Ye)
         cal[src] = {"M1": [], "M2": [], "M3": [], "M4": []}; selfn[src] = []
         for j in range(3):
@@ -125,7 +129,7 @@ if __name__ == "__main__":
         print("calibrated on", src, {k: np.round(v, 2).tolist() for k, v in cal[src].items()}, "self NRMSE", np.round(selfn[src], 3).tolist(), flush=True)
     out = {"pairs": [], "calibration": cal, "self_nrmse": selfn}
     for src, tgt in PAIRS:
-        P, Yc, Ye = predict_all(src, tgt, seed=2)
+        P, Yc, Ye = predict_all(src, tgt, seed=2 + OFF)
         cc, ce = base_sds(Yc); ec, ee = base_sds(Ye)
         row = {"source": src, "target": tgt, "wrong_hypothesis": POST(src) != POST(tgt),
                "amp_ratio": EV[tgt].peaks["a8_gal"] / EV[src].peaks["a8_gal"], "scores": {}}

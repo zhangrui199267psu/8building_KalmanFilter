@@ -10,7 +10,7 @@ DIR = sys.argv[1] if len(sys.argv) > 1 else "EW"
 SUF = "" if DIR == "EW" else "_NS"
 R = json.load(open("results/results.json"))
 K_REF = np.array(R["ident"]["2011-03-09"]["k_story"]) if DIR == "EW" else np.array(json.load(open("results/item9_ns.json"))["k_ref"])
-EVENTS = {"2010-06-13": "pre", "2011-03-09": "pre", "2011-03-24": "post", "2011-04-07": "post"}
+EVENTS = {"2003-05-26": "pre", "2010-06-13": "pre", "2011-03-09": "pre", "2011-03-24": "post", "2011-04-07": "post"}
 rows = []
 for name, st in EVENTS.items():
     e = load_event(name, direction=DIR)

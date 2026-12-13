@@ -73,3 +73,24 @@ New module: `bldg/tracking.py`. `figures_v3.py` also draws `figures/fig_v4_*.png
 | `item13_hier_status.py` | hierarchical model with state-specific amplitude slopes → `results/item13_hier_status.json` |
 
 New module: `bldg/discrepancy.py` (time-varying simulation, interval construction and scores). `bldg/tracking.py` gained the strong-tracking option, the GLR detection pass (`detect_and_smooth`), AR(1) discrepancy states and channel selection; `bldg/hier.py` gained `hierarchical_status`.
+
+## Additional records: 2003 and 2011–2017 (v6)
+
+`Data_Building10_add.zip` holds records that were not in `Data_Building10.zip`:
+
+| File | Content |
+|---|---|
+| `030526.csv` | 2003-05-26, full 16 channels, 200 Hz, 300 s (third pre-earthquake record with damper channels) |
+| `110725.csv`, `110731.csv` | 2011-07-25 and 2011-07-31 aftershocks, 16-ch system decimated to 100 Hz; 1F damper channels flat, 8F damper channels working |
+| `140206.csv` … `141120.csv` | 2014 records, 16-ch system at 100 Hz; accelerations only (damper channels not functional) |
+| `161112/` … `170228/` | 2016-11 to 2017-02, new 12-ch system (1F/3F/6F/8F × NS/EW/UD, 100 Hz), one ASCII file per channel |
+
+`bldg/io.py` adds 2003-05-26 to `EVENTS` (status "pre") and reads the long-term records with `load_accel(name)` (`LONGTERM`). In 2003 all four damper deformation channels had static offsets of 6–10 mm (earlier transducer zero); only the dynamic parts are used.
+
+| Script | Output |
+|---|---|
+| `item14_ageing.py`, `item14b_energy.py` | damper ageing 2003 vs 2010 vs 2011-03-09 (Kelvin/SLS fits, matched-amplitude windows, shared-vs-separate evidence, blind 2003 → 2011-03-09 force prediction, energy and phase, lost-motion gap fits) → `results/item14_ageing.json` |
+| `item16_longterm.py` | first-mode frequency of all records 2003–2017 (EW, NS) at 0.024 Hz and 0.049 Hz resolution, power-law fits per group (pre, 2011 aftershocks, after repair) → `results/item16_longterm.json` |
+| `item17_2003.py [EW\|NS]` | Stage 3 model classes and upper substructure for 2003, merged into `results/item15_modelsel[_NS].json` |
+
+`item2.py`, `review_hier.py`, `item7_validation.py` and `item13_calibrated.py` include the 2003 record (hierarchical model windows; blind pairs 2003 ↔ 2011-03-09, 2003 → 2010-06-13, and the control 2003 → 2011-04-07). `item13_calibrated.py` takes `SEED_OFFSET=10` for the seed repetition (`seedB`).
