@@ -94,3 +94,5 @@ New module: `bldg/discrepancy.py` (time-varying simulation, interval constructio
 | `item17_2003.py [EW\|NS]` | Stage 3 model classes and upper substructure for 2003, merged into `results/item15_modelsel[_NS].json` |
 
 `item2.py`, `review_hier.py`, `item7_validation.py` and `item13_calibrated.py` include the 2003 record (hierarchical model windows; blind pairs 2003 ↔ 2011-03-09, 2003 → 2010-06-13, and the control 2003 → 2011-04-07). `item13_calibrated.py` takes `SEED_OFFSET=10` for the seed repetition (`seedB`).
+
+`item14_figure.py` draws the ageing and lost-motion figure (manuscript Figure 7, both versions) from the records and `results/item14_ageing.json`: (a) EW first-story loops of 2003-05-26 and 2011-03-09; (b) NS first-story loops of the foreshock before and from 15 s; (c) NS damping coefficient in 5-s windows against window peak deformation.
