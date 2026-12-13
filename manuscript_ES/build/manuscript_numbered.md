@@ -35,12 +35,11 @@ Three questions remain open. First, the mainshock demand on the dampers has only
 
 System identification provides the tools: Kalman filter (KF)-based estimation of known damper models [19–23], unknown-input formulations for unknown damper forces [24–34], adaptive filters that reduce the sensitivity to the noise covariances [35–47], Bayesian model updating [48] with model-class selection by the evidence [49,50], hierarchical formulations for amplitude-dependent parameters [51,52], substructure identification from measured interface motion [53] and treatments of correlated prediction errors [54]. Maxwell-type models with series stiffness are the accepted baseline for oil and viscous dampers [55], and end-stroke impact makes their failure brittle [56,57]. These tools have not been combined for a damped building with incomplete records.
 
-This paper combines them in a staged Bayesian assessment of the Sendai building. Its contributions are as follows:
+This paper combines them in a staged Bayesian assessment of the Sendai building. Its contributions answer the three open questions in turn:
 
-1. The mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation with contact and rupture, conditioned on the observed damage.
+1. The stroke-limited failure of the first-story dampers is reconstructed. The design damper law is checked against in-service forces, the dampers are shown to have entered their cushion zone in the foreshock, and the mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation conditioned on the observed damage.
 2. Damper loss and stiffness change are separated by model-class selection, a hierarchical amplitude-dependent model and an upper substructure, which overturns the earlier attribution of the frequency drop to the damper failure.
-3. The design damper law is checked against in-service force measurements, and the first-story dampers are shown to have entered their cushion zone in the foreshock.
-4. Blind cross-event predictions whose intervals embed the stiffness variability between events are shown to be calibrated on a full-scale building.
+3. Blind cross-event predictions whose intervals embed the stiffness variability between events are shown to be calibrated on a full-scale building.
 
 Section 2 describes the building and the data, Section 3 the methods and Section 4 the results; Section 5 discusses them and Section 6 concludes.
 
