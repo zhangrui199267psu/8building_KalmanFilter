@@ -32,3 +32,13 @@ At similar amplitude the EW frequency fell from 0.891 Hz (2003) to 0.865 Hz (200
 ## Records available but not yet analysed
 - 2005-08-16 (file 050816-02, raw counts) - could be calibrated against the 2010-06-13 raw/converted pair.
 - 2012-12-07 and 2013-08-04 (processed text and plots only).
+
+## 2005-08-16 and 2012-12-07 records (analysed)
+
+- The file previously used as "2005-08-16" (050816-01.csv) was a ~1 cm/s² aftershock of 2005-08-17; replaced by the real record (050816.csv, base 110 cm/s², 1F damper 18 mm / 55 kN). Glitches on both 8F accelerometers (46.5, 49.3, 50.6 s) are interpolated.
+- 2005: EW f1 0.854 Hz against 0.866 Hz in 2003 at the same 8F peak (~157 cm/s²). Model classes: dampers intact (no-damper classes 33–37 log units below best in EW, 108 in NS), frame stiffer than the 2011-03-09 reference (s_k 1.06). Hierarchical event effect +2.0%.
+- 2005 damper coefficients are 10–30% lower than in 2003 and 2011 in all four measured dampers (EW 1F c 327 vs 372 kN·s/m), with the same channel lags and no lost motion; possibly the summer temperature (only August record). Reported as record-to-record variation, not ageing.
+- 2012-12-07 (no first-story devices): EW f1 0.749 Hz, equal to the 2011-aftershock relation at that amplitude (0.752 Hz). Hierarchical event effect +0.6% (post state).
+- 2012 blind test of the model classes: without the frame-damping bound, eta is 0.67 (EW) and 1.02 (NS), with frame damping 0.4% and 0.2%. With the bound, NS selects C6 (eta < 0.09). In EW a free factor on the refurbished 3F/4F dampers (2.0 x the 8F law) gains 56 log units and leaves eta 0.26 with frame damping 0.2%. Hence eta up to ~0.25 can arise with no device.
+- 2013-08-04 (after the bearings): EW f1 0.808 Hz at 36 cm/s²; included in the post-repair group (now 2013–2017).
+- Not done: the validation pairs were not extended to 2005/2012.
