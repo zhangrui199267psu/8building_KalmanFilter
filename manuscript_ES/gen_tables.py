@@ -387,3 +387,19 @@ T["MS03_SU"] = f"{M['2003-05-26']['upper']['sU_mean']:.2f}"
 _l, _b, _c = _ms03(MN)
 T["MS03_LOSSNS"] = f"{min(_l):.0f}–{max(_l):.0f}"
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+
+# --- 2003 validation pairs ---
+_r = lambda L, i: (lambda a, b: a if a == b else f"{a}–{b}")(f"{min(x[i] for x in L):.2f}", f"{max(x[i] for x in L):.2f}")
+T["RH_WIN"] = _r(_W, 1); T["RH_WIN_UB"] = _r(_W, 2); T["RH_HP"] = _r(_H, 1); T["RH_HP_UB"] = _r(_H, 2)
+def _p03(fn, M):
+    P = [p for p in json.load(open(A / fn))["pairs"] if {p["source"], p["target"]} == {"2003-05-26", "2011-03-09"}]
+    m = lambda k, q: np.mean([np.mean([p["scores"][q][c][k] for c in ("a4", "a8", "u7")]) for p in P])
+    return m("nrmse", M), m("cov", "M0"), m("cov", M), m("iscore", "M0"), m("iscore", M)
+_e = _p03("item13_calibrated_v2.json", "M3"); _n = _p03("item13_calibrated_v2_NS.json", "M3")
+T["V03_NR"] = f"{_e[0]:.2f}"; T["V03_NRNS"] = f"{_n[0]:.2f}"
+T["V03_COV0"] = f"{_e[1]:.2f}"; T["V03_COV"] = f"{_e[2]:.2f}"; T["V03_IS0"] = f"{_e[3]:.1f}"; T["V03_IS"] = f"{_e[4]:.1f}"
+T["V03_COVNS"] = f"{_n[2]:.2f}"
+T["V03_SELF"] = f"{np.mean(V['cross'][0]['self_nrmse_target'] and [np.mean(list(r['self_nrmse_target'].values())) for r in V['cross'] if r['source']=='2003-05-26' and r['target']=='2011-03-09']):.2f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+T["CALB_WR_RAT"] = f"{float(T['CALB_WR_IS']) / float(T['CALB_IS_PROP']):.1f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
