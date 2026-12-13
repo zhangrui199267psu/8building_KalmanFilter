@@ -39,10 +39,13 @@ for n, d in modal.items():
     pre = events[n].status == "pre"
     a_.plot(events[n].peaks["a8_gal"], d["f1"], "o" if pre else "s", ms=4, color="k" if pre else "tab:red",
             mfc="none" if pre else "tab:red")
-    a_.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=5.5, xytext=(-4, 4), ha="right", textcoords="offset points")
+    right = events[n].peaks["a8_gal"] < 200
+    a_.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=5.5, xytext=(5 if right else -5, 0),
+                ha="left" if right else "right", va="center", textcoords="offset points")
 a_.axhline(fcheck["2010-06-13"]["no_1F_dampers"], color="tab:blue", ls=":", lw=0.8)
-a_.text(3.3, fcheck["2010-06-13"]["no_1F_dampers"] + 0.003,  "2010 model without 1F dampers", fontsize=5.5, color="tab:blue", ha="left")
-a_.set_xlim(3, 700); a_.set_ylim(0.74, 0.89)
+a_.text(3.3, fcheck["2010-06-13"]["no_1F_dampers"] + 0.002, "2010 model without 1F dampers", fontsize=5.5, color="tab:blue",
+        ha="left", va="bottom")
+a_.set_xlim(3, 700); a_.set_ylim(0.74, 0.895)
 a_.set_xscale("log"); a_.set_xlabel("8F peak acceleration (cm/s²)"); a_.set_ylabel("fundamental frequency (Hz)")
 a_.set_title("(c) frequency versus amplitude", fontsize=8)
 fig.tight_layout(); fig.savefig(FIG / "fig_frequency_combined.png"); plt.close(fig)

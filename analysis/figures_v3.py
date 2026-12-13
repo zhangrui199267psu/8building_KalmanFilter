@@ -121,7 +121,7 @@ if (RES / "item4_mainshock.json").exists():
     ax[1, 0].hist(fr[:, 0] / 1e3, bins=20, range=(200, 600), color="0.7", label="prior", density=True)
     ax[1, 0].hist(fr[ok, 0] / 1e3, bins=20, range=(200, 600), color="tab:red", alpha=0.6, label="posterior (1F)", density=True)
     ax[1, 0].hist(fr[ok, 1] / 1e3, bins=20, range=(100, 400), color="tab:green", alpha=0.6, label="posterior (upper)", density=True)
-    ax[1, 0].set_xlabel("rupture force per device (kN)"); ax[1, 0].legend(fontsize=6)
+    ax[1, 0].set_xlabel("rupture force per device (kN)"); ax[1, 0].set_ylabel("probability density (1/kN)"); ax[1, 0].legend(fontsize=6)
     ax[1, 0].set_title("(c) capacity conditioned on observed damage", fontsize=8)
     if "fragility" in O:
         F = O["fragility"]
@@ -129,7 +129,8 @@ if (RES / "item4_mainshock.json").exists():
         ax[1, 1].plot(F["PGA_gal"], F["P_rupture"], "s-", color="tab:red", label="1F rupture")
         ax[1, 1].plot(F["PGA_gal"], F["P_upper_contact"], "^-", color="tab:green", label="any upper stroke end")
         for pga, lab in [(31, "3/9"), (176, "4/7"), (354, "3/11")]:
-            ax[1, 1].axvline(pga, color="0.5", ls=":", lw=0.8); ax[1, 1].text(pga, 1.02, lab, fontsize=6, ha="center")
+            ax[1, 1].axvline(pga, color="0.5", ls=":", lw=0.8); ax[1, 1].text(pga, 1.06, lab, fontsize=6, ha="right" if lab == "3/11" else "center", va="bottom")
+        ax[1, 1].set_ylim(-0.05, 1.16)
         ax[1, 1].set_xlabel("base PGA of scaled mainshock (cm/s²)"); ax[1, 1].set_ylabel("probability")
         ax[1, 1].legend(fontsize=6); ax[1, 1].set_title("(d) fragility (mainshock waveform scaled)", fontsize=8)
     fig.tight_layout(); fig.savefig(FIG / "fig_v3_mainshock.png"); plt.close(fig)

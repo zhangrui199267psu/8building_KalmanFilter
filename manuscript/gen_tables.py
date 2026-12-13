@@ -80,7 +80,7 @@ rows = ["| Event | Location | $c_d$ (kN·s/m) | $k_d$ (kN/m) | $R^2$ Kelvin | $c
 for n, dd in R["dampers"].items():
     for l, d in dd.items():
         if d["r2"] < 0.2:
-            rows.append(f"| {n} | {l} | – | – | {d['r2']:.2f} | – | – | – | – |"); continue
+            rows.append(f"| {n} | {l} | – | – | – | – | – | – | – |"); continue
         r = EVD[n]
         s = D3[f"{l}_SLS"]["separate"]["params"][r]; nr = D3[f"{l}_SLS"]["separate"]["nrmse"][r]
         rows.append(f"| {n} | {l} | {d['cd']/1e3:.0f} | {d['kd']/1e3:.0f} | {d['r2']:.2f} | {s['c']/1e3:.0f} | {s['kb']/1e3:.0f} | {s['ke']/1e3:.0f} | {1-nr**2:.2f} |")
