@@ -104,6 +104,8 @@ for it in zin.infolist():
         d = re.sub(r'<w:spacing ([^>]*?)w:line="\d+" w:lineRule="auto"', r'<w:spacing \1', d)
         d = re.sub(r"<w:spacing ([^>]*?)/>", r'<w:spacing \1 w:line="480" w:lineRule="auto"/>', d)
         d = re.sub(r'(<w:rPrDefault>.*?<w:sz w:val=")\d+(")', r"\g<1>24\2", d, count=1, flags=re.S)   # 12 pt
+        d = re.sub(r'(<w:rPrDefault>\s*<w:rPr>\s*)<w:rFonts [^>]*/>', r'\1<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>', d, count=1)
+        d = re.sub(r'<w:rFonts w:asciiTheme="[^"]*"[^>]*/>', '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>', d)
         def setsp(d, sid, sp):
             def f(mt):
                 t = re.sub(r"<w:spacing [^>]*/>", "", mt.group(0))
@@ -114,7 +116,7 @@ for it in zin.infolist():
         for sid in ("Compact", "TableCaption", "ImageCaption", "Caption", "CaptionedFigure", "Figure"):
             d = setsp(d, sid, '<w:spacing w:before="60" w:after="120" w:line="240" w:lineRule="auto"/>')
         for sid in ("BodyText", "FirstParagraph"):
-            d = setsp(d, sid, '<w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="auto"/>')
+            d = setsp(d, sid, '<w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="exact"/>')   # 24 pt = double of 12 pt
         d = d.replace('<w:spacing w:after="200"  w:line="480"', '<w:spacing w:after="0"  w:line="480"')
         d = re.sub(r'(w:styleId="(?:Abstract|AbstractTitle)".*?<w:sz w:val=")\d+(")', r"\g<1>24\2", d, flags=re.S)
         data = d.encode("utf8")
