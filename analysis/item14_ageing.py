@@ -9,14 +9,15 @@ from bldg.io import load_event, velocity, FS
 from bldg.ident import fit_kelvin
 from bldg import damperlaw as DL
 
-EV = ["2003-05-26", "2010-06-13", "2011-03-09"]
-sl = slice(int(10 * FS), int(60 * FS))
+EV = ["2003-05-26", "2005-08-16", "2010-06-13", "2011-03-09"]
+SEG = {n: (30, 80) if n == "2005-08-16" else (10, 60) for n in EV}   # strong motion of 2005 starts at ~35 s
+sl = lambda n: slice(int(SEG[n][0] * FS), int(SEG[n][1] * FS))
 out = {}
 for d in ("EW", "NS"):
     E = {n: load_event(n, direction=d) for n in EV}
     for loc in ("1F", "8F"):
         key = f"{d}_{loc}"
-        rec = {n: ((E[n].u1 if loc == "1F" else E[n].u7)[sl], (E[n].f1 if loc == "1F" else E[n].f7)[sl]) for n in EV}
+        rec = {n: ((E[n].u1 if loc == "1F" else E[n].u7)[sl(n)], (E[n].f1 if loc == "1F" else E[n].f7)[sl(n)]) for n in EV}
         x0 = None if loc == "1F" else {**DL.X0, "c": 1.5e5, "k": 1.5e6, "kb": 2e6, "ke": 3e5}
         o = {"peaks": {n: {"u_mm": float(1e3 * np.abs(u).max()), "F_kN": float(np.abs(f).max() / 1e3)} for n, (u, f) in rec.items()},
              "offset_mm": {n: float(E[n].offsets["u1_mm" if loc == "1F" else "u7_mm"]) for n in EV}}
@@ -35,6 +36,15 @@ for d in ("EW", "NS"):
                                   "shared_params": sh["params"], "shared_nrmse": [r["nrmse"] for r in sh["records"]],
                                   "blind_0309_from_2003_nrmse": float(np.sqrt(np.sum((f9 - fh) ** 2) / np.sum(f9 ** 2))),
                                   "own_0309_nrmse": sep[1]["records"][0]["nrmse"]}
+            # same test for 2005 against 2003 (two years apart) and against 2011-03-09
+            for ref in ("2003-05-26", "2011-03-09"):
+                pair = ["2005-08-16", ref]
+                sh = DL.fit(law, [rec[n] for n in pair], x0)
+                sep = [DL.fit(law, [rec[n]], x0) for n in pair]
+                ur, fr = rec[ref]; fh = DL.predict(law, sep[0]["params"], ur, velocity(ur))
+                o[f"ageing05_{ref[:4]}_{law}"] = {"lnB_separate_vs_shared": sum(x["log_evidence_laplace"] for x in sep) - sh["log_evidence_laplace"],
+                                                 "blind_from_2005_nrmse": float(np.sqrt(np.sum((fr - fh) ** 2) / np.sum(fr ** 2))),
+                                                 "own_nrmse": sep[1]["records"][0]["nrmse"]}
         # 5-s windows: Kelvin coefficients vs window peak deformation
         W = []
         for n in EV:
@@ -60,6 +70,9 @@ for d in ("EW", "NS"):
         for law in ("K", "SLS"):
             a = o[f"ageing_{law}"]
             print(f"   ageing {law}: lnB(sep vs shared) {a['lnB_separate_vs_shared']:.1f}  blind 0309 from 2003 nrmse {a['blind_0309_from_2003_nrmse']:.3f} own {a['own_0309_nrmse']:.3f}")
+            for ref in ("2003", "2011"):
+                a = o[f"ageing05_{ref}_{law}"]
+                print(f"   ageing05 vs {ref} {law}: lnB {a['lnB_separate_vs_shared']:.1f}  blind from 2005 {a['blind_from_2005_nrmse']:.3f} own {a['own_nrmse']:.3f}")
         for b, dd in o["window_bins"].items():
             print("   bin", b, {n: (x["n"], None if x["kd_med"] is None else round(x["kd_med"] / 1e3), None if x["cd_med"] is None else round(x["cd_med"] / 1e3)) for n, x in dd.items()})
 json.dump(out, open("results/item14_ageing.json", "w"), indent=1, default=float)
@@ -69,7 +82,7 @@ json.dump(out, open("results/item14_ageing.json", "w"), indent=1, default=float)
 from bldg.io import load_event as _le
 gap = {}
 for d in ("NS", "EW"):
-    for n, segs in [("2003-05-26", [(10, 60)]), ("2010-06-13", [(10, 60)]), ("2011-03-09", [(0, 15), (22, 70)])]:
+    for n, segs in [("2003-05-26", [(10, 60)]), ("2005-08-16", [(30, 80)]), ("2010-06-13", [(10, 60)]), ("2011-03-09", [(0, 15), (22, 70)])]:
         e = _le(n, direction=d)
         for a, b in segs:
             s = slice(int(a * FS), int(b * FS)); u, f = e.u1[s], e.f1[s]
