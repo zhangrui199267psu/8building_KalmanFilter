@@ -16,7 +16,7 @@ System identification provides the tools: Kalman filter (KF)-based estimation of
 
 This paper combines them in a staged Bayesian assessment of the Sendai building. Its contributions answer the three open questions in turn:
 
-1. The stroke-limited failure of the first-story dampers is reconstructed. The design damper law is checked against in-service forces, no measurable loss of east–west damping since the year of completion is found, but lost motion in a north–south first-story damper, the dampers are shown to have entered their cushion zone in the foreshock, and the mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation conditioned on the observed damage.
+1. The stroke-limited failure of the first-story dampers is reconstructed. The design damper law is checked against in-service forces, with no measurable loss of east–west damping since the year of completion but lost motion in a north–south first-story damper during the foreshock, and the dampers are shown to have entered their cushion zone in the foreshock, and the mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation conditioned on the observed damage.
 2. Damper loss and stiffness change are separated by model-class selection, a hierarchical amplitude-dependent model and an upper substructure, and the separation is confirmed by records after the repair, which overturns the earlier attribution of the frequency drop to the damper failure.
 3. Embedding the stiffness variability between events in blind cross-event predictions is shown to improve their predictive calibration on a full-scale building.
 
