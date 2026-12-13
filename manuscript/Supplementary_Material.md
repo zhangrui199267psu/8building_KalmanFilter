@@ -1,12 +1,12 @@
 ---
-title: "Supplementary Material for: A Staged Bayesian Framework for Post-Earthquake Forensic Assessment of Damped Buildings from Incomplete Monitoring Records"
+title: "Supplementary Material for: Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake"
 ---
 
 ::: {custom-style="Author"}
 Rui Zhang, Songtao Xue, Kangqian Xu, Zhuoran Yi, Liyu Xie
 :::
 
-The main text is complete in itself; this Supplementary Material gives additional derivations, settings and supporting results for specific parts of the framework and its application. Sections, equations and tables numbered with the prefix S belong to this document; those without the prefix, and all figures, refer to the main text.
+The main text is complete in itself; this Supplementary Material gives additional derivations, settings and supporting results for specific parts of the analysis. Sections, equations and tables numbered with the prefix S belong to this document; those without the prefix, and all figures, refer to the main text.
 
 # S1. Damper sensors and constitutive laws
 
