@@ -1,7 +1,3 @@
-# Appendix A. Supplementary data
-
-Supplementary material related to this article (Sections S1–S9 and Tables S1 and S2) is provided with the online version.
-
 # CRediT authorship contribution statement
 
 **Rui Zhang:** Writing – original draft, Visualization, Validation, Software, Methodology, Investigation, Formal analysis, Data curation, Conceptualization. **Songtao Xue:** Writing – review & editing, Supervision, Resources, Project administration, Data curation, Conceptualization. **Kangqian Xu:** Writing – review & editing, Project administration, Methodology, Funding acquisition. **Zhuoran Yi:** Writing – review & editing, Validation, Investigation. **Liyu Xie:** Writing – review & editing, Validation, Supervision, Resources, Data curation.
