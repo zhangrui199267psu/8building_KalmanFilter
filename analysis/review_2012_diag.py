@@ -2,7 +2,8 @@
 Alternative explanations tested with extra classes, each with eta = 0 in the first story:
   C7  e34, sL, sU : free factor on the refurbished third- and fourth-story dampers (reinstalled Sep 2012),
   C8  eU, sL, sU  : free factor on all upper-story dampers,
-  C9  d1, sL, sU  : a first-story dashpot only (no stiffness), i.e. extra damping localized in the first story.
+  C9  d1, sL, sU  : a first-story dashpot only (no stiffness), i.e. extra damping localized in the first story;
+and C10 (eta, e34, sL, sU): whether a first-story device is still supported once the 3F-4F factor is free.
     python review_2012_diag.py [EW|NS] -> results/review_2012_diag[_NS].json"""
 import json, sys
 import numpy as np
@@ -34,6 +35,7 @@ def make(names):
         cf = frame_damping(MASS, k, np.exp(p["z"]))
         sk_ = np.ones((B, 7)); sc_ = np.ones((B, 7)); sk_[:, 0] = sc_[:, 0] = 0.0
         cd_extra = np.zeros((B, 7))
+        if "eta" in p: sk_[:, 0] = sc_[:, 0] = p["eta"]
         if "e34" in p: sk_[:, 1:3] = sc_[:, 1:3] = p["e34"][:, None]
         if "eU" in p: sk_[:, 1:] = sc_[:, 1:] = p["eU"][:, None]
         if "d1" in p: cd_extra[:, 0] = p["d1"] * P.cd[0]
@@ -43,11 +45,11 @@ def make(names):
     return ll
 
 
-EXTRA = {"e34": (0.0, 3.0), "eU": (0.0, 3.0), "d1": (0.0, 1.5)}
+EXTRA = {"e34": (0.0, 3.0), "eU": (0.0, 3.0), "d1": (0.0, 1.5), "eta": (0.0, 1.5)}
 out = {"tau": M["tau"]}
 for cls, names in (("C5 eta, sL, sU", None), ("C6 eta=0, sL, sU", None),
                    ("C7 e34, sL, sU", ["e34", "sL", "sU", "z"]), ("C8 eU, sL, sU", ["eU", "sL", "sU", "z"]),
-                   ("C9 d1, sL, sU", ["d1", "sL", "sU", "z"])):
+                   ("C9 d1, sL, sU", ["d1", "sL", "sU", "z"]), ("C10 eta, e34, sL, sU", ["eta", "e34", "sL", "sU", "z"])):
     if names is None:
         r = run_class(P, cls, n=500, seed=2); r.pop("samples")
         out[cls] = {"logZ": r["logZ"], "post": r["post"]}
