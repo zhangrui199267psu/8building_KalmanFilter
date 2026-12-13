@@ -16,9 +16,9 @@ System identification provides the tools: Kalman filter (KF)-based estimation of
 
 This paper combines them in a staged Bayesian assessment of the Sendai building. Its contributions answer the three open questions in turn:
 
-1. The stroke-limited failure of the first-story dampers is reconstructed. The design damper law is checked against in-service forces, with no measurable loss of east–west damping since the year of completion but lost motion in a north–south first-story damper during the foreshock, and the dampers are shown to have entered their cushion zone in the foreshock, and the mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation conditioned on the observed damage.
-2. Damper loss and stiffness change are separated by model-class selection, a hierarchical amplitude-dependent model and an upper substructure, and the separation is confirmed by records after the repair, which overturns the earlier attribution of the frequency drop to the damper failure.
-3. Embedding the stiffness variability between events in blind cross-event predictions is shown to improve their predictive calibration on a full-scale building.
+1. A posterior-predictive reconstruction conditioned on the observed damage quantifies the stroke demand of dampers and the times of first stroke-end contact and rupture in an event whose response was not recorded. Its inputs are verified from the device sensors, which show no measurable loss of east–west damping since the year of completion, lost motion in a north–south first-story damper and entry into the cushion zone during the foreshock.
+2. The structural response alone is shown not to separate device loss from a change of the frame, since a record taken after the removal of the first-story dampers credits the absent devices with a substantial efficiency. Model-class selection with physical bounds, a hierarchical amplitude-dependent model, an upper substructure and the device sensors separate the two, which overturns the earlier attribution of the frequency drop to the damper failure.
+3. Blind predictions between records show that intervals from a single record understate the uncertainty, and embedding the stiffness variability between events improves their predictive calibration on a full-scale building.
 
 Section 2 describes the building and the data, Section 3 the methods and Section 4 the results; Section 5 discusses them and Section 6 concludes.
 

@@ -1,7 +1,7 @@
 # Highlights
 
-- Bayesian forensic assessment of an oil-damped building with incomplete records
-- Stroke nearly used up in foreshock; mainshock rupture reconstructed probabilistically
-- Evidence rejects both damper-loss-only and frame-softening-only causes
-- Distributed 20% stiffness loss, not damper failure, explains frequency drop
-- Between-event stiffness variability is needed for reliable blind predictions
+- Damage-conditioned Bayesian reconstruction of damper failure in an unrecorded event
+- A foreshock had already driven the first-story oil dampers into their cushion zone
+- Response-only identification credited removed dampers with substantial efficiency
+- Distributed 20% stiffness loss, not damper failure, explains the frequency drop
+- Embedding between-event variability brings blind prediction coverage near nominal

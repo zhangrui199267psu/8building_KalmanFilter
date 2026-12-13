@@ -283,6 +283,21 @@ if C13:
         g, w = G[m], W[m]
         rows.append(f"| {NM[m]} | {g['cov']:.2f} ({g['covmin']:.2f}) | {g['width']:.2f} | {g['is']:.2f} | {g['nr']:.2f} | {w['cov']:.2f} | {w['is']:.1f} |")
     T["TABLE_CALIB"] = "\n".join(rows)
+# --- 2005/2012 validation pairs ---
+def _pp(sel, m, k):
+    out = {}
+    for suf, d in (("", "EW"), ("_NS", "NS")):
+        f = A / f"item13_calibrated_v2{suf}.json"
+        if not f.exists(): continue
+        v = [float(np.mean([p["scores"][m][c][k] for c in p["scores"][m]])) for p in json.load(open(f))["pairs"] if sel(p)]
+        out[d] = f"{min(v):.2f}–{max(v):.2f}" if len(v) > 1 and f"{min(v):.2f}" != f"{max(v):.2f}" else f"{v[0]:.2f}"
+    return f"{out['EW']} EW, {out['NS']} NS"
+_s12 = lambda p: "2012-12-07" in (p["source"], p["target"]) and not p["wrong_hypothesis"]
+_w12 = lambda p: "2012-12-07" in (p["source"], p["target"]) and p["wrong_hypothesis"]
+_s35 = lambda p: {p["source"], p["target"]} == {"2003-05-26", "2005-08-16"}
+T["V12_NR"] = _pp(_s12, "M0", "nrmse"); T["V12_COV"] = _pp(_s12, "M3", "cov")
+T["V12W_NR"] = _pp(_w12, "M0", "nrmse"); T["V12W_COV"] = _pp(_w12, "M3", "cov")
+T["V0305_NR"] = _pp(_s35, "M0", "nrmse")
 HS = A / "item13_hier_status.json"
 if HS.exists():
     H = json.load(open(HS))
