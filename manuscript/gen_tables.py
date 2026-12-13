@@ -229,8 +229,7 @@ T6n = json.load(open(A / "item6_tracking_NS.json"))
 en = {e: np.median(np.array(T6n["events"][e]["eta"])[np.array(T6n["events"][e]["env8"]) > 0.5 * max(T6n["events"][e]["env8"])]) for e in ("2011-03-24", "2011-04-07")}
 T["NS_TRK_ETA"] = f"{min(en.values()):.2f} to {max(en.values()):.2f}"
 # robustness table
-VN = {"baseline": "baseline ($N/\\tau$)", "neff_half": "$N_{\\mathrm{eff}}/2$", "neff_double": "$2N_{\\mathrm{eff}}$", "bandwidth": "$N_{\\mathrm{eff}}=2BT$",
-      "ar1": "AR(1) errors", "wide_prior": "doubled prior ranges"}
+VN = {"baseline": "baseline ($N/\\tau$)", "neff_half": "$N_{\\mathrm{eff}}/2$", "ar1": "AR(1) errors"}
 rows = ["| Record | Variant | ln B (best vs C1) | ln B (best vs C2) | Best class | η (C5) | $s_L$ (C5) | $s_U$ (C5) |", "|---|---|---|---|---|---|---|---|"]
 for e in ("2011-03-24", "2011-04-07"):
     for v, lab in VN.items():
