@@ -161,7 +161,7 @@ if SUPPL:
     stex_doc = (r"""\documentclass[preprint,times,12pt]{elsarticle}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newunicodechar}\usepackage{amsmath}\usepackage{txfonts}\usepackage{bm}
 \usepackage{graphicx}\usepackage{booktabs,tabularx}\usepackage[hidelinks]{hyperref}\renewcommand{\ttdefault}{txtt}
-\usepackage{setspace}\AtBeginDocument{\onehalfspacing}
+\usepackage{setspace}\AtBeginDocument{\onehalfspacing}\usepackage[a4paper,margin=2.5cm]{geometry}
 \biboptions{sort&compress}
 """ + "\n".join(f"\\newunicodechar{{{c}}}{{{t}}}" for c, t in UNI.items()) + r"""
 \setlength{\emergencystretch}{3em}\setcounter{secnumdepth}{0}
@@ -214,6 +214,7 @@ tex = r"""\documentclass[preprint,times,12pt]{elsarticle}
 \usepackage{booktabs,tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{setspace}\AtBeginDocument{\doublespacing}
+\usepackage[a4paper,margin=2.5cm]{geometry}
 \renewcommand{\ttdefault}{txtt}  % outline typewriter font (e-mail address)
 \biboptions{sort&compress}
 """ + unicode_defs + r"""

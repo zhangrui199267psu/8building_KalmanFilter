@@ -71,6 +71,8 @@ body = re.sub(r"\$\$(.+?)\\qquad \(([A-IS]?\.?\d+)\)\s*\$\$", eq_row, body, flag
 refs = "\n\n".join(f"[{i + 1}] {DB[k]}" for i, k in enumerate(order))
 body = body.replace("<!--REFERENCES-->", refs)
 (H / "build").mkdir(exist_ok=True)
+if not SUPP:
+    body = re.sub(r"\{width=([\d.]+)in\}", lambda mm: "{width=%.2fin}" % (min(float(mm.group(1)), 6.3) * 0.8), body)
 open(H / "build" / ("supp_numbered.md" if SUPP else "manuscript_numbered.md"), "w", encoding="utf8").write(body)
 out = H / ("Supplementary_Material.docx" if SUPP else "Main_Document_v6.docx")
 subprocess.run(["pandoc", str(H / "build" / ("supp_numbered.md" if SUPP else "manuscript_numbered.md")), "-o", str(out), "--columns=10",
@@ -93,6 +95,8 @@ for it in zin.infolist():
                 t = re.sub(r"<w:tcBorders>.*?</w:tcBorders>", "", t, flags=re.S)
             return t
         d = re.sub(r"<w:tbl>.*?</w:tbl>", fix, d, flags=re.S)
+        if not SUPP:
+            d = d.replace("<w:sectPr />", '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>')
         data = d.encode("utf8")
     if it.filename == "word/styles.xml" and not SUPP:
         # journal format: double line spacing throughout the manuscript
@@ -100,6 +104,18 @@ for it in zin.infolist():
         d = re.sub(r'<w:spacing ([^>]*?)w:line="\d+" w:lineRule="auto"', r'<w:spacing \1', d)
         d = re.sub(r"<w:spacing ([^>]*?)/>", r'<w:spacing \1 w:line="480" w:lineRule="auto"/>', d)
         d = re.sub(r'(<w:rPrDefault>.*?<w:sz w:val=")\d+(")', r"\g<1>24\2", d, count=1, flags=re.S)   # 12 pt
+        def setsp(d, sid, sp):
+            def f(mt):
+                t = re.sub(r"<w:spacing [^>]*/>", "", mt.group(0))
+                if "<w:pPr>" in t:
+                    return t.replace("<w:pPr>", "<w:pPr>" + sp, 1)
+                return re.sub(r"(<w:name [^>]*/>)", r"\1<w:pPr>" + sp + "</w:pPr>", t, count=1)
+            return re.sub(r'<w:style [^>]*w:styleId="' + sid + r'".*?</w:style>', f, d, count=1, flags=re.S)
+        for sid in ("Compact", "TableCaption", "ImageCaption", "Caption", "CaptionedFigure", "Figure"):
+            d = setsp(d, sid, '<w:spacing w:before="60" w:after="120" w:line="240" w:lineRule="auto"/>')
+        for sid in ("BodyText", "FirstParagraph"):
+            d = setsp(d, sid, '<w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="auto"/>')
+        d = d.replace('<w:spacing w:after="200"  w:line="480"', '<w:spacing w:after="0"  w:line="480"')
         d = re.sub(r'(w:styleId="(?:Abstract|AbstractTitle)".*?<w:sz w:val=")\d+(")', r"\g<1>24\2", d, flags=re.S)
         data = d.encode("utf8")
     zout.writestr(it, data)
