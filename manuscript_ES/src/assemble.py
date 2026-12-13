@@ -14,6 +14,7 @@ def tab(old, new):
     while j < len(lines) and lines[j].strip(): blk.append(lines[j]); j += 1
     return re.sub(r"^Table \d+\.", f"Table {new}.", lines[i]) + "\n\n" + "\n".join(blk)
 head = src[:src.index("# Abstract")]
+head = re.sub(r'^title: ".*"$', 'title: "Bayesian Forensic Assessment of Stroke-Limited Oil-Damper Failure and Distributed Stiffness Loss in a Steel Building during the 2011 Great East Japan Earthquake"', head, flags=re.M)
 def fill(t):
     t = re.sub(r"\{\{EQ (\d+)\}\}", lambda m: eq[int(m.group(1))], t)
     t = re.sub(r"\{\{FIG (\d+) (\d+)\}\}", lambda m: re.sub(r"^!\[Figure \d+\.", f"![Figure {m.group(2)}.", fig[int(m.group(1))]), t)

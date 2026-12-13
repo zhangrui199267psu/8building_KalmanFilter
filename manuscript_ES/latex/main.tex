@@ -36,7 +36,7 @@
 
 \begin{frontmatter}
 
-\title{Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake}
+\title{Bayesian Forensic Assessment of Stroke-Limited Oil-Damper Failure and Distributed Stiffness Loss in a Steel Building during the 2011 Great East Japan Earthquake}
 
 \author[a,b]{Rui Zhang}
 \author[a,c]{Songtao Xue}
@@ -73,7 +73,22 @@ Three questions remain open. First, the mainshock demand on the dampers has only
 
 System identification provides the tools: Kalman filter (KF)-based estimation of known damper models \cite{r14,r15,r16,r17,r18}, unknown-input formulations for unknown damper forces \cite{r19,r20,r21,r22,r23,r24,r25,r26,r27,r28,r29}, adaptive filters that reduce the sensitivity to the noise covariances \cite{r30,r31,r32,r33,r34,r35,r36,r37,r38,r39,r40,r41,r42}, Bayesian model updating \cite{beck} with model-class selection by the evidence \cite{ching2007,muto2008}, hierarchical formulations for amplitude-dependent parameters \cite{behmanesh2015,song2019}, substructure identification from measured interface motion \cite{koh1991} and treatments of correlated prediction errors \cite{simoen2013}. Maxwell-type models with series stiffness are the accepted baseline for oil and viscous dampers \cite{akcelyan2018}, and end-stroke impact makes their failure brittle \cite{miyamoto2010,scozzese2021}. These tools have not been combined for a damped building with incomplete records.
 
-This paper combines them in a staged Bayesian assessment of the Sendai building. Its contributions are fourfold. First, the mainshock stroke demand and the times of first contact and rupture are quantified by posterior-predictive simulation with stroke-end contact and rupture, conditioned on the observed damage. Second, damper loss and stiffness change are separated by model-class selection, a hierarchical amplitude-dependent model and an upper substructure, which overturns the earlier attribution of the frequency drop to the damper failure. Third, the design damper law is checked against in-service force measurements. Fourth, blind cross-event predictions whose intervals embed the stiffness variability between events are shown to be calibrated on a full-scale building. Section 2 describes the building and the data, Section 3 the methods and Section 4 the results; Section 5 discusses them and Section 6 concludes.
+This paper combines them in a staged Bayesian assessment of the Sendai building. Its contributions are as follows:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation with contact and rupture, conditioned on the observed damage.
+\item
+  Damper loss and stiffness change are separated by model-class selection, a hierarchical amplitude-dependent model and an upper substructure, which overturns the earlier attribution of the frequency drop to the damper failure.
+\item
+  The design damper law is checked against in-service force measurements, and the first-story dampers are shown to have entered their cushion zone in the foreshock.
+\item
+  Blind cross-event predictions whose intervals embed the stiffness variability between events are shown to be calibrated on a full-scale building.
+\end{enumerate}
+
+Section 2 describes the building and the data, Section 3 the methods and Section 4 the results; Section 5 discusses them and Section 6 concludes.
 
 \section{Building, observed damage and monitoring data}
 
@@ -592,25 +607,21 @@ Proposed (embedded variability) & 0.94 (0.86) & 1.53 & 1.78 & 0.36 & 0.60 & 6.9 
 
 \section{Discussion}
 
-The results confirm the stroke-insufficiency explanation of Xie et al.~\cite{r8} and agree with studies showing that end-stroke impact makes damper failure brittle and that code stroke margins can be insufficient \cite{scozzese2021,miyamoto2010}; the 24 mm allowable travel corresponds to a drift ratio of only 0.3\% of the 8-m atrium story. The rupture time agrees with the earlier estimates of about 85 s \cite{r7} and 90 s \cite{r8}. Three points differ from the earlier analyses. The foreshock had already driven the dampers into their cushion zone. First contact and rupture are separated by about 45 s, and the upper-story dampers survived only because their capacity was high relative to that of the first-story dampers. The frequency drop (15\% here, 12\% in Tong et al.~\cite{r10}) was caused mainly by stiffness loss, and the lost dampers explain only 1.8 of its 15 percentage points. The loss of damping seen by Tong et al.~\cite{r10} is confirmed as \(\eta\approx0\), and, as in the particle-filter identification of Tong et al.~\cite{r12} and the design model \cite{r44}, a spring in series with the dashpot is needed.
+The results confirm the stroke-insufficiency explanation of Xie et al.~\cite{r8} and agree with studies showing that end-stroke impact makes damper failure brittle \cite{scozzese2021,miyamoto2010}; the 24 mm allowable travel corresponds to a drift ratio of only 0.3\% of the atrium story, and the rupture time agrees with the earlier estimates of about 85--90 s \cite{r7,r8}. They differ from the earlier analyses in three respects: the foreshock had already driven the dampers into their cushion zone, the upper-story dampers survived only because their capacity was high relative to that of the first-story dampers, and the lost dampers explain only 1.8 of the 15 percentage points of the frequency drop attributed to them \cite{r7,r8,r10}. As in the particle-filter identification of Tong et al.~\cite{r12} and the design model \cite{r44}, a spring in series with the dashpot is needed.
 
-The stiffness of the frame changes at two time scales. Within each record it drops with amplitude and recovers as shaking decays, and across the mainshock the whole relation shifted downward by about 20\%, in both horizontal directions and in the upper stories. Damage localized at the first-story damper bays would not produce this pattern. A plausible explanation, for which the records provide no direct evidence, is damage to nonstructural components (exterior cladding, partitions) and connections throughout the building, which soften reversibly under large deformation and are permanently loosened by an extreme event; the reconstructed story drifts of 1.2--2.1\% are large enough to cause such damage. Replacing the first-story dampers therefore restores their damping but not the stiffness lost elsewhere. The two time scales also explain why the post-earthquake model extrapolates well, whereas the pre-earthquake model degrades with its amplitude-dependent damper law, and why intervals that ignore the variability between events are too narrow.
+The frame stiffness changes at two time scales: it drops with amplitude within each record, and across the mainshock the whole relation shifted downward by about 20\% in both directions and in the upper stories, which damage localized at the first-story damper bays would not produce. A plausible explanation, not directly evidenced by the records, is damage to nonstructural components and connections throughout the building, for which the reconstructed story drifts of 1.2--2.1\% are large enough. Replacing the first-story dampers therefore restores their damping but not the stiffness lost elsewhere, and predictive intervals that ignore the variability between events are too narrow.
 
-For practice, stroke rather than force capacity governed the devices, so a stroke check against long-duration records using demand percentiles would have revealed the deficit, and the device channels detected the disconnection of the dampers directly, whereas the frequency drop did not. Models updated after an event should be checked by predictions of other records, with intervals that include the variability between events.
-
-The procedure transfers to other buildings to the extent that their data allow: without damper sensors, model-class selection alone must separate device loss from stiffness change, and the hierarchical model needs several records per state. The model is a planar shear model without torsion or the brace--damper connection, the damper law is calibrated at amplitudes up to about a third of the reconstructed demand, the frame is assumed linear during the mainshock, and the contact and rupture rules are constrained only by the binary damage pattern. Tests of the contact stiffness and abutment capacity of the devices, a three-dimensional nonlinear frame model, additional records per state and inspection of the nonstructural components would remove these limitations.
+Without damper sensors, model-class selection alone must separate device loss from stiffness change, and the hierarchical model needs several records per state. The planar shear model omits torsion and the brace--damper connection, the damper law is calibrated at about a third of the reconstructed demand, the frame is assumed linear during the mainshock, and the contact and rupture rules are constrained only by the damage pattern. Tests of the contact stiffness and abutment capacity of the devices, a three-dimensional nonlinear frame model, more records per state and inspection of the nonstructural components would remove these limitations.
 
 \section{Conclusions}
 
-A staged Bayesian forensic assessment was carried out for an eight-story steel building whose oil dampers failed, and whose monitoring failed, during the 2011 Great East Japan Earthquake. The device sensors show that the first-story dampers were mechanically disconnected after the mainshock, and the measured forces confirm the structure of the design damper model, with an orifice resistance close to linear in velocity at the recorded amplitudes.
-
-The first-story dampers were stroke-limited. They entered their cushion zone during the foreshock, the reconstructed mainshock piston-travel demand had a median of 56 mm against an allowable 24 mm, and, conditioned on the observed damage, they ruptured about 87 s into the record after repeated stroke-end contact, for every damper law and frame assumption examined.
+A staged Bayesian forensic assessment of an eight-story steel building whose oil dampers and monitoring failed during the 2011 Great East Japan Earthquake shows that the first-story dampers were stroke-limited. They entered their cushion zone during the foreshock, the reconstructed mainshock piston-travel demand had a median of 56 mm against an allowable 24 mm, and, conditioned on the observed damage, they ruptured about 87 s into the record after repeated stroke-end contact, for every damper law and frame assumption examined. The device sensors show that they were disconnected after the mainshock, and the measured forces confirm the structure of the design damper model, with an orifice resistance close to linear in velocity.
 
 The post-earthquake records require the loss of the first-story dampers together with a reduction of about 20\% in effective stiffness at equal amplitude (post-to-pre ratios 0.80 east--west and 0.82 north--south), which also appears in an upper substructure unaffected by the first-story dampers and the soil. The lost dampers explain about one eighth of the 15\% frequency drop, contrary to earlier interpretations.
 
 Conventional predictive intervals from a single-record posterior cover only about two thirds of the response of another record, and propagating the stiffness variability between events raises the coverage close to the nominal 0.90 while still exposing an incorrect model class.
 
-For passively controlled buildings, damper stroke should be verified against long-duration ground motions with an explicit margin, and damper health should be monitored through the kinematic consistency of device sensors rather than frequency changes.
+For passively controlled buildings, damper stroke should be verified against long-duration ground motions with an explicit margin, damper health should be monitored through the kinematic consistency of device sensors rather than frequency changes, and models updated after an event should be checked by blind predictions of other records.
 
 \appendix
 
