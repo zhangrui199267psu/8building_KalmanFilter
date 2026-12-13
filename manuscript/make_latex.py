@@ -98,7 +98,7 @@ def table(cap, num, rows):
     first = ">{\\raggedright\\arraybackslash}X" if max(len(r[0]) for r in cells) > 16 else "l"
     spec = "@{}" + first + ">{\\raggedright\\arraybackslash}X" * (n - 1) + "@{}"
     lines = ["\\begin{table}[!tbp]", "\\centering", "\\caption{" + esc(cap) + "}", "\\label{tab:" + num + "}",
-             ("\\scriptsize" if sum(len(c) for r in cells for c in r) > 1000 else "\\footnotesize" if n >= 7 else "\\small"), "\\setlength{\\tabcolsep}{" + ("2.5" if n >= 9 else "4") + "pt}\\renewcommand{\\arraystretch}{1.1}", "\\begin{tabularx}{\\textwidth}{" + spec + "}", "\\toprule",
+             ("\\scriptsize" if sum(len(c) for r in cells for c in r) > 1000 else "\\footnotesize" if n >= 7 else "\\small"), "\\setlength{\\tabcolsep}{" + ("2.5" if n >= 9 else "4") + "pt}\\renewcommand{\\arraystretch}{1.0}", "\\begin{tabularx}{\\textwidth}{" + spec + "}", "\\toprule",
              " & ".join(esc(c) for c in cells[0]) + " \\\\", "\\midrule"]
     lines += [" & ".join(esc(c) for c in r) + " \\\\" for r in cells[1:]]
     lines += ["\\bottomrule", "\\end{tabularx}", "\\end{table}"]
@@ -152,7 +152,7 @@ def pandoc(md):
     return r.stdout
 
 if SUPPL:
-    sb = supp_src[supp_src.index("This Supplementary Material gives"):supp_src.index("# References")]
+    sb = supp_src[supp_src.index("The main text is complete in itself"):supp_src.index("# References")]
     stex = pandoc(convert(sb))
     bib = "\n".join(f"\\bibitem{{{k}}} " + re.sub(r"\*([^*]+)\*", r"\\textit{\1}", DB[k]).replace("&", r"\&").replace("%", r"\%") for k in order)
     UNI = {"η": r"\ensuremath{\eta}", "σ": r"\ensuremath{\sigma}", "→": r"\ensuremath{\rightarrow}", "−": r"\ensuremath{-}",
@@ -169,7 +169,7 @@ if SUPPL:
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \begin{document}
-\begin{center}{\Large\bfseries Supplementary Material for\\[4pt] Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake\par}
+\begin{center}{\Large\bfseries Supplementary Material for\\[4pt] A Staged Bayesian Framework for Post-Earthquake Forensic Assessment of Damped Buildings from Incomplete Monitoring Records\par}
 \vspace{8pt}Rui Zhang, Songtao Xue, Kangqian Xu, Zhuoran Yi, Liyu Xie\end{center}
 \vspace{6pt}
 """ + stex + r"""
@@ -229,7 +229,7 @@ tex = r"""\documentclass[preprint,times,12pt]{elsarticle}
 
 \begin{frontmatter}
 
-\title{Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake}
+\title{A Staged Bayesian Framework for Post-Earthquake Forensic Assessment of Damped Buildings from Incomplete Monitoring Records}
 
 \author[a,b]{Rui Zhang}
 \author[a,c]{Songtao Xue}

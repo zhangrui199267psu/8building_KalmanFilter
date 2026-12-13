@@ -1,6 +1,6 @@
 # Appendix A. Supplementary data
 
-Supplementary material related to this article (Sections S1–S11 and Tables S1 and S2) is provided with the online version.
+Supplementary material related to this article (Sections S1–S9 and Table S1) is provided with the online version.
 
 # CRediT authorship contribution statement
 
