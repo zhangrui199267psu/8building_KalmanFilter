@@ -16,9 +16,10 @@ from bldg.modelsel import Problem, run_class
 R = json.load(open("results/results.json"))
 K_REF = np.array(R["ident"]["2011-03-09"]["k_story"])
 M = json.load(open("results/item15_modelsel.json"))
-REF1F = {"2003-05-26": "2003-05-26", "2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
+REF1F = {"2003-05-26": "2003-05-26", "2005-08-16": "2005-08-16", "2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09",
+         "2012-12-07": "2010-06-13"}
 EV = {n: load_event(n) for n in REF1F}
-K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2003-05-26", "2010-06-13", "2011-03-09"]}
+K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2003-05-26", "2005-08-16", "2010-06-13", "2011-03-09"]}
 K7 = {n: fit_kelvin(EV[n].u7, EV[n].f7) for n in EV}
 CH = ("a4", "a8", "u7")
 rng = np.random.default_rng(5)
@@ -87,10 +88,15 @@ def self_nrmse(ev_name, cls):
 
 res = {"cross": [], "loso": {}}
 best = {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
-best["2003-05-26"] = max(M["2003-05-26"]["classes"], key=lambda c: M["2003-05-26"]["classes"][c]["logZ"])
+for _e in ("2003-05-26", "2005-08-16", "2012-12-07"):
+    best[_e] = max(M[_e]["classes"], key=lambda c: M[_e]["classes"][c]["logZ"])
 pairs = [("2003-05-26", "2011-03-09"), ("2011-03-09", "2003-05-26"), ("2003-05-26", "2010-06-13"), ("2003-05-26", "2011-04-07"),
          ("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
          ("2011-03-09", "2011-04-07"), ("2010-06-13", "2011-03-24")]          # last two: pre-model -> post record (wrong hypothesis)
+# pairs with the 2005-08-16 record (pre) and the 2012-12-07 record (post, first-story devices removed)
+pairs += [("2005-08-16", "2003-05-26"), ("2003-05-26", "2005-08-16"), ("2005-08-16", "2011-03-09"),
+          ("2011-03-24", "2012-12-07"), ("2011-04-07", "2012-12-07"), ("2012-12-07", "2011-03-24"),
+          ("2005-08-16", "2011-04-07"), ("2010-06-13", "2012-12-07")]          # last two: wrong-hypothesis controls
 self_fit = {n: self_nrmse(n, best[n]) for n in EV}
 for src, tgt in pairs:
     cls = best[src]

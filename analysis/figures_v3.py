@@ -195,7 +195,7 @@ if (RES / "item7_validation.json").exists():
     fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.8), gridspec_kw={"width_ratios": [1.4, 1.6, 0.9]})
     labs, blind, selfv, infl, wrong = [], [], [], [], []
     for r in V["cross"]:
-        SH = {"2003-05-26": "2003", "2010-06-13": "2010", "2011-03-09": "3/9", "2011-03-24": "3/24", "2011-04-07": "4/7"}
+        SH = {"2003-05-26": "2003", "2005-08-16": "2005", "2010-06-13": "2010", "2011-03-09": "3/9", "2011-03-24": "3/24", "2011-04-07": "4/7", "2012-12-07": "2012"}
         labs.append(f"{SH[r['source']]}→{SH[r['target']]}\n×{r['amp_ratio']:.1f}")
         blind.append(np.mean([r["pred"][c]["nrmse"] for c in ("a4", "a8", "u7")]))
         selfv.append(np.mean(list(r["self_nrmse_target"].values())))
@@ -213,7 +213,7 @@ if (RES / "item7_validation.json").exists():
             for p in json.load(open(f))["pairs"]:
                 C13.append((d, p))
     if C13:
-        SH = {"2003-05-26": "2003", "2010-06-13": "2010", "2011-03-09": "3/9", "2011-03-24": "3/24", "2011-04-07": "4/7"}
+        SH = {"2003-05-26": "2003", "2005-08-16": "2005", "2010-06-13": "2010", "2011-03-09": "3/9", "2011-03-24": "3/24", "2011-04-07": "4/7", "2012-12-07": "2012"}
         C13.sort(key=lambda dp: (dp[1]["wrong_hypothesis"], dp[0]))
         xb = np.arange(len(C13))
         cov = lambda p, m: np.mean([p["scores"][m][c]["cov"] for c in ("a4", "a8", "u7")])

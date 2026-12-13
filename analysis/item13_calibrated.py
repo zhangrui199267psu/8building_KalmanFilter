@@ -1,5 +1,5 @@
 """Item 13: calibrated blind cross-event prediction.
-Compares, on the six blind source -> target pairs of item 7 (four same-hypothesis, two wrong-hypothesis controls):
+Compares, on the blind source -> target pairs of item 7 (same-hypothesis pairs and wrong-hypothesis controls):
   M0 current       : source posterior, constant parameters, white error sd = source NRMSE x RMS (as in the paper)
   M1 current-cal   : as M0 with the error scale calibrated on the source (90 % source coverage)
   M2 hetero        : constant parameters, envelope-scaled discrepancy, calibrated on the source
@@ -25,18 +25,24 @@ R = json.load(open("results/results.json"))
 K_REF = np.array(R["ident"]["2011-03-09"]["k_story"]) if DIR == "EW" else np.array(json.load(open("results/item9_ns.json"))["k_ref"])
 MS = json.load(open(f"results/item15_modelsel{SUF}.json"))
 HW = json.load(open(f"results/item2_hier{SUF}.json"))["windows"]
-REF1F = {"2003-05-26": "2003-05-26", "2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09"}
+REF1F = {"2003-05-26": "2003-05-26", "2005-08-16": "2005-08-16", "2010-06-13": "2010-06-13", "2011-03-09": "2011-03-09", "2011-03-24": "2010-06-13", "2011-04-07": "2011-03-09",
+         "2012-12-07": "2010-06-13"}
 EV = {n: load_event(n, direction=DIR) for n in REF1F}
-K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2003-05-26", "2010-06-13", "2011-03-09"]}
+K1 = {n: fit_kelvin(EV[n].u1, EV[n].f1) for n in ["2003-05-26", "2005-08-16", "2010-06-13", "2011-03-09"]}
 K7 = {n: fit_kelvin(EV[n].u7, EV[n].f7) for n in EV}
 CH = ("a4", "a8", "u7")
 BEST = {e: max(v["classes"], key=lambda c: v["classes"][c]["logZ"]) for e, v in MS.items()} if DIR == "NS" else \
     {"2010-06-13": "C5 eta, sL, sU", "2011-03-09": "C1 eta", "2011-03-24": "C6 eta=0, sL, sU", "2011-04-07": "C5 eta, sL, sU"}
-BEST.setdefault("2003-05-26", max(MS["2003-05-26"]["classes"], key=lambda c: MS["2003-05-26"]["classes"][c]["logZ"]))
+for _e in ("2003-05-26", "2005-08-16", "2012-12-07"):
+    BEST.setdefault(_e, max(MS[_e]["classes"], key=lambda c: MS[_e]["classes"][c]["logZ"]))
 # pairs with the 2003-05-26 record (8 years apart; 2003 -> 2011-04-07 is a wrong-hypothesis control)
 PAIRS = [("2003-05-26", "2011-03-09"), ("2011-03-09", "2003-05-26"), ("2003-05-26", "2010-06-13"), ("2003-05-26", "2011-04-07"),
          ("2010-06-13", "2011-03-09"), ("2011-03-09", "2010-06-13"), ("2011-03-24", "2011-04-07"), ("2011-04-07", "2011-03-24"),
          ("2011-03-09", "2011-04-07"), ("2010-06-13", "2011-03-24")]
+# pairs with the 2005-08-16 record (pre) and the 2012-12-07 record (post, first-story devices removed)
+PAIRS += [("2005-08-16", "2003-05-26"), ("2003-05-26", "2005-08-16"), ("2005-08-16", "2011-03-09"),
+          ("2011-03-24", "2012-12-07"), ("2011-04-07", "2012-12-07"), ("2012-12-07", "2011-03-24"),
+          ("2005-08-16", "2011-04-07"), ("2010-06-13", "2012-12-07")]          # last two: wrong-hypothesis controls
 POST = lambda e: e > "2011-03-11"
 
 
