@@ -41,16 +41,9 @@ This paper combines them in a staged Bayesian assessment of the Sendai building.
 
 ## 2.1 Building and damping system
 
-The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Four oil dampers per story and direction are installed through chevron braces (Figure 1b, c). They are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 1d), whose mechanical limits are listed in Table 1. Forced-vibration tests show that the dampers raise the first frequency by only about 7% at very small amplitude [@r44].
+The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Four oil dampers per story and direction are installed through chevron braces (Figure 1b, c). They are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 1d). A first-story damper has a piston stroke of 16 mm and a cushion of 8 mm, so an allowable deformation of 24 mm, and a nominal force capacity of 200 kN; an upper-story damper has 8 + 5 = 13 mm and 100 kN. The design maximum forces used to size the orifices were 300 and 200 kN, and the force ratios in this paper refer to the nominal capacities. Forced-vibration tests show that the dampers raise the first frequency by only about 7% at very small amplitude [@r44].
 
 ![Figure 1. The eight-story steel building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) dimensions of the oil damper (adapted from [@r44]).](media/fig1_combined.png){width=6.5in}
-
-Table 1. Mechanical capacity of a single oil damper (design documentation [@r44]). The text of the design report also gives design maximum forces of 300 kN (first story) and 200 kN (upper stories) for the sizing of the orifices, which lie within the prior range of the rupture capacity (Section 3.5); the force ratios in this paper refer to the nominal capacities listed here.
-
-| Location | Piston stroke (mm) | Cushion (mm) | Allowable deformation (mm) | Nominal force capacity (kN) |
-|---|---|---|---|---|
-| First story (1–2F) | 16 | 8 | 24 | 200 |
-| Upper stories (3F–8F) | 8 | 5 | 13 | 100 |
 
 ## 2.2 Damage after the 2011 GEJE
 
@@ -60,9 +53,9 @@ During the GEJE (moment magnitude 9.0–9.1) the peak acceleration at the first 
 
 ## 2.3 Monitoring system and available records
 
-The monitoring system records 16 channels at 200 Hz: horizontal accelerations at the first floor (base input, measured by two redundant accelerometers), fourth floor and eighth floor, and the force and deformation of one EW and one NS damper in the first and eighth stories. The power failed during the mainshock, whose first-floor acceleration was retrieved from a separate strong-motion recorder. Table 2 summarizes the records. The 2010-06-13 and 2011-03-24 events had practically the same base acceleration, and the 2011-03-09 foreshock and the 2011-04-07 aftershock bracket the mainshock. The dampers were modified from 2012 onwards [@r9;@r10], so the 2015 record is used only descriptively.
+The monitoring system records 16 channels at 200 Hz: horizontal accelerations at the first floor (base input, measured by two redundant accelerometers), fourth floor and eighth floor, and the force and deformation of one EW and one NS damper in the first and eighth stories. The power failed during the mainshock, whose first-floor acceleration was retrieved from a separate strong-motion recorder. Table 1 summarizes the records. The 2010-06-13 and 2011-03-24 events had practically the same base acceleration, and the 2011-03-09 foreshock and the 2011-04-07 aftershock bracket the mainshock. The dampers were modified from 2012 onwards [@r9;@r10], so the 2015 record is used only descriptively.
 
-Table 2. Earthquake records and peak responses in the EW direction (band-pass 0.1–20 Hz). Damper quantities refer to one device; –: not available, because the first-story damper channel does not follow the story motion (device disconnected after the mainshock, Section 4.1).
+Table 1. Earthquake records and peak responses in the EW direction (band-pass 0.1–20 Hz). Damper quantities refer to one device; –: not available, because the first-story damper channel does not follow the story motion (device disconnected after the mainshock, Section 4.1).
 
 | Event | State | Base (cm/s²) | 4F (cm/s²) | 8F (cm/s²) | 1F damper def. (mm) | 1F damper force (kN) | 8F damper def. (mm) | 8F damper force (kN) |
 |---|---|---|---|---|---|---|---|---|

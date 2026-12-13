@@ -108,7 +108,7 @@ rows.append("| η | class C4 | " + " | ".join(pm(e, "C4 eta, sk", "eta") for e i
 rows.append("| $s_k$ | class C4 | " + " | ".join(pm(e, "C4 eta, sk", "sk") for e in EV) + " |")
 rows.append("| $s_L$ | class C5 | " + " | ".join(pm(e, "C5 eta, sL, sU", "sL") for e in EV) + " |")
 rows.append("| $s_U$ | upper substructure | " + " | ".join(f"{M[e]['upper']['sU_mean']:.2f} [{M[e]['upper']['sU_q05']:.2f}, {M[e]['upper']['sU_q95']:.2f}]" for e in EV) + " |")
-rows.append("| $N_{\\mathrm{eff}}/N$ | 4F acc. / 8F acc. / 8F def. | " + " | ".join("/".join(f"{1/t:.2f}" for t in M[e]["tau"]) for e in EV) + " |")
+# ES: N_eff row omitted  rows.append("| $N_{\\mathrm{eff}}/N$ | 4F acc. / 8F acc. / 8F def. | " + " | ".join("/".join(f"{1/t:.2f}" for t in M[e]["tau"]) for e in EV) + " |")
 T["TABLE_CLASSES"] = "\n".join(rows)
 # --- item 2
 H = json.load(open(A / "item2_hier.json"))["posterior"]
