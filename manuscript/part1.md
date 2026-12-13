@@ -41,11 +41,10 @@ This paper develops such a combination as a staged Bayesian framework in which e
 
 ## 2.1 Building and damping system
 
-The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Oil dampers are installed in every story through chevron braces, four per story in the EW direction (Figure 1b, c). According to the design report, they are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 2); their mechanical limits are listed in Table 1. The rated maximum resistances are used as nominal capacities; the higher orifice design forces of 300 and 200 kN fall within the range considered for the rupture capacity in Section 3.4.
+The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Oil dampers are installed in every story through chevron braces, four per story in the EW direction (Figure 1b, c). According to the design report, they are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 1d); their mechanical limits are listed in Table 1. The rated maximum resistances are used as nominal capacities; the higher orifice design forces of 300 and 200 kN fall within the range considered for the rupture capacity in Section 3.4.
 
-![Figure 1. The eight-story steel building: (a) exterior; (b) damper and sensor layout; (c) damper installation.](media/fig1_combined.png){width=6.5in}
+![Figure 1. The eight-story steel building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) dimensions of the oil damper (adapted from [@r44]).](media/fig1_combined.png){width=6.5in}
 
-![Figure 2. Dimensions of the oil damper (adapted from [@r44]).](media/fig5_damper_dims.png){width=3.6in}
 
 Table 1. Mechanical capacity of a single oil damper (design documentation [@r44]).
 
@@ -56,9 +55,9 @@ Table 1. Mechanical capacity of a single oil damper (design documentation [@r44]
 
 ## 2.2 Damage after the 2011 GEJE
 
-During the GEJE (moment magnitude 9.0–9.1) the peak acceleration at the first floor was 354 cm/s² (EW) and 280 cm/s² (NS). All first-story dampers failed mechanically, with the piston rods separated from the cylinders and extensive oil leakage (Figure 3). The upper-story dampers did not rupture, although oil leakage through worn seals was observed at the third story [@r7] and, according to later reports, at the fourth story [@r8;@qiu]. No significant visible damage to the steel frame was reported [@r7;@r8].
+During the GEJE (moment magnitude 9.0–9.1) the peak acceleration at the first floor was 354 cm/s² (EW) and 280 cm/s² (NS). All first-story dampers failed mechanically, with the piston rods separated from the cylinders and extensive oil leakage (Figure 2). The upper-story dampers did not rupture, although oil leakage through worn seals was observed at the third story [@r7] and, according to later reports, at the fourth story [@r8;@qiu]. No significant visible damage to the steel frame was reported [@r7;@r8].
 
-![Figure 3. First-story oil damper (a) before and (b) after the 2011 GEJE.](media/fig4_combined.png){width=6.3in}
+![Figure 2. First-story oil damper (a) before and (b) after the 2011 GEJE.](media/fig4_combined.png){width=6.3in}
 
 ## 2.3 Monitoring system and available records
 
@@ -78,7 +77,7 @@ The framework is organized by the data typical of a monitored damped building af
 
 ## 3.2 Structural model with explicit dampers
 
-Each horizontal direction is represented by a seven-degree-of-freedom (DOF) shear model (Figure 4) subjected to the base acceleration $\ddot{x}_g$:
+Each horizontal direction is represented by a seven-degree-of-freedom (DOF) shear model (Figure 3) subjected to the base acceleration $\ddot{x}_g$:
 
 $$\mathbf{M}\ddot{\mathbf{x}}+\left(\mathbf{C}_f+\mathbf{C}_d\right)\dot{\mathbf{x}}+\left(\mathbf{K}_f+\mathbf{K}_d\right)\mathbf{x}=-\mathbf{M}\mathbf{1}\ddot{x}_g \qquad (1)$$
 
@@ -86,7 +85,7 @@ where $\mathbf{x}$ is the displacement relative to the base, $\mathbf{M}=\mathrm
 
 $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
-![Figure 4. (a) Seven-degree-of-freedom shear model with frame and damper elements, sensor locations and the substructure interface at the fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
+![Figure 3. (a) Seven-degree-of-freedom shear model with frame and damper elements, sensor locations and the substructure interface at the fourth floor; (b) upper substructure (stories 3–7) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
 
 ## 3.3 Stages 0 and 1: device state, damper law and baseline
 
@@ -116,7 +115,7 @@ where $f_M$ is the Maxwell force. Contact persists while the force pushes the pi
 
 For each record, seven model classes are compared by their evidence. All share the frame shape identified on 2011-03-09, with the frame damping as a nuisance parameter. The first-story damper contribution is scaled by an efficiency $\eta$ (uniform on [0, 1.5]) relative to the amplitude-matched pre-earthquake record, and the frame stiffness is scaled globally ($s_k$) or separately for stories 1–2 ($s_L$, base to fourth floor) and stories 3–7 ($s_U$, fourth floor to roof), with log-uniform priors. C0 assumes no change, C1 changes only $\eta$, C2 only $s_k$, C3 removes the first-story dampers and scales $s_k$, C4 estimates $\eta$ and $s_k$, and C5 and C6 estimate $s_L$ and $s_U$ with $\eta$ free (C5) or zero (C6). The fourth- and eighth-floor accelerations and the seventh-story deformation are used, and the upper-story dampers follow the law measured by the eighth-story damper in the same record. Stage 3 uses the linear Kelvin law, whose complex stiffness in the first-mode band lies within 0.95–1.11 times that of the SLS fits (Section S3).
 
-Stories 3–7 are also identified as a substructure driven by the measured fourth-floor acceleration [@koh1991] (Figure 4b). It contains no first-story damper and is insensitive to the base and soil, so a stiffness change identified in it cannot be caused by the loss of the first-story dampers or by soil–structure interaction (Section S6).
+Stories 3–7 are also identified as a substructure driven by the measured fourth-floor acceleration [@koh1991] (Figure 3b). It contains no first-story damper and is insensitive to the base and soil, so a stiffness change identified in it cannot be caused by the loss of the first-story dampers or by soil–structure interaction (Section S6).
 
 To separate amplitude dependence from permanent change, each record is divided into 20-s windows (10-s step) with significant response, and the stiffness factor is estimated in each window with the initial state eliminated by least squares. The window estimates $y_w=\ln s_{k,w}$, with posterior standard deviations $s_w$, are modelled hierarchically [@behmanesh2015;@song2019] as
 
