@@ -40,7 +40,7 @@ for n, d in modal.items():
     a_.plot(events[n].peaks["a8_gal"], d["f1"], "o" if pre else "s", ms=4, color="k" if pre else "tab:red",
             mfc="none" if pre else "tab:red")
     right = events[n].peaks["a8_gal"] < 200
-    a_.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=5.5, xytext=(5 if right else -5, 0),
+    a_.annotate(n[2:], (events[n].peaks["a8_gal"], d["f1"]), fontsize=5.5, xytext=(5 if right else -5, -6 if n == "2011-03-24" else 0),
                 ha="left" if right else "right", va="center", textcoords="offset points")
 # long-term records (2011-07 aftershocks; 2014-2017 after the repair), same estimator as above (item16_longterm.py)
 import json as _json
@@ -58,7 +58,7 @@ a_.legend(fontsize=5.5, loc="lower left", handlelength=1.0, borderaxespad=0.3, f
 a_.axhline(fcheck["2010-06-13"]["no_1F_dampers"], color="tab:blue", ls=":", lw=0.8)
 a_.text(3.3, fcheck["2010-06-13"]["no_1F_dampers"] - 0.002, "2010 model without 1F dampers", fontsize=5.5, color="tab:blue",
         ha="left", va="top")
-a_.set_xlim(3, 700); a_.set_ylim(0.70, 0.895)
+a_.set_xlim(3, 700); a_.set_ylim(0.66, 0.895)
 a_.set_xscale("log"); a_.set_xlabel("8F peak acceleration (cm/s²)"); a_.set_ylabel("fundamental frequency (Hz)")
 a_.set_title("(c) frequency versus amplitude", fontsize=8)
 fig.tight_layout(); fig.savefig(FIG / "fig_frequency_combined.png"); plt.close(fig)
