@@ -9,12 +9,12 @@ from scipy import signal
 from bldg.io import EVENTS, LONGTERM, read_csv_event, load_accel, FS
 from bldg.modal import transfer, peak
 
-GROUP = lambda n: "pre" if n < "2011-03-11" else ("after_2011" if n < "2012" else "repaired")
+GROUP = lambda n: "pre" if n < "2011-03-11" else ("after_2011" if n < "2012" else ("interim" if n < "2013" else "repaired"))
 rows = []
 recs = {}
 for n, (fname, _) in EVENTS.items():
-    if n == "2015-05-13":
-        continue                        # taken from LONGTERM (same file) below
+    if n in LONGTERM:
+        continue                        # 100 Hz records, taken from LONGTERM (same file) below
     raw = read_csv_event(fname); raw = raw - raw[: int(5 * FS)].mean(0)
     recs[n] = ({"1F": {"NS": raw[:, 0] / 100, "EW": raw[:, 1] / 100}, "8F": {"NS": raw[:, 4] / 100, "EW": raw[:, 5] / 100}}, FS)
 for n in LONGTERM:

@@ -35,11 +35,12 @@ MASS = np.array([233470.0, 173638.0, 168178.0, 166590.0, 166590.0, 164979.0, 158
 
 EVENTS = {  # file, date label, magnitude/notes
     "2003-05-26": ("030526.csv", "pre"),
-    "2005-08-16": ("050816-01.csv", "pre"),
+    "2005-08-16": ("050816.csv", "pre"),       # 2005-08-16 Miyagi-oki (MJ 7.2); 050816-01.csv is a small aftershock of 08-17
     "2010-06-13": ("100613-E02.csv", "pre"),
     "2011-03-09": ("110309.csv", "pre"),
     "2011-03-24": ("110324.csv", "post"),
     "2011-04-07": ("110407.csv", "post"),
+    "2012-12-07": ("121207.csv", "post"),      # no first-story devices (dampers removed, bearings installed Feb 2013)
     "2015-05-13": ("2015-05-13.csv", "post"),
 }
 
@@ -60,7 +61,23 @@ def read_csv_event(fname: str) -> np.ndarray:
         p = [v for v in l.split(",") if v.strip() != ""]
         if len(p) >= 16 and p[0].lstrip()[:1] in "-0123456789":
             out.append([float(v) for v in p[-16:]])
-    return np.asarray(out)
+    out = np.asarray(out)
+    if fname == "050816.csv":   # isolated glitches (<30 ms) on both 8F accelerometers at 46.5, 49.26 and 50.6 s
+        out = despike(out, cols=(4, 5))
+    if fname == "130804.csv":   # single-sample glitch at 33.34 s on the 1F accelerometers
+        out = despike(out, cols=(0, 1, 6, 7), thr=30.0)
+    return out
+
+
+def despike(a, cols, thr=60.0, k=9, pad=2):
+    """Replace samples deviating from a running median by more than thr (recorded units) by linear interpolation."""
+    a = a.copy()
+    for c in cols:
+        x = a[:, c]; r = x - signal.medfilt(x, k)
+        bad = np.abs(r) > thr
+        bad = np.convolve(bad, np.ones(2 * pad + 1), "same") > 0
+        i = np.arange(len(x)); a[bad, c] = np.interp(i[bad], i[~bad], x[~bad])
+    return a
 
 
 # long-term records. 2011-07: 16-ch system, 100 Hz, 1F damper channels flat, 8F damper channels working.
@@ -69,13 +86,14 @@ def read_csv_event(fname: str) -> np.ndarray:
 # 2016-2017: new 12-ch system (1F/3F/6F/8F x NS/EW/UD, 100 Hz, ASCII per channel)
 LONGTERM = {
     "2011-07-25": "110725.csv", "2011-07-31": "110731.csv",
+    "2012-12-07": "121207.csv", "2013-08-04": "130804.csv",
     "2014-02-06": "140206.csv", "2014-02-08a": "140208a.csv", "2014-02-08b": "140208b.csv",
     "2014-06-09": "140609.csv", "2014-06-15": "140615.csv", "2014-06-16": "140616.csv",
     "2014-11-20": "141120.csv", "2015-05-13": "2015-05-13.csv",
     "2016-11-12": "161112/", "2016-11-22": "161122/", "2016-12-28": "161228/",
     "2016-12-31": "161231/", "2017-02-28": "170228/",
 }
-ADD_FILES = {"030526.csv"} | {v for v in LONGTERM.values() if v.endswith(".csv") and v != "2015-05-13.csv"}
+ADD_FILES = {"030526.csv", "050816.csv"} | {v for v in LONGTERM.values() if v.endswith(".csv") and v != "2015-05-13.csv"}
 
 
 def load_accel(name: str) -> tuple[dict, float]:
@@ -131,7 +149,7 @@ class Event:
     peaks: dict = field(default_factory=dict)
 
 
-DECIMATED = {"2015-05-13"}  # file header: decimation ON, 30001 samples over 300 s -> dt = 0.01 s
+DECIMATED = {"2015-05-13", "2012-12-07"}  # file header: decimation ON, 30001 samples over 300 s -> dt = 0.01 s
 
 
 # channel indices (0-based) and signs per direction: (a0, a4, a8, F1, F7, u1, u7) and signs of (u1, F1, u7, F7)
