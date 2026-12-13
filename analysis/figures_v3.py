@@ -192,7 +192,8 @@ print("tracking figures done")
 # ------------------------------------------------ item 7: validation
 if (RES / "item7_validation.json").exists():
     V = json.load(open(RES / "item7_validation.json"))
-    fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.8), gridspec_kw={"width_ratios": [1.4, 1.6, 0.9]})
+    fig = plt.figure(figsize=(7.2, 4.7)); gs = fig.add_gridspec(2, 3, width_ratios=[1, 1, 0.55], height_ratios=[1, 1])
+    ax = [fig.add_subplot(gs[0, :2]), fig.add_subplot(gs[1, :]), fig.add_subplot(gs[0, 2])]
     labs, blind, selfv, infl, wrong = [], [], [], [], []
     for r in V["cross"]:
         SH = {"2003-05-26": "2003", "2005-08-16": "2005", "2010-06-13": "2010", "2011-03-09": "3/9", "2011-03-24": "3/24", "2011-04-07": "4/7", "2012-12-07": "2012"}
@@ -204,7 +205,7 @@ if (RES / "item7_validation.json").exists():
     ax[0].bar(x - 0.2, selfv, 0.4, color="0.7", label="fit to target (not blind)")
     ax[0].bar(x + 0.2, blind, 0.4, color=["tab:red" if w else "tab:blue" for w in wrong], label="blind prediction")
     ax[0].set_xticks(x); ax[0].set_xticklabels([l.replace("\n", " ") for l in labs], fontsize=6.5, rotation=35, ha="right"); ax[0].set_ylabel("mean NRMSE (a4, a8, u7)")
-    ax[0].legend(fontsize=6); ax[0].set_title("(a) cross-event prediction (red: pre→post)", fontsize=8)
+    ax[0].set_ylim(0, 1.65); ax[0].legend(fontsize=6, loc="upper left", ncol=2); ax[0].set_title("(a) cross-event prediction (red: pre→post)", fontsize=8)
     # (b) calibration of 90 % intervals: current (posterior + source error) vs proposed (embedded variability)
     C13 = []
     for d, suf in (("EW", ""), ("NS", "_NS")):
@@ -220,8 +221,8 @@ if (RES / "item7_validation.json").exists():
         ax[1].bar(xb - 0.2, [cov(p, "M0") for _, p in C13], 0.4, color="0.65", label="current")
         ax[1].bar(xb + 0.2, [cov(p, "M3") for _, p in C13], 0.4, color=["tab:red" if p["wrong_hypothesis"] else "tab:blue" for _, p in C13], label="embedded variability")
         ax[1].axhline(0.9, color="k", ls="--", lw=0.7)
-        ax[1].set_xticks(xb); ax[1].set_xticklabels([f"{d} {SH[p['source']]}→{SH[p['target']]}" for d, p in C13], rotation=60, ha="right", fontsize=5.5)
-        ax[1].set_ylim(0, 1.05); ax[1].set_ylabel("coverage of 90% intervals"); ax[1].legend(fontsize=5.5, loc="lower left")
+        ax[1].set_xticks(xb); ax[1].set_xticklabels([f"{d} {SH[p['source']]}→{SH[p['target']]}" for d, p in C13], rotation=60, ha="right", fontsize=6)
+        ax[1].set_ylim(0, 1.18); ax[1].set_ylabel("coverage of 90% intervals"); ax[1].legend(fontsize=6, loc="upper left", ncol=2)
         ax[1].set_title("(b) blind interval calibration", fontsize=8)
     L = V["loso"]; ch = list(L.keys())
     ax[2].plot([L[c]["self"] for c in ch], [L[c]["nrmse_heldout"] for c in ch], "o", color="tab:blue")

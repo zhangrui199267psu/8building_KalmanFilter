@@ -16,4 +16,4 @@ Figure 15: vector PDF + PNG (2139x789 px)  <- fig_v3_hierarchical.png
 Figure 16: vector PDF + PNG (2139x939 px)  <- fig_v4_tracking_synthetic.png
 Figure 17: vector PDF + PNG (2139x1358 px)  <- fig_v4_tracking_EW.png
 Figure 18: vector PDF + PNG (2139x1358 px)  <- fig_v4_tracking_NS.png
-Figure 19: vector PDF + PNG (2157x819 px)  <- fig_v4_validation.png
+Figure 19: vector PDF + PNG (2157x1388 px)  <- fig_v4_validation.png

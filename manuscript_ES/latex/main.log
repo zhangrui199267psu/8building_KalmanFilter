@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  13 DEC 2026 20:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  13 DEC 2026 22:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -993,6 +993,8 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 240.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 240.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 240.
  [11]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 244.
@@ -1428,12 +1430,12 @@ File: figures/fig07.pdf Graphic file (type pdf)
 <use figures/fig07.pdf>
 Package pdftex.def Info: figures/fig07.pdf  used on input line 371.
 (pdftex.def)             Requested size: 455.24411pt x 157.26266pt.
-<figures/fig08.pdf, id=376, 515.28821pt x 255.12062pt>
+ [17 <./figures/fig07.pdf>]
+<figures/fig08.pdf, id=393, 515.28821pt x 255.12062pt>
 File: figures/fig08.pdf Graphic file (type pdf)
 <use figures/fig08.pdf>
 Package pdftex.def Info: figures/fig08.pdf  used on input line 382.
 (pdftex.def)             Requested size: 455.24411pt x 225.3944pt.
- [17 <./figures/fig07.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 410.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1581,19 +1583,18 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 552.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 552.
- [24 <./figures/fig13.pdf>]
-<figures/fig15.pdf, id=564, 515.86488pt x 190.88438pt>
+<figures/fig15.pdf, id=543, 515.86488pt x 190.88438pt>
 File: figures/fig15.pdf Graphic file (type pdf)
 <use figures/fig15.pdf>
 Package pdftex.def Info: figures/fig15.pdf  used on input line 556.
 (pdftex.def)             Requested size: 455.24411pt x 168.45935pt.
- [25 <./figures/fig14.pdf> <./figures/fig15.pdf>]
-<figures/fig16.pdf, id=645, 515.34293pt x 226.21638pt>
+ [24] [25 <./figures/fig13.pdf> <./figures/fig14.pdf> <./figures/fig15.pdf>]
+<figures/fig16.pdf, id=644, 515.34293pt x 226.21638pt>
 File: figures/fig16.pdf Graphic file (type pdf)
 <use figures/fig16.pdf>
 Package pdftex.def Info: figures/fig16.pdf  used on input line 565.
 (pdftex.def)             Requested size: 455.24411pt x 199.84422pt.
-<figures/fig17.pdf, id=646, 515.64642pt x 327.38371pt>
+<figures/fig17.pdf, id=645, 515.64642pt x 327.38371pt>
 File: figures/fig17.pdf Graphic file (type pdf)
 <use figures/fig17.pdf>
 Package pdftex.def Info: figures/fig17.pdf  used on input line 572.
@@ -1601,18 +1602,18 @@ Package pdftex.def Info: figures/fig17.pdf  used on input line 572.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 573.
  [26 <./figures/fig16.pdf> <./figures/fig17.pdf>]
-<figures/fig18.pdf, id=685, 515.64642pt x 327.38371pt>
+<figures/fig18.pdf, id=684, 515.64642pt x 327.38371pt>
 File: figures/fig18.pdf Graphic file (type pdf)
 <use figures/fig18.pdf>
 Package pdftex.def Info: figures/fig18.pdf  used on input line 585.
 (pdftex.def)             Requested size: 364.19667pt x 231.23515pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 586.
-<figures/fig19.pdf, id=686, 519.80257pt x 197.30342pt>
+<figures/fig19.pdf, id=685, 519.80257pt x 334.58601pt>
 File: figures/fig19.pdf Graphic file (type pdf)
 <use figures/fig19.pdf>
 Package pdftex.def Info: figures/fig19.pdf  used on input line 596.
-(pdftex.def)             Requested size: 455.24411pt x 172.80263pt.
+(pdftex.def)             Requested size: 455.24411pt x 293.03772pt.
  [27] [28 <./figures/fig18.pdf> <./figures/fig19.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 616.
@@ -1632,7 +1633,7 @@ Here is how much of TeX's memory you used:
  34526 multiletter control sequences out of 15000+600000
  638419 words of font info for 191 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,14n,79p,1791b,791s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,79p,1787b,791s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/txfonts/rtxbmi.pfb></usr/share/texlive/texmf-dist/
@@ -1646,10 +1647,10 @@ nts/type1/public/txfonts/txsyc.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 b8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/s
 hare/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (38 pages, 8125621 bytes).
+Output written on main.pdf (38 pages, 8127094 bytes).
 PDF statistics:
- 911 PDF objects out of 1000 (max. 8388607)
- 639 compressed objects within 7 object streams
+ 906 PDF objects out of 1000 (max. 8388607)
+ 634 compressed objects within 7 object streams
  180 named destinations out of 1000 (max. 500000)
  272 words of extra memory for PDF output out of 10000 (max. 10000000)
 
