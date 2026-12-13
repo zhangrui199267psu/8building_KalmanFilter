@@ -84,7 +84,7 @@ The building is an eight-story steel office building completed in 2003 (Figure 1
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig01.png}
-\caption{The eight-story steel building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) dimensions of the oil damper (adapted from \cite{r44}).}
+\caption{The building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) oil damper (adapted from \cite{r44}).}
 \label{fig:1}
 \end{figure}
 
@@ -105,7 +105,7 @@ The monitoring system records 16 channels at 200 Hz: horizontal accelerations at
 
 \begin{table}[!tbp]
 \centering
-\caption{Earthquake records and peak responses in the EW direction (band-pass 0.1–20 Hz). Damper quantities refer to one device; –: not available, because the first-story damper channel does not follow the story motion (device disconnected after the mainshock, Section 4.1).}
+\caption{Earthquake records and peak EW responses (one damper; –: not available).}
 \label{tab:1}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.0}
@@ -128,7 +128,7 @@ For practically equal base accelerations (31 and 30 cm/s²), the fundamental fre
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig03.pdf}
-\caption{Transfer functions from the base to the eighth floor for (a) records of equal input amplitude before and after the mainshock and (b) the foreshock and the aftershock; (c) fundamental frequency versus peak eighth-floor acceleration for the pre-earthquake (open circles) and post-earthquake (filled squares) records, with the frequency of the 2010 model without the first-story dampers (dotted line; Section 4.5).}
+\caption{Base-to-eighth-floor transfer functions: (a) equal-input records; (b) foreshock and aftershock; (c) frequency versus response amplitude (dotted: 2010 model without first-story dampers).}
 \label{fig:3}
 \end{figure}
 
@@ -157,7 +157,7 @@ f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig04.pdf}
-\caption{(a) Seven-degree-of-freedom shear model with frame and damper elements, sensor locations and the substructure interface at the fourth floor; (b) upper substructure (fourth to eighth stories) driven by the measured fourth-floor acceleration.}
+\caption{(a) Shear model with dampers and sensors; (b) upper substructure driven by the fourth-floor acceleration.}
 \label{fig:4}
 \end{figure}
 
@@ -310,7 +310,7 @@ Before the mainshock, the first-story damper deformation followed the story moti
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig05.pdf}
-\caption{Sensor-level evidence for the first-story damper: deformation versus fourth-floor displacement relative to the base on (a) 2011-03-09 and (b) 2011-04-07; (c) static offsets of the damper channels across the records (deformation in mm, force in kN; the 2015 record belongs to the retrofitted configuration and is not interpreted).}
+\caption{First-story damper deformation versus story displacement on (a) 2011-03-09 and (b) 2011-04-07; (c) static channel offsets.}
 \label{fig:5}
 \end{figure}
 
@@ -319,13 +319,13 @@ Figure 6 shows the measured force--deformation relations, and Table 2 lists the 
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig06.pdf}
-\caption{Measured force–deformation relations of the first-story (1F) and eighth-story (8F) dampers and the fitted equivalent Kelvin law.}
+\caption{Measured damper force–deformation relations and fitted Kelvin law.}
 \label{fig:6}
 \end{figure}
 
 \begin{table}[!tbp]
 \centering
-\caption{Properties of a single oil damper identified from measured force and deformation (EW): equivalent Kelvin law and record-specific SLS law (Eq. (3)); the last two rows give the eighth-story SLS parameters fitted jointly to the pre- and to the post-earthquake records. $R^2=1-\mathrm{NRMSE}^2$ of the force; –: not fitted (disconnected first-story dampers).}
+\caption{Identified single-damper properties (EW; –: disconnected damper).}
 \label{tab:2}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.0}
@@ -356,13 +356,13 @@ Table 3 lists the frame parameters identified from the two pre-earthquake record
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig07.pdf}
-\caption{Measured and simulated responses of the identified baseline model (2011-03-09): (a) fourth-floor and (b) eighth-floor accelerations; (c) first-story and (d) eighth-story damper deformations.}
+\caption{Baseline fit (2011-03-09): (a, b) fourth- and eighth-floor accelerations; (c, d) first- and eighth-story damper deformations.}
 \label{fig:7}
 \end{figure}
 
 \begin{table}[!tbp]
 \centering
-\caption{Identified frame parameters and fit quality: output error (formal 1σ), AEKF (cross-check), and TMCMC with SLS dampers (posterior mean, 90\% interval).}
+\caption{Identified frame parameters and fit quality.}
 \label{tab:3}
 \small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
@@ -394,7 +394,7 @@ In the mainshock, without a stroke limit, the first-story piston travel has a me
 
 \begin{table}[!tbp]
 \centering
-\caption{Reconstructed mainshock demand per damper. Kelvin: equivalent-linear reference; SLS: posterior-predictive model without stroke limit (median, 5–95\% range in parentheses). P(stroke end): probability that the piston travel exceeds the allowable travel. Force: SLS median against the rated force. Stories are labelled by the floor at their bottom.}
+\caption{Reconstructed mainshock demand per damper (median, 5–95\% range).}
 \label{tab:4}
 \small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
@@ -418,21 +418,21 @@ With contact and rupture modelled, the first-story piston reaches the stroke end
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig08.pdf}
-\caption{Posterior-predictive mainshock reconstruction: (a) peak piston travel without stroke limit versus allowable travel; (b) times of first stroke-end contact and of rupture of the first-story dampers; (c) prior and posterior of the rupture capacities given the observed damage; (d) fragility curves for the scaled mainshock record.}
+\caption{Mainshock reconstruction: (a) piston travel; (b) contact and rupture times; (c) rupture capacities; (d) fragility curves.}
 \label{fig:8}
 \end{figure}
 
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig09.pdf}
-\caption{Equivalent-linear reference reconstruction with Kelvin dampers: (a) peak damper deformation and (b) peak force per damper for the 2011-03-09 and 2010 baselines with intact dampers and for the 2011-03-09 baseline with rupture of the first-story dampers at their stroke capacity (shading: 5–95\% Monte Carlo range; black bars: allowable travel and rated force); (c) force–deformation response of one first-story damper of the intact model (dashed box: ±24 mm and ±200 kN).}
+\caption{Equivalent-linear reconstruction: (a) damper deformation; (b) damper force; (c) first-story damper response (box: limits).}
 \label{fig:9}
 \end{figure}
 
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig10.pdf}
-\caption{Typical accepted posterior-predictive sample: (a) first-story drift without stroke limit and with contact and rupture; (b) force–deformation response of one first-story device up to rupture (dotted: its rupture capacity); (c) piston travel with the ±24 mm limit up to rupture (vertical dotted line); (d) cumulative work on one device, with 2, 4 and 8 integration substeps per sample.}
+\caption{Accepted sample: (a) first-story drift; (b) force–deformation; (c) piston travel; (d) cumulative work.}
 \label{fig:10}
 \end{figure}
 
@@ -444,7 +444,7 @@ These conclusions are robust to the damper law and the frame assumptions (Table 
 
 \begin{table}[!tbp]
 \centering
-\caption{Sensitivity of the first-story demand and of the conditioned rupture to the damper law and the frame assumptions (independent runs of 3000 samples). Travel and force: no stroke limit, median and 5–95\% range; first contact and rupture time: medians of the accepted samples (–: too few); accepted: fraction reproducing the observed damage. Reference: SLS interpolated between the 2011-03-09 and 2010 fits; Law 03-09, Law 2010: SLS of one record; MP: nonlinear Maxwell law; $v^{0.5}$, $v^{2}$: square-root and quadratic dashpots; τ: between-record stiffness spread; Soft.: 20\% frame softening from the start or between 40 and 90 s; Wide: capacities U(50, 1000) kN.}
+\caption{Sensitivity of the first-story demand and rupture to the damper law and frame assumptions.}
 \label{tab:5}
 \small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
@@ -474,7 +474,7 @@ Table 6 and Figure 11a compare the model classes. In both control records the cl
 
 \begin{table}[!tbp]
 \centering
-\caption{Bayesian model-class selection: log-evidence relative to the best class of each record (0 = best) and posterior means and 90\% intervals of the key parameters.}
+\caption{Model-class selection: relative log-evidence (0 = best) and key parameters.}
 \label{tab:6}
 \small
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
@@ -501,7 +501,7 @@ $s_U$ & upper substructure & 1.11 [1.10, 1.12] & 1.04 [1.03, 1.04] & 0.81 [0.80,
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig11.pdf}
-\caption{Post-earthquake model-class selection: (a) log-evidence relative to the best class of each record (symmetric logarithmic axis, linear between 0 and −10; dotted line: −5); (b) posterior of the first-story damper efficiency (class C4); (c) stiffness factors of the lower stories (class C5) and of the upper substructure.}
+\caption{Model-class selection: (a) relative log-evidence; (b) damper efficiency; (c) stiffness factors.}
 \label{fig:11}
 \end{figure}
 
@@ -512,14 +512,14 @@ The rejection of the single-cause classes is robust to the error model and the p
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig12.pdf}
-\caption{Sensitivity of the post-earthquake model-class selection to the prediction-error model and the priors (Section 3.6; wide prior: doubled prior ranges): (a) log Bayes factors of the best class against the single-cause classes C1 and C2; (b) first-story damper efficiency $\eta$ (median and 90\% interval) and upper-story stiffness factor $s_U$ of class C5.}
+\caption{Sensitivity of the class selection: (a) log Bayes factors against C1 and C2; (b) $\eta$ and $s_U$ of class C5.}
 \label{fig:12}
 \end{figure}
 
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig13.pdf}
-\caption{Joint posterior of the first-story damper efficiency $\eta$ and the frame damping ratio $\zeta_f$ (class C5, no damping bound) for the post-earthquake records: (a, b) EW; (c, d) NS.}
+\caption{Joint posterior of $\eta$ and $\zeta_f$ after the mainshock: (a, b) EW; (c, d) NS.}
 \label{fig:13}
 \end{figure}
 
@@ -530,7 +530,7 @@ The hierarchical model (Figure 14) separates amplitude dependence from permanent
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig14.pdf}
-\caption{Hierarchical amplitude-dependent model of the effective frame stiffness: (a) window estimates (±2σ) with posterior median relations and 95\% bands before and after the mainshock; (b) posterior of the post-to-pre stiffness ratio at equal amplitude.}
+\caption{Hierarchical stiffness model: (a) window estimates and fitted relations; (b) post-to-pre stiffness ratio.}
 \label{fig:14}
 \end{figure}
 
@@ -539,14 +539,14 @@ The within-record tracker supports the assumption of constant parameters. On syn
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig15.pdf}
-\caption{Synthetic validation of the joint EKF–RTS tracker on the 2011-04-07 base input with constant parameters, a stiffness step, a damper loss and both: true and smoothed stiffness factor (top) and first-story damper efficiency (bottom); the stiffness-only tracker is shown for comparison.}
+\caption{Synthetic test of the tracker: stiffness factor (top) and damper efficiency (bottom).}
 \label{fig:15}
 \end{figure}
 
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig16.pdf}
-\caption{Within-record tracking (EW): smoothed frame-stiffness factor and first-story damper efficiency with ±2σ bands, and the 5-s RMS envelope of the eighth-floor acceleration.}
+\caption{Within-record tracking (EW) with ±2σ bands and response envelope.}
 \label{fig:16}
 \end{figure}
 
@@ -557,7 +557,7 @@ The NS direction, analysed independently with its own sensors and dampers, repro
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig17.pdf}
-\caption{Within-record tracking (NS): smoothed frame-stiffness factor and first-story damper efficiency with ±2σ bands, and the 5-s RMS envelope of the eighth-floor acceleration. Efficiencies outside 0–1 are non-physical and reflect model error.}
+\caption{Within-record tracking (NS) with ±2σ bands and response envelope.}
 \label{fig:17}
 \end{figure}
 
@@ -568,7 +568,7 @@ Figure 18a summarizes the blind cross-event predictions. The post-earthquake mod
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig18.pdf}
-\caption{Validation: (a) blind cross-event predictions (blue: correct configuration; red: pre-earthquake model applied to post-earthquake records) compared with fits to the target record; (b) coverage of the 90\% blind predictive intervals for the conventional construction (grey) and with embedded stiffness variability (blue: valid pairs; red: wrong-hypothesis controls), EW and NS; (c) leave-one-sensor-out test for 2011-04-07.}
+\caption{Validation: (a) blind cross-event predictions; (b) coverage of 90\% intervals; (c) leave-one-sensor-out test.}
 \label{fig:18}
 \end{figure}
 
@@ -576,7 +576,7 @@ Figure 18b and Table 7 compare the blind predictive intervals for the 8 valid so
 
 \begin{table}[!tbp]
 \centering
-\caption{Calibration of blind cross-event predictions (EW and NS; 8 valid pairs, 4 wrong-hypothesis controls): conventional construction (constant stiffness, prediction error at the source error level) and proposed construction (embedded hierarchical stiffness variability, Eq. (14)). Coverage of the 90\% intervals (mean and lowest pair), mean width and interval score normalized by the RMS response, and NRMSE of the predictive median.}
+\caption{Calibration of blind cross-event predictions (EW and NS).}
 \label{tab:7}
 \footnotesize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}

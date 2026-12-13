@@ -43,7 +43,7 @@ This paper combines them in a staged Bayesian assessment of the Sendai building.
 
 The building is an eight-story steel office building completed in 2003 (Figure 1a), approximately 34.2 m high, with plan dimensions of 48 m (east–west, EW) by 9.6 m (north–south, NS). The first two stories form an 8 m atrium, treated as one story; the upper stories are 3.8 m high. The floor masses, derived from the structural drawings, are 233, 174, 168, 167, 167, 165 and 158 t from the third floor to the roof. Four oil dampers per story and direction are installed through chevron braces (Figure 1b, c). They are viscoelastically sealed turbulent-flow oil dampers with a displacement limiter [@r44] (Figure 1d). A first-story damper has a piston stroke of 16 mm and a cushion of 8 mm, so an allowable deformation of 24 mm, and a nominal force capacity of 200 kN; an upper-story damper has 8 + 5 = 13 mm and 100 kN. The design maximum forces used to size the orifices were 300 and 200 kN, and the force ratios in this paper refer to the nominal capacities. Forced-vibration tests show that the dampers raise the first frequency by only about 7% at very small amplitude [@r44].
 
-![Figure 1. The eight-story steel building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) dimensions of the oil damper (adapted from [@r44]).](media/fig1_combined.png){width=6.5in}
+![Figure 1. The building: (a) exterior; (b) damper and sensor layout; (c) damper installation; (d) oil damper (adapted from [@r44]).](media/fig1_combined.png){width=6.5in}
 
 ## 2.2 Damage after the 2011 GEJE
 
@@ -55,7 +55,7 @@ During the GEJE (moment magnitude 9.0–9.1) the peak acceleration at the first 
 
 The monitoring system records 16 channels at 200 Hz: horizontal accelerations at the first floor (base input, measured by two redundant accelerometers), fourth floor and eighth floor, and the force and deformation of one EW and one NS damper in the first and eighth stories. The power failed during the mainshock, whose first-floor acceleration was retrieved from a separate strong-motion recorder. Table 1 summarizes the records. The 2010-06-13 and 2011-03-24 events had practically the same base acceleration, and the 2011-03-09 foreshock and the 2011-04-07 aftershock bracket the mainshock. The dampers were modified from 2012 onwards [@r9;@r10], so the 2015 record is used only descriptively.
 
-Table 1. Earthquake records and peak responses in the EW direction (band-pass 0.1–20 Hz). Damper quantities refer to one device; –: not available, because the first-story damper channel does not follow the story motion (device disconnected after the mainshock, Section 4.1).
+Table 1. Earthquake records and peak EW responses (one damper; –: not available).
 
 | Event | State | Base (cm/s²) | 4F (cm/s²) | 8F (cm/s²) | 1F damper def. (mm) | 1F damper force (kN) | 8F damper def. (mm) | 8F damper force (kN) |
 |---|---|---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@ TABLE2ROWS
 
 For practically equal base accelerations (31 and 30 cm/s²), the fundamental frequency in the EW direction, taken from the peak of the transfer function from the base to the eighth floor, dropped from 0.879 Hz (2010-06-13) to 0.747 Hz (2011-03-24), a reduction of 15% (Figure 3a). Between the foreshock and the aftershock it dropped from 0.844 to 0.770 Hz, although the aftershock response was 2.5 times larger (Figure 3b), and all post-earthquake records lie well below the pre-earthquake trend of frequency against response amplitude (Figure 3c). Earlier studies attributed this drop to the loss of damper stiffness [@r7;@r8;@r10]. The 2015 record (0.822 Hz) belongs to the retrofitted configuration and is not interpreted further.
 
-![Figure 3. Transfer functions from the base to the eighth floor for (a) records of equal input amplitude before and after the mainshock and (b) the foreshock and the aftershock; (c) fundamental frequency versus peak eighth-floor acceleration for the pre-earthquake (open circles) and post-earthquake (filled squares) records, with the frequency of the 2010 model without the first-story dampers (dotted line; Section 4.5).](figures/fig_frequency_combined.png){width=6.5in}
+![Figure 3. Base-to-eighth-floor transfer functions: (a) equal-input records; (b) foreshock and aftershock; (c) frequency versus response amplitude (dotted: 2010 model without first-story dampers).](figures/fig_frequency_combined.png){width=6.5in}
 
 # 3. Staged Bayesian assessment
 
@@ -81,7 +81,7 @@ where $\mathbf{x}$ is the displacement relative to the base, $\mathbf{M}=\mathrm
 
 $$f_{d,i}=c_{d,i}\dot{\delta}_i+k_{d,i}\delta_i \qquad (2)$$
 
-![Figure 4. (a) Seven-degree-of-freedom shear model with frame and damper elements, sensor locations and the substructure interface at the fourth floor; (b) upper substructure (fourth to eighth stories) driven by the measured fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
+![Figure 4. (a) Shear model with dampers and sensors; (b) upper substructure driven by the fourth-floor acceleration.](figures/fig_v4_model.png){width=6.0in}
 
 ## 3.3 Stage 0: device state and damper law
 
