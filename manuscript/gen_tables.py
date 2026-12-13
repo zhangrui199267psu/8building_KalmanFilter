@@ -278,9 +278,10 @@ if C13:
           "M3": "embedded variability", "M4": "M3 + envelope error"}
     rows = ["| Construction | Coverage (min) | Width | Interval score | Median NRMSE | Coverage, controls | Interval score, controls |",
             "|-------------------|----------|-------|---------|---------|---------|---------|"]
-    for m in ("M0", "M1", "M2", "M3", "M4"):
+    NM = {"M0": "Conventional", "M3": "Proposed (embedded variability)"}
+    for m in ("M0", "M3"):
         g, w = G[m], W[m]
-        rows.append(f"| {m}: {NM[m]} | {g['cov']:.2f} ({g['covmin']:.2f}) | {g['width']:.2f} | {g['is']:.2f} | {g['nr']:.2f} | {w['cov']:.2f} | {w['is']:.1f} |")
+        rows.append(f"| {NM[m]} | {g['cov']:.2f} ({g['covmin']:.2f}) | {g['width']:.2f} | {g['is']:.2f} | {g['nr']:.2f} | {w['cov']:.2f} | {w['is']:.1f} |")
     T["TABLE_CALIB"] = "\n".join(rows)
 HS = A / "item13_hier_status.json"
 if HS.exists():
