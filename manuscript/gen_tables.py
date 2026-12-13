@@ -86,7 +86,7 @@ for n, dd in R["dampers"].items():
         rows.append(f"| {n} | {l} | {d['cd']/1e3:.0f} | {d['kd']/1e3:.0f} | {d['r2']:.2f} | {s['c']/1e3:.0f} | {s['kb']/1e3:.0f} | {s['ke']/1e3:.0f} | {1-nr**2:.2f} |")
 for g in ("pre", "post"):
     s = D3["8F_SLS"]["prepost"][g]
-    rows.append(f"| {'2010, 2011-03-09' if g=='pre' else '2011-03-24, 04-07'} (grouped) | 8F | – | – | – | {s['c']/1e3:.0f} | {s['kb']/1e3:.0f} | {s['ke']/1e3:.0f} | – |")
+    rows.append(f"| {'pre (grouped)' if g=='pre' else 'post (grouped)'} | 8F | – | – | – | {s['c']/1e3:.0f} | {s['kb']/1e3:.0f} | {s['ke']/1e3:.0f} | – |")
 T["TABLE_DAMPERS"] = "\n".join(rows)
 # --- items 1, 5
 M = json.load(open(A / "item15_modelsel.json"))
@@ -294,11 +294,11 @@ json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, e
 
 # ======================================================== review: mainshock sensitivity (Table 8)
 MSR = json.load(open(A / "review_mainshock.json"))
-lab = [("base", "Interpolated SLS (reference)"), ("law_0309", "SLS, 2011-03-09 parameters"), ("law_2010", "SLS, 2010 parameters"),
-       ("law_MP", "Nonlinear Maxwell (MP)"), ("law_relief", "Square-root dashpot"), ("law_orifice", "Quadratic (orifice) dashpot"),
-       ("frame_tau", "Frame spread, τ = 0.032"), ("frame_tau_hi", "Frame spread, τ = 0.11"),
-       ("soft_before", "20% softening from the start"), ("soft_during", "20% softening between 40 and 90 s"),
-       ("prior_wide", "Capacities U(50, 1000) kN, shared upper"), ("prior_story", "Capacities U(50, 1000) kN, per story")]
+lab = [("base", "Reference"), ("law_0309", "Law 03-09"), ("law_2010", "Law 2010"),
+       ("law_MP", "MP law"), ("law_relief", "Dashpot $\\propto v^{0.5}$"), ("law_orifice", "Dashpot $\\propto v^{2}$"),
+       ("frame_tau", "τ = 0.032"), ("frame_tau_hi", "τ = 0.11"),
+       ("soft_before", "Soft. 0 s"), ("soft_during", "Soft. 40–90 s"),
+       ("prior_wide", "Wide, shared"), ("prior_story", "Wide, per story")]
 rows = ["| Variant | 1F travel (mm) | 1F Maxwell force (kN) | First contact (s) | Accepted | Rupture time (s) |", "|---|---|---|---|---|---|"]
 f3 = lambda v, d=0: "–" if v is None else f"{v[1]:.{d}f} ({v[0]:.{d}f}–{v[2]:.{d}f})"
 for k, l in lab:

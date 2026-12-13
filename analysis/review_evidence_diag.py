@@ -10,6 +10,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 from multiprocessing import Pool
 from bldg.io import load_event
 from bldg.ident import fit_kelvin
@@ -70,6 +71,10 @@ if __name__ == "__main__":
         ax[k].plot(z, eta, ".", ms=1.5, color="tab:blue")
         ax[k].set_xscale("log"); ax[k].set_xlabel("$\\zeta_f$ (%)"); ax[k].set_title(f"({'abcd'[k]}) {d}, {ev}", fontsize=9)
         ax[k].set_ylim(0, 1.5)
+        ax[k].xaxis.set_minor_formatter(mticker.NullFormatter())
+        ax[k].xaxis.set_major_locator(mticker.LogLocator(base=10, numticks=10))
+        ax[k].set_xticks([0.1, 0.2, 0.5, 1.0]); ax[k].set_xticklabels(["0.1", "0.2", "0.5", "1"])
+        ax[k].set_xlim(min(0.09, z.min() * 0.9), max(1.1, z.max() * 1.1))
     ax[0].set_ylabel("1F efficiency $\\eta$")
     fig.tight_layout(); fig.savefig("figures/fig_review_eta_zeta.png", dpi=300); fig.savefig("figures/fig_review_eta_zeta.pdf"); plt.close(fig)
     if "--no-spread" not in sys.argv:
