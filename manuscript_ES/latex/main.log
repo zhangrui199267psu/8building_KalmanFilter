@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  13 DEC 2026 16:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  13 DEC 2026 16:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -640,7 +640,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
 st/fonts/enc/dvips/base/8r.enc}] [2] [3]
-<figures/fig01.png, id=195, 3011.25pt x 2386.9175pt>
+<figures/fig01.png, id=194, 3011.25pt x 2386.9175pt>
 File: figures/fig01.png Graphic file (type png)
 <use figures/fig01.png>
 Package pdftex.def Info: figures/fig01.png  used on input line 99.
@@ -651,7 +651,7 @@ LaTeX Font Info:    Trying to load font information for TS1+txr on input line 1
 (/usr/share/texlive/texmf-dist/tex/latex/txfonts/ts1txr.fd
 File: ts1txr.fd 2000/12/15 v3.1
 )
-<figures/fig02.png, id=203, 1983.41pt x 682.55pt>
+<figures/fig02.png, id=202, 1983.41pt x 682.55pt>
 File: figures/fig02.png Graphic file (type png)
 <use figures/fig02.png>
 Package pdftex.def Info: figures/fig02.png  used on input line 110.
@@ -663,18 +663,36 @@ File: figures/fig03.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/fig03.pdf  used on input line 144.
 (pdftex.def)             Requested size: 455.24411pt x 149.48477pt.
  [6] [7 <./figures/fig03.pdf>]
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.166 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.166 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.166 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.166 \begin{equation}
+                      
 <figures/fig04.pdf, id=243, 515.28508pt x 356.30176pt>
 File: figures/fig04.pdf Graphic file (type pdf)
 <use figures/fig04.pdf>
 Package pdftex.def Info: figures/fig04.pdf  used on input line 173.
 (pdftex.def)             Requested size: 455.24411pt x 314.78609pt.
- [8
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.183 
-       <./figures/fig04.pdf>]
+ [8 <./figures/fig04.pdf>]
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -975,33 +993,34 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 239.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 239.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 243.
  [11]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 243.
+
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -1049,57 +1068,57 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 255.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 257.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.259 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 259.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.259 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 259.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.259 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 259.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.259 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 259.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 262.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 262.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 264.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 264.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 264.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 264.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 264.
  [12]
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.259 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 259.
+
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.259 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 259.
+
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.259 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 259.
+
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.259 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 259.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 262.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 262.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 264.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 264.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 264.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 264.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 264.
+
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -1367,11 +1386,11 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 314.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 314.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 322.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 322.
  [14]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 322.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 322.
 <figures/fig05.pdf, id=342, 515.08188pt x 161.17581pt>
 File: figures/fig05.pdf Graphic file (type pdf)
 <use figures/fig05.pdf>
@@ -1379,7 +1398,8 @@ Package pdftex.def Info: figures/fig05.pdf  used on input line 326.
 (pdftex.def)             Requested size: 455.24411pt x 142.45488pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 331.
-<figures/fig06.pdf, id=345, 515.28821pt x 139.4836pt>
+ [15 <./figures/fig05.pdf>]
+<figures/fig06.pdf, id=360, 515.28821pt x 139.4836pt>
 File: figures/fig06.pdf Graphic file (type pdf)
 <use figures/fig06.pdf>
 Package pdftex.def Info: figures/fig06.pdf  used on input line 335.
@@ -1402,13 +1422,12 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 361.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 364.
- [15 <./figures/fig05.pdf>]
-<figures/fig07.pdf, id=361, 466.56459pt x 161.17339pt>
+ [16 <./figures/fig06.pdf>]
+<figures/fig07.pdf, id=375, 466.56459pt x 161.17339pt>
 File: figures/fig07.pdf Graphic file (type pdf)
 <use figures/fig07.pdf>
 Package pdftex.def Info: figures/fig07.pdf  used on input line 370.
 (pdftex.def)             Requested size: 455.24411pt x 157.26266pt.
- [16 <./figures/fig06.pdf>]
 <figures/fig08.pdf, id=376, 515.28821pt x 255.12062pt>
 File: figures/fig08.pdf Graphic file (type pdf)
 <use figures/fig08.pdf>
@@ -1449,23 +1468,23 @@ ine 414.
  [17 <./figures/fig07.pdf>] [18 <./figures/fig08.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 436.
-<figures/fig09.pdf, id=412, 515.2857pt x 356.3024pt>
+ [19]
+<figures/fig09.pdf, id=418, 515.2857pt x 356.3024pt>
 File: figures/fig09.pdf Graphic file (type pdf)
 <use figures/fig09.pdf>
 Package pdftex.def Info: figures/fig09.pdf  used on input line 443.
 (pdftex.def)             Requested size: 455.24411pt x 314.78664pt.
-<figures/fig10.pdf, id=413, 515.28246pt x 211.75862pt>
+<figures/fig10.pdf, id=419, 515.28246pt x 211.75862pt>
 File: figures/fig10.pdf Graphic file (type pdf)
 <use figures/fig10.pdf>
 Package pdftex.def Info: figures/fig10.pdf  used on input line 450.
 (pdftex.def)             Requested size: 455.24411pt x 187.09456pt.
-<figures/fig11.pdf, id=414, 520.34402pt x 332.44202pt>
+<figures/fig11.pdf, id=420, 520.34402pt x 332.44202pt>
 File: figures/fig11.pdf Graphic file (type pdf)
 <use figures/fig11.pdf>
 Package pdftex.def Info: figures/fig11.pdf  used on input line 457.
 (pdftex.def)             Requested size: 455.24411pt x 290.86574pt.
- [19] [20 <./figures/fig09.pdf> <./figures/fig10.pdf>] [21 <./figures/fig11.pdf
->]
+ [20 <./figures/fig09.pdf>] [21 <./figures/fig10.pdf> <./figures/fig11.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 491.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1482,6 +1501,7 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 496.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 496.
+ [22]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 521.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1516,7 +1536,7 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 521.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 521.
-<figures/fig12.pdf, id=512, 515.22284pt x 187.76828pt>
+<figures/fig12.pdf, id=518, 515.22284pt x 187.76828pt>
 File: figures/fig12.pdf Graphic file (type pdf)
 <use figures/fig12.pdf>
 Package pdftex.def Info: figures/fig12.pdf  used on input line 526.
@@ -1525,14 +1545,13 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 531.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 531.
- [22]
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 533.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 533.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 533.
  [23 <./figures/fig12.pdf>]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 533.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 533.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 533.
 <figures/fig13.pdf, id=541, 514.61105pt x 182.84541pt>
 File: figures/fig13.pdf Graphic file (type pdf)
 <use figures/fig13.pdf>
@@ -1559,36 +1578,35 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 551.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 551.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 551.
- [24 <./figures/fig13.pdf> <./figures/fig14.pdf>]
-<figures/fig15.pdf, id=615, 515.86488pt x 190.88438pt>
+ [24 <./figures/fig13.pdf>]
+<figures/fig15.pdf, id=564, 515.86488pt x 190.88438pt>
 File: figures/fig15.pdf Graphic file (type pdf)
 <use figures/fig15.pdf>
 Package pdftex.def Info: figures/fig15.pdf  used on input line 555.
 (pdftex.def)             Requested size: 455.24411pt x 168.45935pt.
-<figures/fig16.pdf, id=616, 515.34293pt x 226.21638pt>
+<figures/fig16.pdf, id=565, 515.34293pt x 226.21638pt>
 File: figures/fig16.pdf Graphic file (type pdf)
 <use figures/fig16.pdf>
 Package pdftex.def Info: figures/fig16.pdf  used on input line 564.
 (pdftex.def)             Requested size: 455.24411pt x 199.84422pt.
-<figures/fig17.pdf, id=617, 515.64642pt x 327.38371pt>
+<figures/fig17.pdf, id=566, 515.64642pt x 327.38371pt>
 File: figures/fig17.pdf Graphic file (type pdf)
 <use figures/fig17.pdf>
 Package pdftex.def Info: figures/fig17.pdf  used on input line 571.
-(pdftex.def)             Requested size: 455.24411pt x 289.0427pt.
+(pdftex.def)             Requested size: 364.19667pt x 231.23515pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 572.
- [25 <./figures/fig15.pdf>] [26 <./figures/fig16.pdf> <./figures/fig17.pdf>]
-<figures/fig18.pdf, id=682, 515.64642pt x 327.38371pt>
+ [25 <./figures/fig14.pdf> <./figures/fig15.pdf>] [26 <./figures/fig16.pdf> <./
+figures/fig17.pdf>]
+<figures/fig18.pdf, id=683, 515.64642pt x 327.38371pt>
 File: figures/fig18.pdf Graphic file (type pdf)
 <use figures/fig18.pdf>
 Package pdftex.def Info: figures/fig18.pdf  used on input line 584.
-(pdftex.def)             Requested size: 455.24411pt x 289.0427pt.
+(pdftex.def)             Requested size: 364.19667pt x 231.23515pt.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 585.
  [27 <./figures/fig18.pdf>]
-<figures/fig19.pdf, id=703, 519.80257pt x 197.30342pt>
+<figures/fig19.pdf, id=705, 519.80257pt x 197.30342pt>
 File: figures/fig19.pdf Graphic file (type pdf)
 <use figures/fig19.pdf>
 Package pdftex.def Info: figures/fig19.pdf  used on input line 595.
@@ -1596,7 +1614,7 @@ Package pdftex.def Info: figures/fig19.pdf  used on input line 595.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 615.
  [28 <./figures/fig19.pdf>] [29] [30] [31] [32] [33] [34] [35] [36]
-[37] [38] (./main.aux)
+[37] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1605,13 +1623,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 2AB086E29A5358A23D1798BDA7EADED4;4505.
  ) 
 Here is how much of TeX's memory you used:
- 12928 strings out of 476182
- 191131 string characters out of 5795595
- 1952975 words of memory out of 5000000
+ 12927 strings out of 476182
+ 191124 string characters out of 5795595
+ 1944975 words of memory out of 5000000
  34526 multiletter control sequences out of 15000+600000
  638419 words of font info for 191 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,14n,79p,1760b,791s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,79p,1791b,761s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/txfonts/rtxbmi.pfb></usr/share/texlive/texmf-dist/
@@ -1625,10 +1643,10 @@ nts/type1/public/txfonts/txsyc.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 b8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/s
 hare/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (38 pages, 8123673 bytes).
+Output written on main.pdf (37 pages, 8123085 bytes).
 PDF statistics:
- 908 PDF objects out of 1000 (max. 8388607)
- 638 compressed objects within 7 object streams
- 180 named destinations out of 1000 (max. 500000)
+ 905 PDF objects out of 1000 (max. 8388607)
+ 636 compressed objects within 7 object streams
+ 179 named destinations out of 1000 (max. 500000)
  272 words of extra memory for PDF output out of 10000 (max. 10000000)
 

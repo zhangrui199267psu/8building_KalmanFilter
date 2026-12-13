@@ -64,3 +64,10 @@ for fn in ("part1.md", "part2.md"):
     t = re.sub(r"^Table (\d+)\. .*$", lambda m: f"Table {m.group(1)}. {TABCAP[int(m.group(1))]}", t, flags=re.M)
     (H / fn).write_text(t)
 print("short captions applied")
+
+# ---- ES layout: the two within-record tracking figures are set narrower so that they share a page with text
+WIDTH = {"fig_v4_tracking_EW.png": "5.2in", "fig_v4_tracking_NS.png": "5.2in"}
+t = (H / "part2.md").read_text()
+for fn_, w in WIDTH.items():
+    t = re.sub(r"(\(figures/" + re.escape(fn_) + r"\))\{width=[^}]*\}", r"\1{width=" + w + "}", t)
+(H / "part2.md").write_text(t)
