@@ -5,7 +5,7 @@ Editor-in-Chief
 
 Dear Editor,
 
-We submit the manuscript **"Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake"** by Rui Zhang, Songtao Xue, Kangqian Xu, Zhuoran Yi and Liyu Xie for consideration as a Research Paper in *Engineering Structures*.
+We submit the manuscript **"Bayesian Forensic Assessment of Stroke-Limited Oil-Damper Failure and Distributed Stiffness Loss in a Steel Building during the 2011 Great East Japan Earthquake"** by Rui Zhang, Songtao Xue, Kangqian Xu, Zhuoran Yi and Liyu Xie for consideration as a Research Paper in *Engineering Structures*.
 
 **Summary.** An instrumented eight-story steel building in Sendai lost all its first-story oil dampers during the 2011 Great East Japan Earthquake, which its investigators describe as the first in-service oil-damper failure in an earthquake. A power outage prevented the recording of the mainshock response. The manuscript presents a staged Bayesian forensic assessment of this building based on six records from 2005–2015, including direct measurements of damper force and deformation, to answer three questions: what happened to the dampers during the unrecorded mainshock, why the fundamental frequency dropped after it, and how far these answers can be trusted. The main findings are the following.
 

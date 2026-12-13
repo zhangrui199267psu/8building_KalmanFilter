@@ -1,5 +1,5 @@
 ---
-title: "Bayesian Forensic Assessment of an Oil-Damped Steel Building in the 2011 Great East Japan Earthquake"
+title: "Bayesian Forensic Assessment of Stroke-Limited Oil-Damper Failure and Distributed Stiffness Loss in a Steel Building during the 2011 Great East Japan Earthquake"
 ---
 
 ::: {custom-style="Author"}
@@ -35,7 +35,14 @@ Three questions remain open. First, the mainshock demand on the dampers has only
 
 System identification provides the tools. When the damper model is known, Kalman filter (KF)-based parameter estimation is widely used [@r14;@r15;@r16;@r17;@r18]; when it is unknown, damper forces can be treated as unknown inputs [@r19;@r20;@r21;@r22;@r23;@r24;@r25;@r26;@r27;@r28;@r29], and adaptive filters reduce the sensitivity to the noise covariances [@r30;@r31;@r32;@r33;@r34;@r35;@r36;@r37;@r38;@r39;@r40;@r41;@r42]. Bayesian model updating [@beck] quantifies parameter uncertainty and ranks model classes by their evidence [@ching2007;@muto2008], hierarchical formulations pool data sets with amplitude-dependent parameters [@behmanesh2015;@song2019], substructure identification uses measured interface motion [@koh1991], and correlated prediction errors must be accounted for [@simoen2013]. Maxwell-type models with series stiffness are the accepted baseline for oil and viscous dampers [@akcelyan2018], and end-stroke impact makes their failure brittle [@miyamoto2010;@scozzese2021]. These tools have not been combined for a damped building with incomplete records.
 
-This paper combines them in a staged Bayesian assessment of the Sendai building, in which each method is chosen for the data available at that stage. The contributions are fourfold. First, the state of the dampers is established from their sensors, and the mainshock stroke demand, the time of first contact and the time of rupture are quantified by posterior-predictive simulation with stroke-end contact and rupture, conditioned on the observed damage pattern; the records also show that the first-story dampers entered their cushion zone in the foreshock two days earlier. Second, damper loss and stiffness change are separated by formal model-class selection, a hierarchical amplitude-dependent model and an upper substructure, which overturns the earlier attribution of the frequency drop to the damper failure. Third, the design damper law is checked directly against in-service force measurements. Fourth, blind cross-event predictions whose intervals embed the stiffness variability between events are shown to have calibrated uncertainty on a full-scale building. Section 2 describes the building and the data, Section 3 the methods and Section 4 the results; Section 5 discusses them and Section 6 concludes.
+This paper combines them in a staged Bayesian assessment of the Sendai building, in which each method is chosen for the data available at that stage. Its contributions are as follows:
+
+1. The state of the dampers is established from their sensors, and the mainshock stroke demand and the times of first stroke-end contact and rupture are quantified by posterior-predictive simulation with contact and rupture, conditioned on the observed damage.
+2. Damper loss and stiffness change are separated by model-class selection, a hierarchical amplitude-dependent model and an upper substructure, which overturns the earlier attribution of the frequency drop to the damper failure.
+3. The design damper law is checked against in-service force measurements, and the first-story dampers are shown to have entered their cushion zone in the foreshock two days before the mainshock.
+4. Blind cross-event predictions whose intervals embed the stiffness variability between events are shown to be calibrated on a full-scale building.
+
+Section 2 describes the building and the data, Section 3 the methods and Section 4 the results; Section 5 discusses them and Section 6 concludes.
 
 # 2. Building, observed damage and monitoring data
 
