@@ -105,7 +105,7 @@
 "CALB_WR_IS": "5.9",
 "CALB_NPAIR": "14",
 "CALB_NWRONG": "6",
-"CALB_SEED": "coverage 0.93, interval score 1.69, median NRMSE 0.35",
+"CALB_SEED": "coverage 0.88, interval score 2.02, median NRMSE 0.46",
 "TABLE_CALIB": "| Construction | Coverage (min) | Width | Interval score | Median NRMSE | Coverage, controls | Interval score, controls |\n|-------------------|----------|-------|---------|---------|---------|---------|\n| Conventional | 0.65 (0.41) | 0.75 | 3.59 | 0.50 | 0.48 | 10.9 |\n| Proposed (embedded variability) | 0.87 (0.63) | 1.38 | 2.16 | 0.47 | 0.64 | 5.9 |",
 "HSTAT_EW_BPRE": "−0.020 (95% interval −0.050 to 0.008)",
 "HSTAT_EW_BPOST": "−0.001 (95% interval −0.041 to 0.040)",
@@ -187,5 +187,17 @@
 "V03_IS": "3.6",
 "V03_COVNS": "0.82",
 "V03_SELF": "0.18",
-"CALB_WR_RAT": "2.7"
+"CALB_WR_RAT": "2.7",
+"RC_NV": "7",
+"RC_COV_M0": "0.66",
+"RC_IS_M0": "3.86",
+"RC_COV_M3": "0.84",
+"RC_IS_M3": "2.34",
+"RC_COV_A1": "0.79",
+"RC_IS_A1": "2.55",
+"RC_COV_A2": "0.87",
+"RC_IS_A2": "2.44",
+"RC_COV_A3": "0.79",
+"RC_IS_A3": "3.22",
+"RC_LOO": "1.00 and 0.560 against 0.99 and 0.549"
 }

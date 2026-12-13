@@ -403,3 +403,15 @@ T["V03_SELF"] = f"{np.mean(V['cross'][0]['self_nrmse_target'] and [np.mean(list(
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
 T["CALB_WR_RAT"] = f"{float(T['CALB_WR_IS']) / float(T['CALB_IS_PROP']):.1f}"
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
+
+# --- simpler perturbations (review_calibration) ---
+_RC = json.load(open(A / "review_calibration.json"))
+_V = [p for p in _RC["pairs"] if not p["wrong_hypothesis"]]
+_mm = lambda P, m, k: np.mean([np.mean([p["scores"][m][c][k] for c in ("a4", "a8", "u7")]) for p in P])
+T["RC_NV"] = str(len(_V))
+for m in ("M0", "M3", "A1", "A2", "A3"):
+    T[f"RC_COV_{m}"] = f"{_mm(_V, m, 'cov'):.2f}"; T[f"RC_IS_{m}"] = f"{_mm(_V, m, 'iscore'):.2f}"
+_L = [_RC["loo_shape"]]
+_B = [p for p in _V if p["source"] == "2010-06-13" and p["target"] == "2011-03-09"]
+T["RC_LOO"] = f"{_mm(_L, 'M3', 'cov'):.2f} and {_mm(_L, 'M3', 'nrmse'):.3f} against {_mm(_B, 'M3', 'cov'):.2f} and {_mm(_B, 'M3', 'nrmse'):.3f}"
+json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)

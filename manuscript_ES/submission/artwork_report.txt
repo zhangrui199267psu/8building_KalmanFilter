@@ -8,7 +8,7 @@ Figure 7: vector PDF + PNG (2139x1058 px)  <- fig_ident_fit_0309_2x2.png
 Figure 8: vector PDF + PNG (2138x1479 px)  <- fig_v3_mainshock.png
 Figure 9: vector PDF + PNG (2139x878 px)  <- fig_mainshock_demand.png
 Figure 10: vector PDF + PNG (2160x1380 px)  <- fig_v3_mainshock_history.png
-Figure 11: vector PDF + PNG (2138x789 px)  <- fig_v3_model_classes.png
+Figure 11: vector PDF + PNG (2138x779 px)  <- fig_v3_model_classes.png
 Figure 12: vector PDF + PNG (2134x758 px)  <- fig_v4_sensitivity.png
 Figure 13: vector PDF + PNG (2160x690 px)  <- fig_review_eta_zeta.png
 Figure 14: vector PDF + PNG (2139x789 px)  <- fig_v3_hierarchical.png
