@@ -7,7 +7,7 @@ rows = []
 for r in R["events"]:
     ok1 = r["corr_u1_x4"] > 0.5
     rows.append(f"| {r['event']} | {r['status']} | {r['PGA_EW_gal']:.1f} | {r['a4_gal']:.1f} | {r['a8_gal']:.1f} | "
-                + (f"{r['u1_mm']:.1f} | {r['F1_kN']:.1f}" if ok1 else "– (sensor/device) | –") +
+                + (f"{r['u1_mm']:.1f} | {r['F1_kN']:.1f}" if ok1 else "– | –") +
                 f" | {r['u7_mm']:.2f} | {r['F7_kN']:.2f} |")
 T["TABLE2ROWS"] = "\n".join(rows)
 
@@ -23,7 +23,7 @@ T["TABLE_DAMPERS"] = "\n".join(rows)
 
 m = [233470, 173638, 168178, 166590, 166590, 164979, 158131]
 i10, i09, ae = R["ident"]["2010-06-13"], R["ident"]["2011-03-09"], R["aekf_0309"]
-names = ["$k_1$ (1–2F)", "$k_2$ (3F)", "$k_{3}=k_4$ (4F–5F)", "$k_5=k_6$ (6F–7F)", "$k_7$ (8F)", "$\\zeta_f$"]
+names = ["$k_1$ (1–2F)", "$k_2$ (3F)", "$k_{34}$ (4F–5F)", "$k_{56}$ (6F–7F)", "$k_7$ (8F)", "$\\zeta_f$"]
 rows = ["| Parameter | 2010-06-13 (OE) | 2011-03-09 (OE) | 2011-03-09 (AEKF) |", "|---|---|---|---|"]
 for j, nm in enumerate(names):
     if j < 5:
@@ -108,7 +108,7 @@ rows.append("| η | class C4 | " + " | ".join(pm(e, "C4 eta, sk", "eta") for e i
 rows.append("| $s_k$ | class C4 | " + " | ".join(pm(e, "C4 eta, sk", "sk") for e in EV) + " |")
 rows.append("| $s_L$ | class C5 | " + " | ".join(pm(e, "C5 eta, sL, sU", "sL") for e in EV) + " |")
 rows.append("| $s_U$ | upper substructure | " + " | ".join(f"{M[e]['upper']['sU_mean']:.2f} [{M[e]['upper']['sU_q05']:.2f}, {M[e]['upper']['sU_q95']:.2f}]" for e in EV) + " |")
-rows.append("| $N_{\\mathrm{eff}}/N$ | 4F acc. / 8F acc. / 7F def. | " + " | ".join("/".join(f"{1/t:.2f}" for t in M[e]["tau"]) for e in EV) + " |")
+rows.append("| $N_{\\mathrm{eff}}/N$ | 4F acc. / 8F acc. / 8F def. | " + " | ".join("/".join(f"{1/t:.2f}" for t in M[e]["tau"]) for e in EV) + " |")
 T["TABLE_CLASSES"] = "\n".join(rows)
 # --- item 2
 H = json.load(open(A / "item2_hier.json"))["posterior"]
@@ -150,7 +150,7 @@ if (A / "item4_mainshock.json").exists():
     T["I4_TAU"] = "–".join(f"{t:.0f}" for t in (min(B_['tau']), max(B_['tau'])))
     # combined mainshock table
     story = ["1–2F", "3F", "4F", "5F", "6F", "7F", "8F"]; cap_u = [24] + [13] * 6; cap_f = [200] + [100] * 6
-    rows = ["| Story | Allowable travel (mm) | Kelvin deformation (mm) | Maxwell piston travel (mm) | P(stroke end) | Maxwell force / rated (kN) |",
+    rows = ["| Story | Allowable travel (mm) | Kelvin deformation (mm) | SLS piston travel (mm) | P(stroke end) | SLS force / rated (kN) |",
             "|---|---|---|---|---|---|"]
     for s_ in range(7):
         rows.append(f"| {story[s_]} | {cap_u[s_]} | {1e3*ms['mc_p50']['drift'][s_]:.0f} ({1e3*ms['mc_p05']['drift'][s_]:.0f}–{1e3*ms['mc_p95']['drift'][s_]:.0f}) | "
@@ -300,7 +300,7 @@ lab = [("base", "Reference"), ("law_0309", "Law 03-09"), ("law_2010", "Law 2010"
        ("frame_tau", "τ = 0.032"), ("frame_tau_hi", "τ = 0.11"),
        ("soft_before", "Soft. 0 s"), ("soft_during", "Soft. 40–90 s"),
        ("prior_wide", "Wide, shared"), ("prior_story", "Wide, per story")]
-rows = ["| Variant | 1F travel (mm) | 1F Maxwell force (kN) | First contact (s) | Accepted | Rupture time (s) |", "|---|---|---|---|---|---|"]
+rows = ["| Variant | 1F travel (mm) | 1F force (kN) | First contact (s) | Accepted | Rupture time (s) |", "|---|---|---|---|---|---|"]
 f3 = lambda v, d=0: "–" if v is None else f"{v[1]:.{d}f} ({v[0]:.{d}f}–{v[2]:.{d}f})"
 for k, l in lab:
     v = MSR[k]
