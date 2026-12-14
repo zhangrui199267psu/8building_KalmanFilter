@@ -106,11 +106,11 @@ Figure 19b and Table 7 compare the blind predictive intervals for the CALB_NPAIR
 
 The results confirm the stroke-insufficiency explanation of Xie et al. [@r8] and the earlier rupture times of about 85–90 s [@r7;@r8], but show that the foreshock had already driven the dampers into their cushion zone, that the upper-story dampers survived only because of their relatively high capacity, and that the lost dampers explain only 1.8 of the 15 percentage points of the frequency drop attributed to them [@r7;@r8;@r10].
 
-The downward shift of the frame stiffness by about 20% in both directions and in the upper stories cannot come from damage localized at the first-story damper bays; a plausible but unverified cause is damage to nonstructural components and connections, for which the reconstructed drifts of 1.2–2.1% are large enough.
+The downward shift of the frame stiffness by about 20% in both directions and in the upper stories cannot come from damage localized at the first-story damper bays; a plausible but unverified cause is damage to nonstructural components and connections.
 
-Three lessons follow for passively controlled buildings: damper stroke, which a foreshock had already largely used, should be verified against long-duration ground motions; damper health should be judged from device channels, which detected the disconnection directly, not from frequency changes dominated by the frame; and an efficiency identified from the structural response alone, such as that credited to the removed dampers in 2012, is not evidence of a working device.
+Three lessons follow for passively controlled buildings: damper stroke should be verified against long-duration ground motions; damper health should be judged from device channels, which detected the disconnection directly, not from frequency changes dominated by the frame; and an efficiency identified from the structural response alone, such as that credited to the removed dampers in 2012, is not evidence of a working device.
 
-The planar shear model omits torsion and the brace–damper connection, the damper law is calibrated at about a third of the reconstructed demand, the frame is assumed linear during the mainshock, and the contact and rupture rules are constrained only by the damage pattern.
+The planar shear model omits torsion and the brace–damper connection, the damper law is calibrated at about a third of the reconstructed demand, the frame is assumed linear during the mainshock, and the contact and rupture rules are constrained only by the damage pattern; the mainshock input was recorded 50 m away, but the stroke end is reached at only I4_PGA_FRAC of its amplitude.
 
 # 6. Conclusions
 
