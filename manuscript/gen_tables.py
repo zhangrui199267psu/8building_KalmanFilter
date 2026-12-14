@@ -448,6 +448,10 @@ for m in ("M0", "M3", "A1", "A2", "A3"):
 _L = [_RC["loo_shape"]]
 _B = [p for p in _V if p["source"] == "2010-06-13" and p["target"] == "2011-03-09"]
 T["RC_LOO"] = f"{_mm(_L, 'M3', 'cov'):.2f} and {_mm(_L, 'M3', 'nrmse'):.3f} against {_mm(_B, 'M3', 'cov'):.2f} and {_mm(_B, 'M3', 'nrmse'):.3f}"
+_LS = json.load(open(A / "review_loo_shape.json"))
+_dc = max(abs(r[m]["shape_2010"]["cov"] - r[m]["shape_0309"]["cov"]) for r in _LS.values() for m in ("M0", "M3"))
+_dn = max(abs(r[m]["shape_2010"]["nrmse"] - r[m]["shape_0309"]["nrmse"]) for r in _LS.values() for m in ("M0", "M3"))
+T["RC_LOO3"] = f"the coverage by at most {_dc:.3f} and the NRMSE by at most {_dn:.3f}"
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
 # ======================================================== 2005-08-16 and 2012-12-07 records
 AG = json.load(open(A / "item14_ageing.json")); E1, E8 = AG["EW_1F"], AG["EW_8F"]
