@@ -1,0 +1,115 @@
+# 4. Results
+
+## 4.1 State of the dampers and their law
+
+Before the mainshock, the first-story damper deformation followed the story motion: its correlation with the double-integrated fourth-floor displacement was 0.99 in 2010 and 0.94 on 2011-03-09 (Figure 5a). On 2011-04-07, when the fourth floor moved by up to 79 mm relative to the base, the damper deformed by less than 1.5 mm, with a correlation of 0.01 (Figure 5b). The static offset of the deformation channel changed from at most 2.2 mm in magnitude to about −19.6 mm after the mainshock, close to the 24 mm allowable travel, and the force channel acquired a constant offset of −31 kN with no dynamic content (Figure 5c). The first-story dampers were therefore mechanically disconnected, not merely degraded, as observed in the field [@r8].
+
+{{FIG 5 5}}
+
+Figure 6 shows the measured force–deformation relations, and Table 2 lists the equivalent Kelvin and the record-specific SLS properties of single dampers. The SLS has the highest evidence for both devices, ahead of the Maxwell law by 243–257 and of the Kelvin law by 476–686 log-evidence units. The power-law dashpots give exponents of 0.75–1.34 rather than the turbulent value of 2 and change the evidence of their linear counterparts by only −25 to +43 units, and the backlash gap converges to zero. The measured forces thus confirm the structure of the design model [@r44], a viscoelastic spring in parallel with a Maxwell branch, but not its quadratic orifice law, in agreement with the comparison of damper models by Qiu [@qiu].
+
+{{FIG 6 6}}
+
+Table 2. Properties of a single oil damper identified from measured force and deformation (EW): equivalent Kelvin law and record-specific SLS law (Eq. (3)); the last two rows give the eighth-story SLS parameters fitted jointly to the pre- and to the post-earthquake records. $R^2=1-\mathrm{NRMSE}^2$ of the force; –: not fitted (disconnected first-story dampers).
+
+TABLE_DAMPERS
+
+The first-story damper is strongly amplitude dependent: between the 2010 record (4 mm peak deformation) and the foreshock (15 mm), its equivalent damping coefficient increased from 171 to 367 kN·s/m and its equivalent stiffness from 1.6 to 3.4 MN/m. Record-specific parameters are preferred over a single law by more than 600 log units for every law, and the stiffening persists when the parts of the foreshock with cushion contact are excluded (3.36–3.56 MN/m), so the mainshock reconstruction samples the range between the two pre-earthquake fits. The eighth-story damper remained functional after the mainshock ($R^2$ = 0.93–0.96), but its SLS dashpot coefficient roughly halved and its stiffnesses increased, consistent with seal wear. Near the first mode (0.7–0.9 Hz), the magnitude of the complex stiffness of the SLS is within 0.95–1.11 times that of the Kelvin fit for every device and record, which justifies the Kelvin law in Stages 3 and 4.
+
+## 4.2 Baseline model
+
+Table 3 lists the frame parameters identified from the two pre-earthquake records, and Figure 7 shows the fit to the 2011-03-09 record, with an NRMSE of 0.15–0.17 for the eighth-floor acceleration and the eighth-story damper deformation, 0.20 for the fourth-floor acceleration and 0.31 for the first-story damper deformation. The first natural frequency of the model (0.852 Hz) agrees with the transfer-function peak (0.844 Hz). The AEKF converges to stiffnesses within 1–12% of the output-error estimates, and the TMCMC posterior with the SLS differs by up to 20%, mostly in the least observable sixth–seventh-story stiffness. The posterior coefficients of variation are below I4_BASE_MAXCOV%, but the spread between estimators and records, up to about 30% for individual stiffnesses, is a better measure of model-form uncertainty. The inherent frame damping is small (0.4–1.0%); most of the first-mode damping (2.5–2.8%) is supplied by the dampers, and removing the first-story dampers alone lowers it to 1.4–1.5%.
+
+{{FIG 7 7}}
+
+{{TAB 5 3}}
+
+## 4.3 Stroke demand and failure sequence
+
+The stroke margin was already small before the mainshock. Including its static offset of −2.2 mm, the first-story damper deformation in the 2011-03-09 foreshock ranged from −19.2 to +9.1 mm under a base acceleration of only 31 cm/s². The piston travel, the deformation minus that of the series spring, peaked at 17.4–19.1 mm and exceeded the 16 mm stroke for about 0.15 s, so the dampers entered their cushion zone two days before the mainshock, a finding not reported before.
+
+In the mainshock, without a stroke limit, the first-story piston travel has a median of I4_XP1_MED mm (90% interval I4_XP1_Q05–I4_XP1_Q95 mm), I4_RATIO times the allowable travel, which is exceeded in I4_PSTROKE1 of the samples (Table 4, Figure 8a); the peak force per device of I4_F1_MED kN (I4_F1_Q05–I4_F1_Q95 kN) would exceed the rated 200 kN in I4_PFORCE1 of the samples. The equivalent-linear reference gives a first-story deformation of 74 mm (5–95% range 68–82 mm; Figure 9a) and a force of 222 kN (157–275 kN; Figure 9b), consistent with the earlier deterministic estimates of 60–77 mm [@r7;@r8;@qiu]; the loop of an intact first-story damper extends far beyond both the allowable travel and the rated force (Figure 9c). The upper-story dampers also exceed their 13-mm travel in most samples, with the largest demands, corresponding to story drift ratios of 1.2–2.1%, in the third to fifth stories, where seal damage and leakage were observed; the demand at the top story remains below its travel.
+
+{{TAB 6 4}}
+
+With contact and rupture modelled, the first-story piston reaches the stroke end in I4_PC1 of the samples (Figure 8b), mostly at I4_TC1_MED s, and the third-story dampers even earlier, at about 36 s. Contact alone does not cause rupture: the device then acts as a stiff strut, and the force builds up with each subsequent cycle (Figure 10). Before conditioning, the first-story dampers rupture in I4_PRUP1 of the samples and the third-story dampers in I4_PRUPU, and only I4_PCONS_LOWER of the samples (I4_NCONS of I4_NTOT) reproduce the observed pattern of first-story rupture without upper-story rupture. The low acceptance rate may also reflect shortcomings of the model, which the binary damage pattern cannot detect.
+
+{{FIG 8 8}}
+
+{{FIG 9 9}}
+
+{{FIG 10 10}}
+
+Conditioning updates the rupture capacities (Figure 8c). The first-story capacity has a posterior mean of I4_FR1_POST kN (90% interval I4_FR1_Q05–I4_FR1_Q95 kN), about 1.0–2.0 times the rated force, and the upper-story capacity I4_FRU_POST kN (I4_FRU_Q05–I4_FRU_Q95 kN), about 2.2–3.9 times. These intervals are partly set by the priors; with priors widened to U(50, 1000) kN, only the upper-story capacity remains constrained, above about 345 kN. The damage pattern thus implies that the upper-story capacity was high relative to the first-story capacity, not the absolute values of either. The conditioned rupture time is I4_TR_MED s (90% interval I4_TR_Q05–I4_TR_Q95 s), about 45 s after first contact and after repeated contact episodes; the interval is narrow because every accepted sample ruptures in the same strongest pulse of the record. After rupture the first-story drift grows to I4_DRIFT1_POST mm (median), and demand shifts to the stories above.
+
+The fragility curves (Figure 8d) show how small the stroke margins were. The first-story stroke end is reached with 50% probability at a base acceleration of about I4_PGA50_CONTACT cm/s², I4_PGA_FRAC of the mainshock, and the 2011-04-07 aftershock would have driven intact dampers to their stroke end with probability I4_P_AFTERSHOCK. At least one upper-story damper reaches its 13-mm travel in every sample from 30% of the mainshock intensity onward.
+
+These conclusions are robust to the damper law and the frame assumptions (Table 5). Other SLS parameter sets, the nonlinear Maxwell law and a square-root dashpot give first-story travel demands of 34–66 mm, above the 24 mm travel in every sample. A quadratic (orifice) dashpot keeps the travel at the limit but reaches 1.6 times the rated force, so the law decides whether the device fails by contact or by overload, not whether its capacity is exceeded. The time of first contact depends on the law (42–86 s), whereas the conditioned rupture time is 86–87 s with every law and frame variant, and a 20% frame softening lowers the travel demand only to 44–45 mm. The results are converged with 2, 4 and 8 integration substeps.
+
+Table 5. Sensitivity of the first-story demand and of the conditioned rupture to the damper law and the frame assumptions (independent runs of 3000 samples). Travel and force: no stroke limit, median and 5–95% range; first contact and rupture time: medians of the accepted samples (–: too few); accepted: fraction reproducing the observed damage. Reference: SLS interpolated between the 2011-03-09 and 2010 fits; Law 03-09, Law 2010: SLS of one record; MP: nonlinear Maxwell law; $v^{0.5}$, $v^{2}$: square-root and quadratic dashpots; τ: between-record stiffness spread; Soft.: 20% frame softening from the start or between 40 and 90 s; Wide: capacities U(50, 1000) kN.
+
+TABLE_MS_SENS
+
+## 4.4 Damper loss versus stiffness change
+
+Table 6 and Figure 11a compare the model classes. In both control records the classes without first-story dampers are rejected by 28–44 log units; on 2011-03-09 the best class is C1 ($\eta$ = 1.08), and in 2010 the frame is slightly stiffer ($s_k\approx1.06$–1.09), as expected at its small amplitude. For both post-earthquake records the pattern is the opposite. "Damper loss only" (C1) is rejected by more than 1200 log units and "frame softening only" (C2) by 146–216 units. The best classes combine lost or nearly lost first-story dampers with a frame softened by about 20% (C6 for 2011-03-24 and C5 for 2011-04-07, with the other classes C3–C6 within 0.5–11 log units), and a free efficiency lies between 0.04 and 0.47 (Figure 11b), consistent with the sensor evidence.
+
+Table 6. Bayesian model-class selection: log-evidence relative to the best class of each record (0 = best) and posterior means and 90% intervals of the key parameters.
+
+TABLE_CLASSES
+
+{{FIG 11 11}}
+
+The stiffness change is distributed over the height of the building (Figure 11c). Both the lower stories ($s_L$ = 0.81–0.83) and the upper stories ($s_U$ = 0.77–0.80) soften after the mainshock, and the independent upper substructure, unaffected by the first-story dampers and the soil, gives stiffness factors of 1.11 and 1.04 in the control records and 0.81 and 0.78 after the mainshock. Degradation of the upper dampers, which reach their stroke end in the reconstruction, does not explain this: a free efficiency factor on all upper dampers is 1.27–1.30 after the mainshock and 1.20–1.46 before it, and even if all upper dampers were lost after the earthquake the post-to-pre stiffness ratios would rise only from 0.73–0.82 to 0.78–0.90.
+
+The rejection of the single-cause classes is robust to the error model and the priors (Figure 12). Across all variants of Section 3.6, C1 is rejected by log Bayes factors of SENS_C1 and C2 by SENS_C2, the best class always combines lost dampers with a softening of about 20%, and the stiffness factors vary by less than 0.03. The residuals of the three channels are correlated, so the Bayes factors may be overstated by up to a factor of about two, but with $N_{\mathrm{eff}}$ halved C1 and C2 are still rejected by more than 600 and 70 log units. The order of the closely ranked classes C3–C6 varies between TMCMC runs, so the conclusions rest on their common feature. The first-story damper efficiency is confounded with the frame damping (Figure 13; posterior correlation −0.92 to −0.94 in EW, weaker in NS). With the frame damping bounded below, the efficiency is EW_ETA_FLOOR in EW and at most NS_ETA_FLOOR in NS, where the class without first-story dampers is then preferred, consistent with the destruction of all eight first-story dampers [@r8].
+
+{{FIG 12 12}}
+
+{{FIG 13 13}}
+
+## 4.5 Amplitude dependence, frequency drop and north–south direction
+
+The hierarchical model (Figure 14) separates amplitude dependence from permanent change. The 18 window estimates fit the records with $R^2$ of 0.84–1.00 per channel. The effective stiffness decreases with response amplitude, with a slope $b$ of HIER_B% per unit increase of $\ln A_w$ (95% interval HIER_B_LO% to HIER_B_HI%), and after the mainshock the whole relation is shifted downward: the post-to-pre stiffness ratio at equal amplitude is HIER_RATIO (95% interval HIER_Q025–HIER_Q975), with small event effects ($\tau$ = HIER_TAU). The ratio is 0.79–0.81 with non-overlapping windows of 10–30 s and 0.78–0.83 when any one earthquake is left out, although its upper bound then reaches 1.13 because only one record remains for one state.
+
+{{FIG 14 14}}
+
+The within-record tracker supports the assumption of constant parameters. On synthetic records (Figure 15) it recovers step changes of the stiffness and of the damper efficiency within 0.01–0.02, whereas a tracker restricted to the stiffness misreads a damper loss as a spurious stiffness reduction. Applied to the EW records (Figure 16), the effective stiffness decreases during strong shaking and partly recovers afterwards. It is about TRK_PRE_STRONG in the strong motion of the foreshock and TRK_POST_STRONG in that of the post-earthquake records, and the post-earthquake values remain below the pre-earthquake ones in the low-amplitude tails as well, so the shift is permanent. The first-story damper efficiency rises to about one at the peak of the foreshock (median TRK_ETA_0309) and stays at TRK_ETA_POST after the mainshock. Because the trajectories also absorb model-form error, they are interpreted qualitatively.
+
+{{FIG 15 15}}
+
+{{FIG 16 16}}
+
+These results account for the frequency drop of Figure 3. Removing the first-story dampers from the 2010 model lowers the first frequency only from 0.871 to 0.856 Hz (1.8%), and removing all dampers to 0.845 Hz (3.0%), consistent with the finite-element result of Qiu [@qiu] and below the 7% of the forced-vibration tests at very small amplitude [@r44]. A post-to-pre stiffness ratio of 0.80 (0.72–0.86) lowers the frequency by 11% (7–15%), and the larger response of the 2011-03-24 record lowers it by about 1% more through the amplitude law. Together these effects give about 13% (10–18%), consistent with the observed 15%. The loss of the first-story dampers thus explains about one eighth of the frequency drop, and the distributed stiffness reduction explains most of it.
+
+The NS direction, analysed independently with its own sensors and dampers, reproduces these findings. Its fundamental frequency dropped from NS_F2010 Hz (2010) to NS_F0324 Hz (2011-03-24), damper loss alone is rejected by more than NS_C1 log units and frame softening alone by NS_C2, the upper substructure softened from NS_SU_PRE to NS_SU_POST, and the post-to-pre stiffness ratio at equal amplitude is NS_RATIO (95% interval NS_Q025–NS_Q975). The NS tracker (Figure 17) gives stiffness factors of 1.04 and 0.96 in the strong motion before the mainshock and 0.83 and 0.80 after it, and a first-story damper efficiency of zero within the model error after the mainshock; before it, the NS efficiency settles at a non-physical 2.2–2.7, which shows that the law from the single NS damper sensor does not represent the NS first story at that amplitude.
+
+{{FIG 18 17}}
+
+## 4.6 Predictive validation
+
+Figure 18a summarizes the blind cross-event predictions. The post-earthquake model identified on 2011-03-24 predicts the 4.6 times larger response of 2011-04-07 with a mean NRMSE of VAL_POST_UP, practically equal to that of a fit to the record itself (VAL_POST_UP_SELF), and the reverse prediction gives VAL_POST_DN (fitted: VAL_POST_DN_SELF). Extrapolating the pre-earthquake model from 2010 to the foreshock gives VAL_PRE_UP (fitted: VAL_PRE_UP_SELF), because the 2010 damper law cannot anticipate the amplitude dependence of the first-story damper. The wrong-hypothesis controls give VAL_WRONG, and each channel left out of the identification of 2011-04-07 is predicted as well as when it is used (Figure 18c).
+
+{{FIG 19 18}}
+
+Figure 18b and Table 7 compare the blind predictive intervals for the CALB_NPAIR valid source–target pairs of both directions. The conventional intervals cover on average only CALB_COV_CUR of the measured response (lowest pair CALB_COVMIN_CUR), and recalibrating them on the source record does not help (CALB_COV_CURCAL). With the embedded stiffness variability, the coverage is CALB_COV_PROP (lowest pair CALB_COVMIN_PROP), without any use of the target response; the intervals are about twice as wide, but the interval score falls by CALB_IS_RED% and the error of the predictive median by CALB_NR_RED%. For the wrong-hypothesis controls the coverage remains CALB_WR_COV and the interval score is about four times that of the valid pairs, so an incorrect model class is still exposed. Most of the improvement comes from the variability between events: with the event effect alone, the mean EW coverage is 0.93, against 0.92 for the full construction and 0.71 for the conventional one.
+
+{{TAB 10 7}}
+
+# 5. Discussion
+
+The results confirm the stroke-insufficiency explanation of Xie et al. [@r8] and agree with studies showing that end-stroke impact makes damper failure brittle [@scozzese2021;@miyamoto2010]; the 24 mm allowable travel corresponds to a drift ratio of only 0.3% of the atrium story, and the rupture time agrees with the earlier estimates of about 85–90 s [@r7;@r8]. They differ from the earlier analyses in three respects: the foreshock had already driven the dampers into their cushion zone, the upper-story dampers survived only because their capacity was high relative to that of the first-story dampers, and the lost dampers explain only 1.8 of the 15 percentage points of the frequency drop attributed to them [@r7;@r8;@r10]. As in the particle-filter identification of Tong et al. [@r12] and the design model [@r44], a spring in series with the dashpot is needed.
+
+The frame stiffness changes at two time scales: it drops with amplitude within each record, and across the mainshock the whole relation shifted downward by about 20% in both directions and in the upper stories, which damage localized at the first-story damper bays would not produce. A plausible explanation, not directly evidenced by the records, is damage to nonstructural components and connections throughout the building, for which the reconstructed story drifts of 1.2–2.1% are large enough. Replacing the first-story dampers therefore restores their damping but not the stiffness lost elsewhere, and predictive intervals that ignore the variability between events are too narrow.
+
+Without damper sensors, model-class selection alone must separate device loss from stiffness change, and the hierarchical model needs several records per state. The planar shear model omits torsion and the brace–damper connection, the damper law is calibrated at about a third of the reconstructed demand, the frame is assumed linear during the mainshock, and the contact and rupture rules are constrained only by the damage pattern. Tests of the contact stiffness and abutment capacity of the devices, a three-dimensional nonlinear frame model, more records per state and inspection of the nonstructural components would remove these limitations.
+
+# 6. Conclusions
+
+A staged Bayesian forensic assessment of an eight-story steel building whose oil dampers and monitoring failed during the 2011 Great East Japan Earthquake shows that the first-story dampers were stroke-limited. They entered their cushion zone during the foreshock, the reconstructed mainshock piston-travel demand had a median of I4_XP1_MED mm against an allowable 24 mm, and, conditioned on the observed damage, they ruptured about 87 s into the record after repeated stroke-end contact, for every damper law and frame assumption examined. The device sensors show that they were disconnected after the mainshock, and the measured forces confirm the structure of the design damper model, with an orifice resistance close to linear in velocity.
+
+The post-earthquake records require the loss of the first-story dampers together with a reduction of about 20% in effective stiffness at equal amplitude (post-to-pre ratios HIER_RATIO east–west and NS_RATIO north–south), which also appears in an upper substructure unaffected by the first-story dampers and the soil. The lost dampers explain about one eighth of the 15% frequency drop, contrary to earlier interpretations.
+
+Conventional predictive intervals from a single-record posterior cover only about two thirds of the response of another record, and propagating the stiffness variability between events raises the coverage close to the nominal 0.90 while still exposing an incorrect model class.
+
+For passively controlled buildings, damper stroke should be verified against long-duration ground motions with an explicit margin, damper health should be monitored through the kinematic consistency of device sensors rather than frequency changes, and models updated after an event should be checked by blind predictions of other records.
