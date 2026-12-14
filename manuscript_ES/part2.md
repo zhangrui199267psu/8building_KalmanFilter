@@ -112,9 +112,9 @@ TABLE_CALIB
 
 The results confirm the stroke-insufficiency explanation of Xie et al. [@r8] and the earlier rupture times of about 85–90 s [@r7;@r8], but show that the foreshock had already driven the dampers into their cushion zone, that the upper-story dampers survived only because of their high capacity, and that the lost dampers explain only a small part of the frequency drop attributed to them [@r7;@r8;@r10].
 
-The downward shift of the frame stiffness by about 20% in both directions and in the upper stories cannot come from damage localized at the first-story damper bays; a plausible but unverified cause is damage to nonstructural components and connections.
+The 20% stiffness shift, seen in both directions and in the upper stories, cannot come from damage localized at the first-story damper bays; a plausible but unverified cause is damage to nonstructural components and connections.
 
-Two lessons follow for passively controlled buildings: damper stroke should be verified against long-duration ground motions, and damper health should be judged from device channels, which detected the disconnection directly, not from frequency changes dominated by the frame.
+Two lessons follow for passively controlled buildings: damper stroke should be verified against long-duration ground motions, and damper health should be judged from device channels, not from frequency changes dominated by the frame.
 
 The planar shear model omits torsion and the brace–damper connection, the damper law is calibrated at about a third of the reconstructed demand, the frame is assumed linear during the mainshock, and the contact and rupture rules are constrained only by the damage pattern; the mainshock input was recorded 50 m away, but the stroke end is reached at only I4_PGA_FRAC of its amplitude.
 
@@ -122,6 +122,6 @@ The planar shear model omits torsion and the brace–damper connection, the damp
 
 This study makes three contributions. First, a posterior-predictive reconstruction conditioned on the observed damage showed that the first-story oil dampers were stroke-limited: they entered their cushion zone during the foreshock, their unconstrained mainshock piston-travel demand had a median of I4_XP1_MED mm against an allowable 24 mm, and they ruptured about 87 s into the record.
 
-Second, structural response measurements alone cannot reliably establish damper functionality: it credited the dampers removed in 2012 with a substantial efficiency. With physical bounds, the hierarchical model and the device sensors, the post-earthquake records require the lost dampers together with a reduction of about 20% in effective stiffness (post-to-pre ratio HIER_RATIO EW, NS_RATIO NS), so the lost dampers explain only about one eighth of the 15% frequency drop; after the repair the EW frequency remained LT_DEF% below its pre-earthquake value.
+Second, structural response measurements alone cannot reliably establish damper functionality. The identification model assigned substantial efficiency to the first-story dampers even after their removal in 2012. With physical bounds, the hierarchical model and the device sensors, the post-earthquake records require the lost dampers together with a reduction of about 20% in effective stiffness at equal amplitude (post-to-pre ratio HIER_RATIO EW, NS_RATIO NS), so the lost dampers explain only about one eighth of the 15% frequency drop; after the repair the EW frequency remained LT_DEF% below its pre-earthquake value.
 
 Third, blind 90% intervals from a single record cover only CALB_COV_CUR of the response of another record, and CALB_COV_PROP when the stiffness variability between events is propagated.
