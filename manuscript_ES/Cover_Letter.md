@@ -1,26 +1,25 @@
-13 December 2026
+14 December 2026
 
-Editor-in-Chief
-*Engineering Structures*
+Editor-in-Chief  
+Engineering Structures
 
 Dear Editor,
 
-We submit the manuscript **"Bayesian Forensic Assessment of Oil-Damper Failure and Effective Stiffness Loss during the 2011 Great East Japan Earthquake"** by Rui Zhang, Songtao Xue, Kangqian Xu, Zhuoran Yi and Liyu Xie for consideration as a Research Paper in *Engineering Structures*.
+On behalf of my coauthors, I submit “**Bayesian Forensic Assessment of Oil-Damper Failure and Effective Stiffness Loss during the 2011 Great East Japan Earthquake**” for consideration as a Research Paper in Engineering Structures.
 
-**Summary.** An instrumented eight-story steel building in Sendai lost all its first-story oil dampers during the 2011 Great East Japan Earthquake, which its investigators describe as the first in-service oil-damper failure in an earthquake, and a power outage prevented the recording of the mainshock response. The manuscript presents a staged Bayesian forensic assessment of this building based on records from 2003 to 2017, including direct measurements of damper force and deformation before the mainshock, the mainshock ground motion recorded about 50 m from the building, a record taken after the removal of the first-story dampers and records after the repair. It answers three questions: what happened to the dampers during the unrecorded mainshock, why the fundamental frequency dropped after it, and how far these answers can be trusted. The main findings correspond to the three contributions of the manuscript.
+How reliably can engineers diagnose damper failure when an earthquake disables a building’s monitoring system? In an eight-story steel building in Sendai, a power outage prevented recording of the mainshock response. We combined measurements from 2003 to 2017 with ground motion recorded 50 m away and evidence from the post-earthquake inspection.
 
-1. **Damper demand and failure in the unrecorded mainshock.** The device sensors confirm the design damper law, show no measurable loss of east–west damping since the year of completion and reveal lost motion in a north–south first-story damper. The first-story dampers were stroke-limited: they entered their cushion zone already in a foreshock two days earlier, their unconstrained mainshock piston-travel demand was about 2.3 times the allowable value, and, conditioned on the observed damage, they ruptured about 87 s into the record for every damper law examined.
-2. **Separation of damper loss and stiffness change.** The structural response alone cannot separate them: a record taken after the first-story dampers had been removed credits the absent devices with a substantial efficiency. With physical bounds, a hierarchical amplitude-dependent model, an upper substructure and the device sensors, the post-earthquake records require the loss of the first-story dampers together with a distributed reduction of about 20% in effective stiffness, in both horizontal directions and in the upper stories. The frequency drop is therefore caused mainly by the stiffness loss, not by the damper failure, contrary to earlier interpretations, and the records after the repair confirm that the stiffness was not recovered.
-3. **Calibration of blind cross-event predictions.** In 26 blind predictions between records, intervals derived from a single record cover on average only 0.69 of the measured response; embedding the stiffness variability between events raises the coverage to 0.89 against the nominal 0.90, while incorrect model classes remain exposed.
+A rare opportunity to test the diagnosis arose in December 2012, after the first-story oil dampers had been removed and before tin–rubber bearings were installed. An unconstrained model still assigned substantial efficiency to the absent devices. This finding illustrates how uncertainty in frame damping can mislead engineers assessing damper performance from structural response alone.
 
-**Contribution beyond a case study.** Although the evidence comes from one building, the study contributes results that apply to other passively controlled buildings. It provides (i) a procedure that reconstructs the demand and failure time of devices in an unrecorded event by conditioning posterior-predictive simulation on the observed damage, (ii) a physical negative control showing that efficiencies identified from the structural response alone can be attributed to devices that no longer exist, so that device sensors or physical bounds are needed to certify a device, and (iii) blind cross-event evidence that model-updating intervals must include the variability between events. It derives practical lessons for the stroke design of oil dampers under long-duration ground motions, for damper health monitoring, and for the post-earthquake assessment of passively controlled buildings. The conclusions rest on several independent lines of evidence and are checked by blind cross-event predictions, leave-one-sensor-out tests, sensitivity analyses of the error model and the priors, and an independent analysis of the second horizontal direction. The manuscript is kept within the 30-page limit of the journal without supplementary material.
+Earlier studies of this building attributed the frequency drop mainly to damper failure. Our analysis indicates that first-story damper loss explains about one eighth of the observed 15% drop. At comparable response amplitudes, we identified a distributed reduction of about 20% in effective stiffness. Measurements above the fourth floor and after the retrofit support this interpretation.
 
-**Relation to previous work.** The building was studied earlier by members of our group (Refs. [10, 11] and [13–18] of the manuscript). The present manuscript goes beyond those studies through the probabilistic reconstruction of the mainshock conditioned on the observed damage, the Bayesian separation of damper loss and stiffness change, the hierarchical and substructure analyses, the records before the earthquake and during and after the repair, a validation programme with blind cross-event predictions, and the analysis of the north–south direction.
+The study also shows how to reconstruct device failure from incomplete records and assess predictive uncertainty across earthquakes. Conditioning simulations on the observed damage placed rupture about 87 seconds into the mainshock record. Across 26 cross-event predictions, accounting for stiffness variability between events increased mean coverage of nominal 90% intervals from 69% to 89%.
 
-**Declarations.** The manuscript has not been published previously and is not under consideration for publication elsewhere. All authors have approved the manuscript and agree with its submission to *Engineering Structures*. The authors declare no competing interests. Data and code will be made available on request.
+All authors have approved this submission. The manuscript is unpublished and is not under consideration elsewhere. The authors declare no competing interests.
 
 Yours sincerely,
 
-Kangqian Xu (corresponding author), on behalf of all authors
-School of Civil Engineering, Qingdao University of Technology, 777 Jialingjiang East Road, Huangdao District, Qingdao 266520, China
-E-mail: xukangqian@qut.edu.cn
+Kangqian Xu, corresponding author  
+School of Civil Engineering, Qingdao University of Technology  
+777 Jialingjiang East Road, Huangdao District, Qingdao 266520, China  
+xukangqian@qut.edu.cn

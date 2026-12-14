@@ -1,7 +1,7 @@
 # Highlights
 
-- Damage-conditioned Bayesian reconstruction of damper failure in an unrecorded event
-- A foreshock had already driven the first-story oil dampers into their cushion zone
-- Response-only identification credited removed dampers with substantial efficiency
-- Distributed 20% stiffness loss, not damper failure, explains the frequency drop
-- Embedding between-event variability brings blind prediction coverage near nominal
+- Bayesian reconstruction places damper rupture about 87 s into the mainshock
+- First-story oil dampers entered their cushion zone during the foreshock
+- The model assigned substantial efficiency to dampers that had been removed
+- A 20% loss of effective stiffness explains most of the frequency drop
+- Between-event variability raised coverage of 90% intervals from 69% to 89%
