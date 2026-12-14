@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  13 DEC 2026 22:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  14 DEC 2026 01:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -662,19 +662,19 @@ File: figures/fig03.pdf Graphic file (type pdf)
 <use figures/fig03.pdf>
 Package pdftex.def Info: figures/fig03.pdf  used on input line 145.
 (pdftex.def)             Requested size: 455.24411pt x 149.48477pt.
- [6 <./figures/fig03.pdf>]
-<figures/fig04.pdf, id=234, 515.28508pt x 356.30176pt>
+ [6] [7 <./figures/fig03.pdf>]
+<figures/fig04.pdf, id=243, 515.28508pt x 356.30176pt>
 File: figures/fig04.pdf Graphic file (type pdf)
 <use figures/fig04.pdf>
 Package pdftex.def Info: figures/fig04.pdf  used on input line 174.
 (pdftex.def)             Requested size: 377.85344pt x 261.27245pt.
- [7
+ [8
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.182 
-      ] [8 <./figures/fig04.pdf>]
+l.184 
+       <./figures/fig04.pdf>]
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -722,31 +722,31 @@ pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 <to be read again> 
                    \relax 
 l.192 \begin{equation}
-                      
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.203 \begin{equation}
-                      
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.203 \begin{equation}
-                      
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.203 \begin{equation}
-                      
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.203 \begin{equation}
                        [9]
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.203 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.203 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.203 \begin{equation}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.203 \begin{equation}
+                      
 LaTeX Font Info:    Freeze math alphabet allocation in version normal.
 (Font)              Allocated math groups: 14 (local: 2) on input line 208.
 LaTeX Font Info:    Trying to load font information for OT1+txss on input line 
@@ -859,17 +859,18 @@ l.223 \begin{equation}
                       
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 223.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 226.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 226.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 228.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 228.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 228.
  [10]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 226.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 226.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 228.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 228.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 228.
+
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -978,32 +979,35 @@ ine 240.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 240.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 244.
+ine 240.
  [11]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 244.
+
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -1101,7 +1105,7 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 265.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 265.
-
+ [12]
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -1143,7 +1147,6 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 270.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 272.
- [12]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 274.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1226,57 +1229,57 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 289.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 289.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.295 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 295.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.295 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 295.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.295 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 295.
-
-pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
-) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.295 \begin{equation}
-                      
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 295.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 298.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 298.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 300.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 300.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 300.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 300.
-LaTeX Font Info:    No math alphabet change to frozen version normal on input l
-ine 300.
  [13]
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.295 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 295.
+
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.295 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 295.
+
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.295 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 295.
+
+pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
+) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.295 \begin{equation}
+                      
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 295.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 298.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 298.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 300.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 300.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 300.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 300.
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 300.
+
 pdfTeX warning (ext4): destination with the same identifier (name{equation.3.1}
 ) has been already used, duplicate ignored
 <to be read again> 
@@ -1405,14 +1408,12 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 362.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 365.
- [15 <./figures/fig05.pdf> <./figures/fig06.pdf>]
-<figures/fig07.pdf, id=370, 466.56459pt x 161.17339pt>
+ [15 <./figures/fig05.pdf>] [16 <./figures/fig06.pdf>]
+<figures/fig07.pdf, id=375, 466.56459pt x 161.17339pt>
 File: figures/fig07.pdf Graphic file (type pdf)
 <use figures/fig07.pdf>
 Package pdftex.def Info: figures/fig07.pdf  used on input line 371.
 (pdftex.def)             Requested size: 455.24411pt x 157.26266pt.
-
-[16]
 <figures/fig08.pdf, id=376, 515.28821pt x 255.12062pt>
 File: figures/fig08.pdf Graphic file (type pdf)
 <use figures/fig08.pdf>
@@ -1458,18 +1459,18 @@ File: figures/fig09.pdf Graphic file (type pdf)
 <use figures/fig09.pdf>
 Package pdftex.def Info: figures/fig09.pdf  used on input line 444.
 (pdftex.def)             Requested size: 405.16698pt x 280.16011pt.
-<figures/fig10.pdf, id=413, 515.28246pt x 211.75862pt>
+ [19]
+<figures/fig10.pdf, id=419, 515.28246pt x 211.75862pt>
 File: figures/fig10.pdf Graphic file (type pdf)
 <use figures/fig10.pdf>
 Package pdftex.def Info: figures/fig10.pdf  used on input line 451.
 (pdftex.def)             Requested size: 405.16698pt x 166.51523pt.
-<figures/fig11.pdf, id=414, 520.34402pt x 332.44202pt>
+<figures/fig11.pdf, id=420, 520.34402pt x 332.44202pt>
 File: figures/fig11.pdf Graphic file (type pdf)
 <use figures/fig11.pdf>
 Package pdftex.def Info: figures/fig11.pdf  used on input line 458.
 (pdftex.def)             Requested size: 405.16698pt x 258.86746pt.
- [19] [20 <./figures/fig09.pdf> <./figures/fig10.pdf>] [21 <./figures/fig11.pdf
->]
+ [20 <./figures/fig09.pdf> <./figures/fig10.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 492.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1480,6 +1481,7 @@ LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 492.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 492.
+ [21 <./figures/fig11.pdf>]
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 497.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1530,6 +1532,8 @@ ine 532.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 532.
  [22]
+LaTeX Font Info:    No math alphabet change to frozen version normal on input l
+ine 534.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
 ine 534.
 LaTeX Font Info:    No math alphabet change to frozen version normal on input l
@@ -1611,11 +1615,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  12927 strings out of 476182
  191124 string characters out of 5795595
- 1952975 words of memory out of 5000000
+ 1951975 words of memory out of 5000000
  34526 multiletter control sequences out of 15000+600000
  638419 words of font info for 191 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,14n,79p,1787b,791s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,79p,1823b,791s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/txfonts/rtxbmi.pfb></usr/share/texlive/texmf-dist/
@@ -1629,7 +1633,7 @@ nts/type1/public/txfonts/txsyc.pfb></usr/share/texlive/texmf-dist/fonts/type1/u
 rw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
 b8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/s
 hare/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (37 pages, 8126396 bytes).
+Output written on main.pdf (37 pages, 8127125 bytes).
 PDF statistics:
  902 PDF objects out of 1000 (max. 8388607)
  631 compressed objects within 7 object streams

@@ -310,9 +310,10 @@ json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, e
 
 # ======================================================== review: mainshock sensitivity (Table 8)
 MSR = json.load(open(A / "review_mainshock.json"))
+_TAU = json.load(open(A / "item2_hier.json"))["posterior"]["tau"]
 lab = [("base", "Reference"), ("law_0309", "Law 03-09"), ("law_2010", "Law 2010"),
        ("law_MP", "MP law"), ("law_relief", "Dashpot $\\propto v^{0.5}$"), ("law_orifice", "Dashpot $\\propto v^{2}$"),
-       ("frame_tau", "τ = 0.032"), ("frame_tau_hi", "τ = 0.11"),
+       ("frame_tau", f"τ = {_TAU['mean']:.3f}"), ("frame_tau_hi", f"τ = {_TAU['q975']:.3f}"),
        ("soft_before", "Soft. 0 s"), ("soft_during", "Soft. 40–90 s"),
        ("prior_wide", "Wide, shared"), ("prior_story", "Wide, per story")]
 rows = ["| Variant | 1F travel (mm) | 1F force (kN) | First contact (s) | Accepted | Rupture time (s) |", "|---|---|---|---|---|---|"]
@@ -322,6 +323,23 @@ for k, l in lab:
     rows.append(f"| {l} | {f3(v.get('xp1_mm'))} | {f3(v.get('F1_kN'))} | {('–' if v.get('t_contact1_s') is None else f'{v['t_contact1_s'][1]:.0f}')} | "
                 f"{100 * v['P_consistent']:.1f}% | {v['t_rup1_s'][1]:.1f} |")
 T["TABLE_MS_SENS"] = "\n".join(rows)
+_b, _l = MSR["base"], MSR["lin_ke"]
+_tb, _tl = f"{_b['t_rup1_s'][1]:.1f}", f"{_l['t_rup1_s'][1]:.1f}"
+T["MS_LIN"] = (f"{_l['xp1_mm'][1]:.1f} mm against {_b['xp1_mm'][1]:.1f} mm, " +
+               (f"with the median first-story rupture time unchanged at {_tl} s" if _tl == _tb else f"with first-story rupture at {_tl} s against {_tb} s"))
+_S = {d: json.load(open(A / f"review_sls_modelsel{s}.json")) for d, s in (("EW", ""), ("NS", "_NS"))}
+def _lz(r): return {c.split()[0]: v["logZ"] for c, v in r["classes"].items()}
+_post = [(d, e) for d in _S for e in ("2011-03-24", "2011-04-07")]
+_pre = ("2010-06-13", "2011-03-09")
+_c1 = [max(_lz(_S[d][e]).values()) - _lz(_S[d][e])["C1"] for d, e in _post]
+_c2 = [max(_lz(_S[d][e]).values()) - _lz(_S[d][e])["C2"] for d, e in _post]
+T["SLS_C1"] = f"{min(_c1):.0f}"; T["SLS_C2"] = f"{min(_c2):.0f}"
+_p5 = lambda d, e, k: _S[d][e]["classes"]["C5 eta, sL, sU"]["post"][k]["mean"]
+T["SLS_SL"] = f"{min(_p5(d, e, 'sL') for d, e in _post):.2f}–{max(_p5(d, e, 'sL') for d, e in _post):.2f}"
+T["SLS_SU"] = f"{min(_p5(d, e, 'sU') for d, e in _post):.2f}–{max(_p5(d, e, 'sU') for d, e in _post):.2f}"
+T["SLS_ETA_EW"] = " and ".join(f"{_p5('EW', e, 'eta'):.2f}" for e in _pre)
+T["SLS_ETA_NS"] = " and ".join(f"{_p5('NS', e, 'eta'):.2f}" for e in _pre)
+T["SLS_C6NS"] = " and ".join(f"{max(_lz(_S['NS'][e]).values()) - _lz(_S['NS'][e])['C6']:.0f}" for e in _pre)
 json.dump(T, open(Path(__file__).parent / "build_tables.json", "w"), indent=0, ensure_ascii=False)
 
 # ======================================================== 2003 record, damper ageing, long-term frequency
